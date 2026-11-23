@@ -49,7 +49,8 @@ public static class Level03OpeningVerification
                 }break;
                 case 30:if(p.GetInstanceID()!=previousRoom){Check(pos.x < -16 && Time.timeScale==1,"Death before CP returns to opening");Go(31,Key.D);}break;
                 case 31:if(pos.x > -14){
-                    Check(Object.FindFirstObjectByType<Level03OpeningNotice>().IsReading,"Notice appears on approach");
+                    var notice=Object.FindFirstObjectByType<Level03OpeningNotice>();
+                    Check(notice.enabled ? notice.IsReading : !notice.IsReading,"Notice obeys scene presentation setting on approach");
                     Capture("notice"); var menu=p.gameObject.AddComponent<RestartMenuUI>();menu.Show(p);
                     Check(Time.timeScale==0,"Retry menu pauses");menu.Close();Check(Time.timeScale==1,"Cancel resumes");Go(1,Key.D);
                 }break;

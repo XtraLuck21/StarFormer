@@ -1,0 +1,171 @@
+{
+  "date": "2026-11-23",
+  "scene": "Level03-fire-rope",
+  "approved_direction": "Twilight USC welcome / self-illuminated Star",
+  "approved_reference": "gold/maps/art/level3-1-fire-rope-approved-twilight.png",
+  "scope": "Fire Rope only; no audio, Navigation, physics or puzzle rule changes",
+  "rendering": "Orthographic 2D; bilinear; no mipmaps; no generated physics shapes; uncompressed import; 128 PPU with scene-fitted decorative scales",
+  "assets": [
+    {
+      "file": "TwilightBackground.png",
+      "purpose": "Opaque far background, tinted in scene",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "pivot": "center",
+      "kind": "image_gen",
+      "collision_role": "none; original colliders retained",
+      "source": {
+        "kind": "image_gen",
+        "prompt": "Use case: stylized-concept production 2D game background. Reference is approved Starformer twilight style; create ONLY the scenery background layer of its top panorama. Full-bleed wide 16:9 background, opaque RGB. Muted dusty indigo evening sky with two very faint soft clouds, layered low-contrast desaturated teal distant woodland silhouettes and subtle paper-painted texture. Darker shrubs near bottom corners. Keep center calm and uncluttered, all silhouettes softer than gameplay foreground. Match reference palette and broad rounded tree shapes closely. NO ground/platforms, NO hard horizon or walkable line, no castle, no banners, no ropes, no bridge, no fan, no fire, no star/characters, no notice boards, no text, no UI, no frame, no sun or moon, no prominent stars or sparkles. Background should fill a 2D orthographic side-view camera, with enough clean sky in upper half for tall rope mechanism. Deliver one usable standalone background, not a concept board.",
+        "reference": "Approved project concept",
+        "tool": "built-in image_gen"
+      },
+      "rights": "AI-generated from user-approved project reference; retain AI provenance for distribution disclosure.",
+      "technical_checks_passed": true,
+      "approval": "direction approved; integrated sample awaiting visual review",
+      "checks": [
+        "PNG decoded and dimensions inspected",
+        "Alpha confirmed where required",
+        "Imported and rendered in Unity; original colliders retained"
+      ]
+    },
+    {
+      "file": "CastleGate.png",
+      "purpose": "Transparent castle facade, blank banner with editable USC overlay",
+      "width": 1374,
+      "height": 1145,
+      "alpha": true,
+      "pivot": "custom (0.5,0.059), baseline aligned",
+      "kind": "image_gen",
+      "collision_role": "none; original colliders retained",
+      "source": {
+        "kind": "image_gen",
+        "prompt": "Use case: stylized-concept production sprite. Use approved reference castle at far right of upper panorama as exact style target. Generate ONLY one isolated 2D orthographic front elevation campus castle gate, on TRUE TRANSPARENT background. Cool slate-purple sandstone with chunky simple blocks, crenellated top, three small restrained warm amber windows and a central tall wide open arched passage. Doorway interior deep charcoal with subtle warm inner edge, no door leaf, no stairs, no ground plane, no cast shadow outside sprite. Red/cardinal and gold cloth shield above arch with EMPTY blank central surface for editable USC text to be overlaid in Unity; two narrow matching side banners. Rounded broad stylized shapes, softly painted matte texture like reference, not photoreal or isometric. Silhouette wider than tall approximately 1.2:1. Architecture bottom flush in one straight horizontal baseline, keep full silhouette with 5 percent transparent margin around. Arch center horizontally centered, arch opening occupies about 24 percent sprite width and extends all way to bottom baseline. No text, letters, logos, stars, fire, fan, bridge, rope, checkpoint flag, background scenery or UI. One production sprite only, no variants, no sheet.",
+        "reference": "Approved project concept",
+        "tool": "built-in image_gen"
+      },
+      "rights": "AI-generated from user-approved project reference; retain AI provenance for distribution disclosure.",
+      "technical_checks_passed": true,
+      "approval": "direction approved; integrated sample awaiting visual review",
+      "checks": [
+        "PNG decoded and dimensions inspected",
+        "Alpha confirmed where required",
+        "Imported and rendered in Unity; original colliders retained"
+      ]
+    },
+    {
+      "file": "WelcomeBoard.png",
+      "purpose": "Blank welcome board; all copy remains TMP text",
+      "width": 1635,
+      "height": 962,
+      "alpha": true,
+      "pivot": "center",
+      "kind": "image_gen",
+      "collision_role": "none; original colliders retained",
+      "source": {
+        "kind": "image_gen",
+        "prompt": "Use case: stylized-concept production sprite. One isolated rectangular wooden welcome board without posts, front-on orthographic 2D, true transparent background. Match reference's wooden notice board under evening lighting: dark desaturated warm walnut boards, thin lighter bronze wood frame with soft bevel, four restrained round brass corner bolts. Simple broad painted texture, not photoreal. Width to height 1.7:1. Full rectangle centered with generous transparent margins. Flat face almost blank, readable dark calm central area for Unity text. No letters, words, symbols, arrows, logos, supports, legs, ground, shadows outside board, background, UI, other assets or multiple boards. Intended to display Welcome and Ready to be a Trojan? as separate editable Unity text later; do NOT bake any text.",
+        "reference": "Approved project concept",
+        "tool": "built-in image_gen"
+      },
+      "rights": "AI-generated from user-approved project reference; retain AI provenance for distribution disclosure.",
+      "technical_checks_passed": true,
+      "approval": "direction approved; integrated sample awaiting visual review",
+      "checks": [
+        "PNG decoded and dimensions inspected",
+        "Alpha confirmed where required",
+        "Imported and rendered in Unity; original colliders retained"
+      ]
+    },
+    {
+      "file": "StoneTile.png",
+      "purpose": "Repeating masonry fill; straight coping is a separate native shape",
+      "width": 256,
+      "height": 128,
+      "alpha": false,
+      "pivot": "center",
+      "kind": "authored_procedural",
+      "collision_role": "none; original colliders retained",
+      "source": {
+        "kind": "authored_procedural",
+        "prompt": null,
+        "reference": null,
+        "tool": "Level03FireRopeArtSetup.MakeTextures"
+      },
+      "rights": "Procedural project-authored texture; no external asset pack.",
+      "technical_checks_passed": true,
+      "approval": "direction approved; integrated sample awaiting visual review",
+      "checks": [
+        "PNG decoded and dimensions inspected",
+        "Alpha confirmed where required",
+        "Imported and rendered in Unity; original colliders retained"
+      ]
+    },
+    {
+      "file": "WoodTile.png",
+      "purpose": "Wooden bridge surface, attached to existing hinge",
+      "width": 512,
+      "height": 64,
+      "alpha": false,
+      "pivot": "scene uses existing left hinge",
+      "kind": "authored_procedural",
+      "collision_role": "none; original colliders retained",
+      "source": {
+        "kind": "authored_procedural",
+        "prompt": null,
+        "reference": null,
+        "tool": "Level03FireRopeArtSetup.MakeTextures"
+      },
+      "rights": "Procedural project-authored texture; no external asset pack.",
+      "technical_checks_passed": true,
+      "approval": "direction approved; integrated sample awaiting visual review",
+      "checks": [
+        "PNG decoded and dimensions inspected",
+        "Alpha confirmed where required",
+        "Imported and rendered in Unity; original colliders retained"
+      ]
+    },
+    {
+      "file": "SoftGlow.png",
+      "purpose": "Reusable radial alpha for Star, hearth and doorway",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "pivot": "center",
+      "kind": "authored_procedural",
+      "collision_role": "none; original colliders retained",
+      "source": {
+        "kind": "authored_procedural",
+        "prompt": null,
+        "reference": null,
+        "tool": "Level03FireRopeArtSetup.MakeTextures"
+      },
+      "rights": "Procedural project-authored texture; no external asset pack.",
+      "technical_checks_passed": true,
+      "approval": "direction approved; integrated sample awaiting visual review",
+      "checks": [
+        "PNG decoded and dimensions inspected",
+        "Alpha confirmed where required",
+        "Imported and rendered in Unity; original colliders retained"
+      ]
+    }
+  ],
+  "notes": [
+    "Do not treat concept board as a sprite sheet.",
+    "Existing form and marker sprites are reused.",
+    "No imported sprite adds collision.",
+    "Font and USC lettering are editable project TextMeshPro labels."
+  ],
+  "fonts": [
+    {
+      "file": "Fonts/Cinzel.ttf",
+      "source": "https://github.com/google/fonts/tree/main/ofl/cinzel",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "Fonts/Cinzel-OFL.txt",
+      "usage": "Welcome banner and all wooden challenge-board text, including bullets; classical collegiate approximation, not official USC branding",
+      "derived_asset": "Fonts/Cinzel SDF.asset",
+      "atlas": "Static 1024 x 1024 SDF; uppercase Latin, digits, required punctuation and bullet"
+    }
+  ]
+}
