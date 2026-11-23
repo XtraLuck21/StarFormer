@@ -46,6 +46,7 @@ public static class Level03PrototypeVerification
                 case 0:
                     if(Time.time-since>1){
                         Check(GameObject.Find("Rail release")==null && GameObject.Find("Visible retracting rail stop")==null,"No hidden switch or intermediate stop");
+                        Object.Destroy(p.GetComponent<Level03ChapterFlow>());
                         Capture("initial"); Go(1,Key.D);
                     }
                     break;

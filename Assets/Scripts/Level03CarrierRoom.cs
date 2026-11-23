@@ -18,9 +18,12 @@ public sealed class Level03CarrierRoom : MonoBehaviour
         float x = Mathf.Clamp(carrier.position.x, -1f, 8.2f);
         if (x != carrier.position.x) { carrier.position = new Vector2(x, carrier.position.y); carrier.linearVelocity = Vector2.zero; }
         if (!player.isActiveAndEnabled || player.IsDead || player.IsRestarting || player.CurrentBody == null) return;
-        var bounds = player.CurrentBody.BodyCollider.bounds;
-        if (!Completed && exitSensor.bounds.Intersects(bounds))
-        { Completed = true; exitLight.color = Color.green; status.text = "CLEAR"; }
+        if (!Completed && exitSensor.IsTouching(player.CurrentBody.BodyCollider))
+        {
+            var flow = player.GetComponent<Level03ChapterFlow>();
+            if (flow == null || flow.TryEnterUCLA())
+            { Completed = true; exitLight.color = Color.green; status.text = "CLEAR"; }
+        }
     }
     void Update()
     {

@@ -33,7 +33,7 @@ public static class Level03UCLAVerification
             if(EditorApplication.timeSinceStartup>nextLog){nextLog=EditorApplication.timeSinceStartup+2;Log($"step={step} {b.Form} {pos} balls={r.BallCount} panel={r.panel.CurrentRise} A={r.PanelCleared} L={r.LeftCleared} R={r.SpikesCleared} steps={r.SignSteps}");}
             Check(!p.IsDead,"No unexpected death");
             switch(step){
-                case 0:if(Time.time-since>1){Check(Object.FindObjectsByType<PossessableBody>(FindObjectsSortMode.None).All(x=>x.Form!=BodyForm.Box),"No Box in stage");Capture("entry");Go(1,Key.D);}break;
+                case 0:if(Time.time-since>1){Check(Object.FindObjectsByType<PossessableBody>(FindObjectsSortMode.None).All(x=>x.Form!=BodyForm.Box),"No Box in stage");Object.Destroy(p.GetComponent<Level03ChapterFlow>());Capture("entry");Go(1,Key.D);}break;
                 case 1:if(b.Form==BodyForm.Fan)Go(2,Key.F);break;
                 case 2:if(Time.time-since>.2f)held=Array.Empty<Key>();if(r.DoorOpen){Check(r.BallCount==3,"All balls captured");Go(3,Key.Q);}break;
                 case 3:if(b.Form==BodyForm.Star)Go(4,Key.D);break;

@@ -3846,6 +3846,7 @@ GameObject:
   m_Component:
   - component: {fileID: 886929824}
   - component: {fileID: 886929823}
+  - component: {fileID: 1900300501}
   m_Layer: 0
   m_Name: Player Controller
   m_TagString: Untagged
@@ -9344,3 +9345,15 @@ SceneRoots:
   - {fileID: 568762499}
   - {fileID: 902586480}
   - {fileID: 2007956204}
+--- !u!114 &1900300501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886929822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb98a1de6b7e742698c4183d1b34ad7c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Level03ChapterFlow
