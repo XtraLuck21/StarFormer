@@ -14,7 +14,7 @@ public static class Level03PrototypeVerification
     static Keyboard keyboard; static int step; static float since; static double deadline,nextLog; static bool passed;
     static Key[] held=Array.Empty<Key>(); static string mode; static int previousRoom;
     static Level03PrototypeVerification(){EditorApplication.playModeStateChanged+=Changed;}
-    public static void Carrier()=>Begin("carrier"); public static void Fire()=>Begin("fire-rope");
+    public static void Carrier()=>Begin("carrier"); public static void Fire()=>Level03OpeningVerification.Run();
     static void Begin(string value)
     {
         EditorSceneManager.OpenScene("Assets/Scenes/Level03-"+value+".unity");

@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 /// <summary>A bounded hearth flame, one consumable rope, and a bridge that locks open.</summary>
 public sealed class Level03FireRopeRoom : MonoBehaviour
@@ -18,10 +17,10 @@ public sealed class Level03FireRopeRoom : MonoBehaviour
     public bool BridgeDown { get; private set; }
     public bool Completed { get; private set; }
     public bool WindReachesHearth { get; private set; }
-    void Awake() { PlayerPossessionController.ResetCheckpointSession(); }
+    void Awake() { if (player.GetComponent<Level03ChapterFlow>() == null) PlayerPossessionController.ResetCheckpointSession(); }
     void Update()
     {
-        roomCamera.orthographicSize = Mathf.Max(5.2f, 12.5f / roomCamera.aspect);
+        roomCamera.orthographicSize = Mathf.Max(5.8f, 17.5f / roomCamera.aspect);
         Vector2 source = hearth.position;
         Vector2 delta = source - (Vector2)fan.transform.position;
         WindReachesHearth = fan.IsBlowing && delta.x * fan.Facing > 0 && Mathf.Abs(delta.x) < fan.MaxRange && Mathf.Abs(delta.y) < fan.AirflowWidth * .5f;
@@ -46,8 +45,13 @@ public sealed class Level03FireRopeRoom : MonoBehaviour
             rope.SetPosition(1, new Vector3(0,6.4f,0));
             rope.SetPosition(2, ropeTarget.transform.position);
         }
-        if (player.CurrentBody != null && BridgeDown && exitSensor.bounds.Intersects(player.CurrentBody.BodyCollider.bounds))
-        { Completed = true; exitLight.color = Color.green; status.text = "CLEAR"; }
-        if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame && !player.IsRestarting) player.ConfirmManualRestart(true);
+        if (!Completed && player.isActiveAndEnabled && !player.IsDead && !player.IsRestarting &&
+            Time.timeScale > 0 && player.CurrentBody != null && BridgeDown &&
+            exitSensor.IsTouching(player.CurrentBody.BodyCollider))
+        {
+            var flow = player.GetComponent<Level03ChapterFlow>();
+            if (flow == null || flow.TryEnterWater())
+            { Completed = true; exitLight.color = Color.green; status.text = "SAVED / ENTERING WATER"; }
+        }
     }
 }

@@ -28,7 +28,7 @@ public sealed class Level03WaterRoom : MonoBehaviour
     static readonly Color Off = new Color(.25f,.29f,.34f);
     void Awake()
     {
-        PlayerPossessionController.ResetCheckpointSession();
+        if (player.GetComponent<Level03ChapterFlow>() == null) PlayerPossessionController.ResetCheckpointSession();
         leftBoltRest = leftBolt != null ? leftBolt.position : Vector3.zero;
         rightBoltRest = rightBolt != null ? rightBolt.position : Vector3.zero;
         paddleRest = rightPaddle != null ? rightPaddle.position : Vector3.zero;

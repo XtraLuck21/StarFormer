@@ -51,7 +51,8 @@ public sealed class RestartMenuUI : MonoBehaviour
         backdrop.anchorMax = Vector2.one;
         backdrop.offsetMin = backdrop.offsetMax = Vector2.zero;
 
-        bool hasCheckpoint = player.HasSavedCheckpoint;
+        bool chapter = player.GetComponent<Level03ChapterFlow>() != null;
+        bool hasCheckpoint = player.HasSavedCheckpoint || chapter;
         float height = hasCheckpoint ? 360f : 280f;
         RectTransform panel = AddImage("Choices", backdrop, new Color(0.055f, 0.08f, 0.12f, 1f));
         panel.sizeDelta = new Vector2(560f, height);
@@ -61,10 +62,10 @@ public sealed class RestartMenuUI : MonoBehaviour
         float y = hasCheckpoint ? 45f : 5f;
         if (hasCheckpoint)
         {
-            buttons.Add(AddButton("Return to Checkpoint", panel, y, () => Restart(false)));
+            buttons.Add(AddButton(chapter && !Level03ChapterFlow.HasWaterCheckpoint ? "Retry from Level Start" : "Return to Checkpoint", panel, y, () => Restart(false)));
             y -= 80f;
         }
-        buttons.Add(AddButton("Restart Level", panel, y, () => Restart(true)));
+        buttons.Add(AddButton(chapter ? "Restart Level 3" : "Restart Level", panel, y, () => Restart(true)));
         buttons.Add(AddButton("Cancel", panel, y - 80f, Close));
 
         // Keep keyboard navigation inside the dialog, with Cancel selected initially.
