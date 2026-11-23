@@ -9,6 +9,8 @@ public class RatchetingCeiling : MonoBehaviour
     [SerializeField, Min(0f)] private float maximumRise = 3.5f;
     [SerializeField, Min(0.01f)] private float ballLiftStep = 0.6f;
     [SerializeField, Min(0.01f)] private float liftSpeed = 3f;
+    [Tooltip("Minimum time between accepted Ball strikes. Longer intervals make individual ratchet steps visible.")]
+    [SerializeField, Min(.15f)] private float minimumBallHitInterval = .15f;
     [Tooltip("Box lifts the door; controlled Ball landings on its top lower it instead of lifting it from below.")]
     [SerializeField] private bool ballPushesDown;
 
@@ -108,7 +110,7 @@ public class RatchetingCeiling : MonoBehaviour
             targetBottom = ballPushesDown
                 ? Mathf.Max(minimumBottom, targetBottom - ballLiftStep)
                 : Mathf.Min(maximumBottom, targetBottom + ballLiftStep);
-            nextBallHitTime = Time.time + 0.15f;
+            nextBallHitTime = Time.time + minimumBallHitInterval;
             break;
         }
     }
