@@ -282,6 +282,7 @@ public static class Level03WaterCarrierVerification
             nextReport=EditorApplication.timeSinceStartup+2;
             File.AppendAllText(Output,$"carrier step={step} form={body.Form} pos={pos} cart={carrier.carrier.position.x:F2}\n");
         }
+        if(step>=106 && step<=113) Check(body.Form==BodyForm.Spider,"No return to Box after Spider handoff");
         switch(step)
         {
             case 100:
@@ -298,10 +299,8 @@ public static class Level03WaterCarrierVerification
                 Check(Button("Return to Checkpoint")!=null && Button("Restart Level 3")!=null,"Unified chapter choices");
                 Button("Cancel").onClick.Invoke();Check(Time.timeScale==1,"Cancel resumes Carrier");Go(102,Key.D);break;
             case 102:
-                if(carrier.carrier.position.x>8.15f)Go(103,Key.A);break;
-            case 103:if(Time.time-since>.6f)Go(104,Key.J);break;
-            case 104:
-                if(Time.time-since>1.2f){Check(body.BodyCollider.bounds.size.y>1.9f,"Largest Box obstruction");Go(105,Key.A);}break;
+                if(carrier.carrier.position.x>7.5f)Go(103,Key.A);break;
+            case 103:if(Time.time-since>.6f)Go(105,Key.A);break;
             case 105:if(body.Form==BodyForm.Spider)Go(106,Key.A);break;
             case 106:
                 Check(body.Form==BodyForm.Spider,"Spider keeps control on bypass");
@@ -316,11 +315,11 @@ public static class Level03WaterCarrierVerification
             case 110:if(Time.time-since>1.3f)Go(111,Key.D);break;
             case 111:
                 Check(body.Form==BodyForm.Spider,"Retain Spider on cart approach");
-                if(pos.y>3.8f && pos.x>7.8f){Go(112);Cast(body,new Vector2(10,5));}break;
+                if(pos.y>3.8f && pos.x>7.4f){Go(112);Cast(body,new Vector2(10,5));}break;
             case 112:if(Time.time-since>1.3f)Go(113,Key.D);break;
             case 113:
                 if(!carrier.Completed)break;
-                Capture("carrier-clear");File.AppendAllText(Output,"PASS: Carrier push, enlarged Box bypass, climb, actual silk ability and upper exit\n");
+                Capture("carrier-clear");File.AppendAllText(Output,"PASS: Carrier single push, one Box-to-Spider handoff, bypass, climb, actual silk ability and upper exit\n");
                 Go(114,Key.R);break;
             case 114:
                 held=Array.Empty<Key>();

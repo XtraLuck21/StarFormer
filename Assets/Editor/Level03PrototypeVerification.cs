@@ -14,6 +14,7 @@ public static class Level03PrototypeVerification
     static Keyboard keyboard; static int step; static float since; static double deadline,nextLog; static bool passed;
     static Key[] held=Array.Empty<Key>(); static string mode; static int previousRoom;
     static Level03PrototypeVerification(){EditorApplication.playModeStateChanged+=Changed;}
+    [MenuItem("StarFormer/Level03/Verify Carrier Single Push")]
     public static void Carrier()=>Begin("carrier"); public static void Fire()=>Level03OpeningVerification.Run();
     static void Begin(string value)
     {
@@ -40,6 +41,7 @@ public static class Level03PrototypeVerification
             Check(!p.IsDead,"No deaths");
             if(mode=="carrier"){
                 var r=Object.FindFirstObjectByType<Level03CarrierRoom>();
+                if(step>=4 && step<=11) Check(b.Form==BodyForm.Spider,"No further form switching after Spider handoff");
                 switch(step){
                 case 0:
                     if(Time.time-since>1){
@@ -48,12 +50,9 @@ public static class Level03PrototypeVerification
                     }
                     break;
                 case 1:
-                    if(r.carrier.position.x>8.15f){Log("PASS cart travels through old stop without activating anything");Go(2,Key.A);}
+                    if(r.carrier.position.x>7.5f){Log("PASS single continuous push parks between the upper platforms");Go(2,Key.A);}
                     break;
-                case 2:if(Time.time-since>.6f)Go(21,Key.J);break;
-                case 21:
-                    if(Time.time-since>1.2f){Check(b.BodyCollider.bounds.size.y>1.9f,"Test largest Box obstruction");Go(3,Key.A);}
-                    break;
+                case 2:if(Time.time-since>.6f)Go(3,Key.A);break;
                 case 3:if(b.Form==BodyForm.Spider)Go(4,Key.A);break;
                 case 4:
                     Check(b.Form==BodyForm.Spider,"Keep Spider while climbing bypass");
@@ -69,16 +68,17 @@ public static class Level03PrototypeVerification
                     break;
                 case 7:
                     Check(b.Form==BodyForm.Spider,"Cross above Box after separation");
-                    if(pos.x>-3.1f&&pos.y<3.1f){Log("PASS elevated bypass, pause and reversal over enlarged Box");Go(8);Cast(b,new Vector2(pos.x,0));}
+                    if(pos.x>-3.1f&&pos.y<3.1f){Log("PASS Spider bypass keeps control without returning to Box");Go(8);Cast(b,new Vector2(pos.x,0));}
                     break;
                 case 8:if(Time.time-since>1.3f)Go(9,Key.D);break;
                 case 9:
                     Check(b.Form==BodyForm.Spider,"Remain Spider on way to cart");
-                    if(pos.y>3.8f&&pos.x>7.8f){Go(10);Cast(b,new Vector2(10,5));}
+                    Check(r.carrier.position.x>7.2f && r.carrier.position.x<8.21f,"Single parking remains useful");
+                    if(pos.y>3.8f&&pos.x>7.4f){Go(10);Cast(b,new Vector2(10,5));}
                     break;
                 case 10:if(Time.time-since>1.3f)Go(11,Key.D);break;
                 case 11:
-                    if(r.Completed){Capture("clear");Log("PASS free cart placement, silk traversal, exit without visiting old switch platform");previousRoom=r.GetInstanceID();p.ConfirmManualRestart(false);Go(12);}
+                    if(r.Completed){Capture("clear");Log("PASS one push, one Box-to-Spider handoff, cart climb, silk traversal and exit");previousRoom=r.GetInstanceID();p.ConfirmManualRestart(false);Go(12);}
                     break;
                 case 12:
                     if(r.GetInstanceID()!=previousRoom){Check(!r.Completed&&r.carrier.position.x<0,"Restart resets cart and completion");Finish();}
