@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 /// <summary>Two-room finale prototype. Persistent reveals are scoped to this scene's retry session.</summary>
 public sealed class Level03UCLARoom : MonoBehaviour
@@ -42,7 +41,7 @@ public sealed class Level03UCLARoom : MonoBehaviour
     static void ResetSession() { stageEntered = panelCleared = spikesCleared = leftCleared = false; signSteps = 0; }
     void Awake()
     {
-        if (!player.HasCheckpointInCurrentScene) ResetSession();
+        if (!player.IsCurrentCheckpoint("UCLA-stage")) ResetSession();
         if (!stageEntered && player.GetComponent<Level03ChapterFlow>() == null) PlayerPossessionController.ResetCheckpointSession();
         bucketStart = bucket.position; doorStart = entranceDoor.position.y;
         spikeStart = spikeAssembly.transform.position; leftStart = leftCover.transform.position;
@@ -74,7 +73,7 @@ public sealed class Level03UCLARoom : MonoBehaviour
     }
     void FixedUpdate()
     {
-        if (!player.isActiveAndEnabled || player.IsDead || player.IsRestarting) return;
+        if (Completed || !player.isActiveAndEnabled || player.IsDead || player.IsRestarting) return;
         for (int i = 0; i < cargo.Length; i++)
         {
             if (!caught[i] && cargo[i].position.x > -3.35f && cargo[i].position.x < -1.2f && cargo[i].position.y < 1.65f)
@@ -158,16 +157,6 @@ public sealed class Level03UCLARoom : MonoBehaviour
         cable.SetPosition(0, bucket.position + Vector3.up * .85f);
         cable.SetPosition(1, new Vector3(-2.4f,5.7f,0)); cable.SetPosition(2, new Vector3(0,5.7f,0));
         cable.SetPosition(3, entranceDoor.position + Vector2.up * 1.5f);
-        // Linked gameplay uses the shared retry menu. The existing finale shortcut remains available.
-        if (!Completed && player.GetComponent<Level03ChapterFlow>() != null) return;
-        var k = Keyboard.current;
-        if (k != null && k.rKey.wasPressedThisFrame && !player.IsRestarting)
-        {
-            bool full = k.leftShiftKey.isPressed || k.rightShiftKey.isPressed || !stageEntered;
-            if (full) ResetSession();
-            player.enabled = true;
-            player.ConfirmManualRestart(full);
-        }
     }
     void Complete()
     {
@@ -175,7 +164,8 @@ public sealed class Level03UCLARoom : MonoBehaviour
         // A local finale presentation, not a new global release ability or playable form.
         player.ClearInputForRestartMenu();
         if (player.CurrentBody != null) { player.CurrentBody.SetOwner(null); player.CurrentBody.gameObject.SetActive(false); }
-        player.enabled = false;
+        // Keep the controller listening for the shared R menu after the finale.
+        // Its inactive body prevents gameplay movement while the clear presentation remains.
         fan.StopBlowing();
         trojan.SetActive(true); status.text = "TROJAN  /  CLEAR";
     }

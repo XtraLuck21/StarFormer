@@ -5518,8 +5518,7 @@ GameObject:
   - component: {fileID: 1304856427}
   - component: {fileID: 1304856426}
   m_Layer: 0
-  m_Name: Label A / D  move    SPACE  Star jump    Q  pop Bubble    R  retry room   
-    Shift + R  restart
+  m_Name: Label A / D  move    SPACE  Star jump    Q  pop Bubble
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5564,8 +5563,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: A / D  move    SPACE  Star jump    Q  pop Bubble    R  retry room    Shift
-    + R  restart
+  m_text: A / D  move    SPACE  Star jump    Q  pop Bubble
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

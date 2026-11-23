@@ -454,6 +454,9 @@ public class PlayerPossessionController : MonoBehaviour
             return;
         }
 
+        // An inactive host can still display restart choices (for example, a finale).
+        if (currentBody == null || !currentBody.isActiveAndEnabled) return;
+
         if (currentBody != null &&
             currentBody.Form == BodyForm.gravityBall)
         {

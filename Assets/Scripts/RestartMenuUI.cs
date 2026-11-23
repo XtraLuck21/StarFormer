@@ -62,10 +62,10 @@ public sealed class RestartMenuUI : MonoBehaviour
         float y = hasCheckpoint ? 45f : 5f;
         if (hasCheckpoint)
         {
-            buttons.Add(AddButton(chapter && !Level03ChapterFlow.HasCheckpoint && !player.HasSavedCheckpoint ? "Retry from Level Start" : "Return to Checkpoint", panel, y, () => Restart(false)));
+            buttons.Add(AddButton("Return to Checkpoint", panel, y, () => Restart(false)));
             y -= 80f;
         }
-        buttons.Add(AddButton(chapter ? "Restart Level 3" : "Restart Level", panel, y, () => Restart(true)));
+        buttons.Add(AddButton("Restart Level", panel, y, () => Restart(true)));
         buttons.Add(AddButton("Cancel", panel, y - 80f, Close));
 
         // Keep keyboard navigation inside the dialog, with Cancel selected initially.

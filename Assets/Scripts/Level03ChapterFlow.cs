@@ -13,16 +13,19 @@ public sealed class Level03ChapterFlow : MonoBehaviour
     public const string UCLAScene = "Level03-UCLA";
     public const string WaterCheckpoint = "Level03-water-entry";
     public const string CarrierCheckpoint = "Level03-carrier-entry";
+    public const string UCLACheckpoint = "Level03-ucla-entry";
     public static readonly Vector3 WaterSpawn = new Vector3(.2f, 7.1f, 0);
     public static readonly Vector3 CarrierSpawn = new Vector3(-6, .7f, 0);
-    enum Entry { None, Water, Carrier }
+    public static readonly Vector3 UCLASpawn = new Vector3(-11, 2.7f, 0);
+    enum Entry { None, Water, Carrier, UCLA }
     static Entry latestEntry;
     static string pendingArrivalScene;
     public static bool HasCheckpoint => latestEntry != Entry.None;
     public static bool HasWaterCheckpoint => latestEntry == Entry.Water;
     public static bool HasCarrierCheckpoint => latestEntry == Entry.Carrier;
+    public static bool HasUCLACheckpoint => latestEntry == Entry.UCLA;
     public bool IsTransitioning { get; private set; }
-    public string RetryScene => gameObject.scene.name == UCLAScene && player.HasCheckpointInCurrentScene ? UCLAScene : latestEntry == Entry.Carrier ? CarrierScene : latestEntry == Entry.Water ? WaterScene : StartScene;
+    public string RetryScene => gameObject.scene.name == UCLAScene && player.HasCheckpointInCurrentScene ? UCLAScene : latestEntry == Entry.UCLA ? UCLAScene : latestEntry == Entry.Carrier ? CarrierScene : latestEntry == Entry.Water ? WaterScene : StartScene;
     PlayerPossessionController player;
     Rigidbody2D frozenBody;
     bool wasSimulated, arrival;
@@ -46,6 +49,13 @@ public sealed class Level03ChapterFlow : MonoBehaviour
             latestEntry = Entry.Carrier;
             player.SetCheckpoint(CarrierCheckpoint, CarrierSpawn, false);
         }
+        else if (gameObject.scene.name == UCLAScene)
+        {
+            latestEntry = Entry.UCLA;
+            // Retain the later stage checkpoint when reloading UCLA.
+            if (!player.HasCheckpointInCurrentScene)
+                player.SetCheckpoint(UCLACheckpoint, UCLASpawn, false);
+        }
         arrival = pendingArrivalScene == gameObject.scene.name;
         if (arrival)
         {
@@ -66,7 +76,8 @@ public sealed class Level03ChapterFlow : MonoBehaviour
         RestorePlayer();
         IsTransitioning = false;
         if (fade != null) Destroy(fade.canvas.gameObject);
-        if (gameObject.scene.name == CarrierScene) player.CheckpointFeedback.ShowSaved();
+        if (gameObject.scene.name == CarrierScene || gameObject.scene.name == UCLAScene)
+            player.CheckpointFeedback.ShowSaved();
     }
 
     public bool TryEnterWater()
@@ -90,7 +101,7 @@ public sealed class Level03ChapterFlow : MonoBehaviour
         var room = FindFirstObjectByType<Level03CarrierRoom>();
         if (room == null || player.CurrentBody == null ||
             !room.exitSensor.IsTouching(player.CurrentBody.BodyCollider)) return false;
-        return BeginTransition(UCLAScene, latestEntry, true);
+        return BeginTransition(UCLAScene, Entry.UCLA, true);
     }
 
     bool BeginTransition(string destination, Entry checkpoint, bool useFade)
@@ -113,8 +124,7 @@ public sealed class Level03ChapterFlow : MonoBehaviour
         if (useFade) { MakeFade(0); yield return Fade(0, 1); }
         else yield return new WaitForSecondsRealtime(.35f);
         // Reset transient checkpoint systems before writing the destination entry.
-        // UCLA arrival is not a checkpoint: retain the previous scene's saved entry.
-        if (destination != UCLAScene) PlayerPossessionController.ResetCheckpointSession();
+        PlayerPossessionController.ResetCheckpointSession();
         latestEntry = checkpoint;
         pendingArrivalScene = useFade ? destination : null;
         Time.timeScale = 1;

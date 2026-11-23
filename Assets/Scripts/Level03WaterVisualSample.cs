@@ -67,9 +67,15 @@ public sealed class Level03WaterVisualSample : MonoBehaviour
             foreach (var point in points)
                 Ring("Pipe joint", point, .17f, new Color(.56f,.72f,.75f), 4);
         }
-        // The platform cutaway must not also cut through the plug that visibly seals the mouth.
-        foreach (var sprite in room.plugBox.GetComponentsInChildren<SpriteRenderer>(true))
-            sprite.sortingOrder += 10;
+        // Keep the whole plug above the plumbing without changing its internal order.
+        // StarVisual rebuilds at order 10 when possessed; offsetting each renderer
+        // made the box tie with (and sometimes hide) that newly enabled star.
+        var plugRenderer = room.plugBox.GetComponent<SpriteRenderer>();
+        var plugSorting = room.plugBox.GetComponent<UnityEngine.Rendering.SortingGroup>();
+        if (plugSorting == null)
+            plugSorting = room.plugBox.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
+        plugSorting.sortingLayerID = plugRenderer.sortingLayerID;
+        plugSorting.sortingOrder = plugRenderer.sortingOrder + 10;
         // New water textures replace the old square flow dots, without changing their state logic.
         foreach (var dot in room.flowDots) dot.GetComponent<SpriteRenderer>().enabled = false;
         BuildRoundStation();

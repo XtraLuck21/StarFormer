@@ -24,7 +24,7 @@ public static class Level03WaterCarrierVerification
     static int leftEvents, rightEvents;
     static bool bubbleExit;
     static double menuAt;
-    static int previousPlayer, uclaVisits;
+    static int previousPlayer;
     static Key[] held = Array.Empty<Key>();
 
     static Level03WaterCarrierVerification()
@@ -39,7 +39,7 @@ public static class Level03WaterCarrierVerification
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 Application.runInBackground = true;
                 leftFirst = true; bubbleExit = !SessionState.GetBool(Running + ".LeftFirst", true);
-                uclaVisits=0; passed=false; pulseSeen=false; sample=null; leftEvents=rightEvents=0;
+                passed=false; pulseSeen=false; sample=null; leftEvents=rightEvents=0;
                 step = 0; since = Time.time; deadline = EditorApplication.timeSinceStartup + 360;
                 EditorApplication.update += Tick;
             }
@@ -259,19 +259,13 @@ public static class Level03WaterCarrierVerification
             if(fire==null)return;
             Check(!Level03ChapterFlow.HasCheckpoint && !fire.RopeBurned && pos.x < -16,"Full Level 3 restart returns to original opening");
             Check(Time.timeScale==1 && body.Form==BodyForm.Star,"Chapter restart restores Star and time");
-            File.AppendAllText(Output,"PASS: continuous Water -> Carrier -> UCLA; entry death returns Carrier, existing UCLA stage checkpoint and full chapter restart\n");
+            File.AppendAllText(Output,"PASS: continuous Water -> Carrier -> UCLA; UCLA entry death/menu recovery, stage checkpoint and full chapter restart\n");
             passed=true;EditorApplication.ExitPlaymode();return;
         }
         var ucla=Object.FindFirstObjectByType<Level03UCLARoom>();
         if(ucla!=null) { TickUCLA(p,ucla);return; }
         var carrier=Object.FindFirstObjectByType<Level03CarrierRoom>();
         if(carrier==null)return;
-        if(step==203)
-        {
-            CheckCarrierReset(p,carrier);
-            File.AppendAllText(Output,"PASS: UCLA entry death returns to existing Carrier checkpoint, no new arrival save\n");
-            Go(102,Key.D);
-        }
         var flow=p.GetComponent<Level03ChapterFlow>();
         if(step<100)
         {
@@ -309,7 +303,7 @@ public static class Level03WaterCarrierVerification
                 if(menu==null || !menu.IsOpen)break;
                 if(EditorApplication.timeSinceStartup-menuAt<.2)break;
                 Check(Time.timeScale==0 && !p.IsRestarting,"R pauses in choices instead of clearing progress");
-                Check(Button("Return to Checkpoint")!=null && Button("Restart Level 3")!=null,"Unified chapter choices");
+                Check(Button("Return to Checkpoint")!=null && Button("Restart Level")!=null,"Unified chapter choices");
                 Button("Cancel").onClick.Invoke();Check(Time.timeScale==1,"Cancel resumes Carrier");Go(102,Key.D);break;
             case 102:
                 if(carrier.carrier.position.x>7.5f)Go(103,Key.A);break;
@@ -352,7 +346,7 @@ public static class Level03WaterCarrierVerification
             case 120:
                 held=Array.Empty<Key>();
                 if(p.GetComponent<RestartMenuUI>()==null || !p.GetComponent<RestartMenuUI>().IsOpen)break;
-                Button("Restart Level 3").onClick.Invoke();Go(121);break;
+                Button("Restart Level").onClick.Invoke();Go(121);break;
         }
         InputSystem.QueueStateEvent(keyboard,new KeyboardState(held));
     }
@@ -362,13 +356,12 @@ public static class Level03WaterCarrierVerification
         var body=p.CurrentBody;Vector2 pos=body.Body.position;
         if(step<200)
         {
-            uclaVisits++;
-            Check(Level03ChapterFlow.HasCarrierCheckpoint && !p.HasCheckpointInCurrentScene,"UCLA arrival does not create checkpoint");
+            Check(Level03ChapterFlow.HasUCLACheckpoint && p.IsCurrentCheckpoint(Level03ChapterFlow.UCLACheckpoint),"UCLA arrival commits its safe entry checkpoint");
             Check(body.Form==BodyForm.Star && Vector2.Distance(pos,new Vector2(-11,2.7f))<.6f,"UCLA uses its safe authored Star entry");
             Check(Object.FindObjectsByType<Level03CarrierRoom>(FindObjectsSortMode.None).Length==0,"Carrier objects unloaded");
             Check(Object.FindObjectsByType<PlayerPossessionController>(FindObjectsSortMode.None).Length==1,"Only one UCLA player");
             Check(!room.StageEntered && !room.DoorOpen,"UCLA starts fresh puzzle");
-            File.AppendAllText(Output,"PASS: Carrier exit -> UCLA safe Star; previous checkpoint retained; old room unloaded\n");
+            File.AppendAllText(Output,"PASS: Carrier exit -> UCLA safe Star; UCLA entry checkpoint saved; old room unloaded\n");
             Go(200);
         }
         if(flow.IsTransitioning){InputSystem.QueueStateEvent(keyboard,new KeyboardState());return;}
@@ -387,10 +380,24 @@ public static class Level03WaterCarrierVerification
                 held=Array.Empty<Key>();
                 var menu=p.GetComponent<RestartMenuUI>();if(menu==null || !menu.IsOpen)break;
                 Check(Time.timeScale==0 && !p.IsRestarting,"UCLA R opens shared retry menu");
-                Check(Button("Return to Checkpoint")!=null,"Previous checkpoint available across scenes");
+                Check(Button("Return to Checkpoint")!=null && Button("Restart Level")!=null,"Unified UCLA retry choices");
                 Button("Cancel").onClick.Invoke();
-                if(uclaVisits==1){p.KillControlledBody(body);Go(203);}else Go(204,Key.D);
+                Check(Time.timeScale==1 && p.IsCurrentCheckpoint(Level03ChapterFlow.UCLACheckpoint),"Cancel resumes without changing the entry checkpoint");
+                previousPlayer=p.GetInstanceID();p.KillControlledBody(body);Go(203);
                 break;
+            case 203:
+                if(p.GetInstanceID()==previousPlayer)break;
+                CheckUCLAEntry(p,room);
+                File.AppendAllText(Output,"PASS: UCLA entry death restores UCLA safe Star and fresh fan puzzle\n");
+                Go(212,Key.R);break;
+            case 212:
+                held=Array.Empty<Key>();if(p.GetComponent<RestartMenuUI>()==null || !p.GetComponent<RestartMenuUI>().IsOpen)break;
+                previousPlayer=p.GetInstanceID();Button("Return to Checkpoint").onClick.Invoke();Go(213);break;
+            case 213:
+                if(p.GetInstanceID()==previousPlayer)break;
+                CheckUCLAEntry(p,room);
+                File.AppendAllText(Output,"PASS: UCLA entry menu retry stays in UCLA and restores time\n");
+                Go(204,Key.D);break;
             case 204:if(body.Form==BodyForm.Fan)Go(205,Key.F);break;
             case 205:
                 if(Time.time-since>.2f)held=Array.Empty<Key>();
@@ -398,7 +405,7 @@ public static class Level03WaterCarrierVerification
             case 206:if(body.Form==BodyForm.Star)Go(207,Key.D);break;
             case 207:
                 if(!room.StageEntered)break;
-                Check(p.IsCurrentCheckpoint("UCLA-stage") && flow.RetryScene==Level03ChapterFlow.UCLAScene,"Existing stage checkpoint takes precedence over Carrier");
+                Check(p.IsCurrentCheckpoint("UCLA-stage") && flow.RetryScene==Level03ChapterFlow.UCLAScene,"Stage checkpoint supersedes UCLA entry");
                 previousPlayer=p.GetInstanceID();p.KillControlledBody(body);Go(208);break;
             case 208:
                 if(p.GetInstanceID()==previousPlayer)break;
@@ -415,9 +422,16 @@ public static class Level03WaterCarrierVerification
                 Go(211,Key.R);break;
             case 211:
                 held=Array.Empty<Key>();if(p.GetComponent<RestartMenuUI>()==null || !p.GetComponent<RestartMenuUI>().IsOpen)break;
-                Button("Restart Level 3").onClick.Invoke();Go(121);break;
+                Button("Restart Level").onClick.Invoke();Go(121);break;
         }
         InputSystem.QueueStateEvent(keyboard,new KeyboardState(held));
+    }
+    static void CheckUCLAEntry(PlayerPossessionController p,Level03UCLARoom room)
+    {
+        Check(p.IsCurrentCheckpoint(Level03ChapterFlow.UCLACheckpoint) && Level03ChapterFlow.HasUCLACheckpoint,"UCLA entry checkpoint survives retry");
+        Check(p.CurrentBody.Form==BodyForm.Star && Vector2.Distance(p.CurrentBody.Body.position,Level03ChapterFlow.UCLASpawn)<.6f,"UCLA entry restores safe Star");
+        Check(!room.StageEntered && !room.DoorOpen && room.BallCount==0 && room.SignSteps==0,"UCLA entry resets the puzzle");
+        Check(Time.timeScale==1 && Object.FindObjectsByType<PlayerPossessionController>(FindObjectsSortMode.None).Length==1,"No stale pause or duplicate player");
     }
     static UnityEngine.UI.Button Button(string name)
     {

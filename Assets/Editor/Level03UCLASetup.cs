@@ -106,7 +106,7 @@ public static class Level03UCLASetup
         var helm=Visual("Helmet placeholder",new Vector2(10,5.15f),new Vector2(.9f,.25f),gold);helm.transform.SetParent(room.trojan.transform,true);
         var crest=Visual("Crest placeholder",new Vector2(10,5.4f),new Vector2(.55f,.3f),red);crest.transform.SetParent(room.trojan.transform,true);room.trojan.SetActive(false);
         room.status=Label("",new Vector2(10,5.95f),3.6f);
-        Label("A / D  move    SPACE  Star jump    Q  pop Bubble    R  retry room    Shift + R  restart",new Vector2(11,-.9f),2.5f);
+        Label("A / D  move    SPACE  Star jump    Q  pop Bubble",new Vector2(11,-.9f),2.5f);
         root=parent;
     }
     static Collider2D Button(string name,Vector2 pos,out SpriteRenderer light)

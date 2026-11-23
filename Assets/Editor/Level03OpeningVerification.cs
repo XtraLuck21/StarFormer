@@ -11,7 +11,7 @@ using Object=UnityEngine.Object;
 public static class Level03OpeningVerification
 {
     const string RunKey="L03.Opening.Test";
-    static Keyboard keyboard; static int step; static float since; static double deadline,nextLog; static bool passed;
+    static Keyboard keyboard; static int step; static float since; static double deadline,nextLog; static bool passed, markersVisible;
     static Key[] held=Array.Empty<Key>(); static string mode; static int previousRoom;
     static Level03OpeningVerification(){EditorApplication.playModeStateChanged+=Changed;}
     public static void Run()=>Begin("fire-rope");
@@ -26,7 +26,7 @@ public static class Level03OpeningVerification
     static void Changed(PlayModeStateChange s)
     {
         if(!SessionState.GetBool(RunKey,false))return;
-        if(s==PlayModeStateChange.EnteredPlayMode){mode=SessionState.GetString(RunKey+".Mode","");keyboard=InputSystem.AddDevice<Keyboard>();InputSystem.settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;passed=false;held=Array.Empty<Key>();nextLog=0;step=0;since=Time.time;deadline=EditorApplication.timeSinceStartup+140;EditorApplication.update+=Tick;}
+        if(s==PlayModeStateChange.EnteredPlayMode){mode=SessionState.GetString(RunKey+".Mode","");keyboard=InputSystem.AddDevice<Keyboard>();InputSystem.settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;passed=false;markersVisible=true;held=Array.Empty<Key>();nextLog=0;step=0;since=Time.time;deadline=EditorApplication.timeSinceStartup+140;EditorApplication.update+=Tick;}
         if(s==PlayModeStateChange.EnteredEditMode){EditorApplication.update-=Tick;if(keyboard!=null&&keyboard.added)InputSystem.RemoveDevice(keyboard);SessionState.SetBool(RunKey,false);InputSystem.settings.editorInputBehaviorInPlayMode=(InputSettings.EditorInputBehaviorInPlayMode)SessionState.GetInt(RunKey+".Input",0);InputSystem.settings.backgroundBehavior=(InputSettings.BackgroundBehavior)SessionState.GetInt(RunKey+".Background",0);if(Application.isBatchMode)EditorApplication.Exit(passed?0:1);}
     }
     static void Tick()
@@ -74,12 +74,17 @@ public static class Level03OpeningVerification
                 }break;
                 case 10:if(Time.time-since>.8f){
                     Check(pos.y > 6.4f,"Water entry remains safely grounded");Capture("water-entry");
-                    previousRoom=p.GetInstanceID();p.ConfirmManualRestart(false);Go(11);
+                    Go(40,Key.D);
                 }break;
+                case 40:if(b.Form==BodyForm.Box)Go(41);break;
+                case 41:if(Time.time-since>.3f){RecordBoxMarker(b,"first-entry");Go(42,Key.K);}break;
+                case 42:if(Time.time-since>.3f){RecordBoxMarker(b,"shrunk");Go(43,Key.J);}break;
+                case 43:if(Time.time-since>.3f){RecordBoxMarker(b,"grown");previousRoom=p.GetInstanceID();p.ConfirmManualRestart(false);Go(11);}break;
                 case 11:if(p.GetInstanceID()!=previousRoom){
-                    Check(p.IsCurrentCheckpoint(Level03ChapterFlow.WaterCheckpoint),"Manual retry retains CP");
-                    previousRoom=p.GetInstanceID();p.KillControlledBody(b);Go(12);
+                    Check(p.IsCurrentCheckpoint(Level03ChapterFlow.WaterCheckpoint),"Manual retry retains CP");Go(45,Key.D);
                 }break;
+                case 45:if(b.Form==BodyForm.Box)Go(46);break;
+                case 46:if(Time.time-since>.3f){RecordBoxMarker(b,"after-checkpoint");previousRoom=p.GetInstanceID();p.KillControlledBody(b);Go(12);}break;
                 case 12:if(p.GetInstanceID()!=previousRoom){
                     Check(p.IsCurrentCheckpoint(Level03ChapterFlow.WaterCheckpoint) && b.Form==BodyForm.Star && Time.timeScale==1,"Death restores Water CP and time");
                     Check(pos.x > -.5f && pos.x < .9f && pos.y > 6.4f,"Death restores safe position");
@@ -87,12 +92,38 @@ public static class Level03OpeningVerification
                 }break;
                 case 13:if(r!=null){
                     Check(!Level03ChapterFlow.HasWaterCheckpoint && !r.RopeBurned && pos.x < -16,"Full chapter restart returns to opening and resets rope");
-                    Log("PASS Water manual retry, death recovery, no transition loop, full Level 3 restart");Finish();
+                    Log("PASS Water manual retry, death recovery, no transition loop, full Level 3 restart");Check(markersVisible,"Possessed Box marker must be visible on first entry, resize and checkpoint retry");Log("PASS Water Box marker visibility across entry, resize and checkpoint retry");Finish();
                 }break;
                 }
             }
             InputSystem.QueueStateEvent(keyboard,new KeyboardState(held));
         }catch(Exception e){Log("FAIL "+e);Capture("failure");EditorApplication.ExitPlaymode();}
+    }
+    static void RecordBoxMarker(PossessableBody body,string phase)
+    {
+        var mark=body.GetComponentInChildren<StarVisual>(true).GetComponent<SpriteRenderer>();
+        var box=body.GetComponent<SpriteRenderer>();
+        Check(body.IsControlled && mark.gameObject.activeInHierarchy && mark.enabled && mark.sprite!=null,"Box owns an active generated star marker");
+        Capture("box-marker-"+phase);
+        // Compare actual camera pixels with and without the marker: an active renderer
+        // alone does not prove that the box or plumbing is not drawing over it.
+        var camera=Camera.main;var old=RenderTexture.active;var target=camera.targetTexture;
+        var rt=new RenderTexture(1600,900,24);var tex=new Texture2D(1600,900,TextureFormat.RGB24,false);
+        int changed=0;
+        try
+        {
+            camera.targetTexture=rt;camera.Render();RenderTexture.active=rt;
+            tex.ReadPixels(new Rect(0,0,1600,900),0,0);tex.Apply();var shown=tex.GetPixels32();
+            mark.enabled=false;camera.Render();tex.ReadPixels(new Rect(0,0,1600,900),0,0);tex.Apply();var hidden=tex.GetPixels32();
+            for(int i=0;i<shown.Length;i++)if(Mathf.Abs(shown[i].r-hidden[i].r)+Mathf.Abs(shown[i].g-hidden[i].g)+Mathf.Abs(shown[i].b-hidden[i].b)>20)changed++;
+        }
+        finally
+        {
+            mark.enabled=true;camera.targetTexture=target;RenderTexture.active=old;
+            Object.DestroyImmediate(tex);rt.Release();Object.DestroyImmediate(rt);
+        }
+        bool visible=changed>4;markersVisible &= visible;
+        Log($"BOX MARKER {phase}: visible={visible} changedPixels={changed} boxOrder={box.sortingOrder} markerOrder={mark.sortingOrder}");
     }
     static void Go(int n,params Key[] keys){step=n;since=Time.time;held=keys;}
     static void Check(bool c,string s){if(!c)throw new Exception(s);}
