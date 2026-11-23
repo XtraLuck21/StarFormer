@@ -50,6 +50,21 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Mainmenu.unity
     guid: f55470b11274c45348b65232721ac362
+  - enabled: 1
+    path: Assets/Scenes/Level03-water.unity
+    guid: aac54e7c1dc71448ebc9888e9de59d7d
+  - enabled: 1
+    path: Assets/Scenes/Level03-carrier.unity
+    guid: cbe57c5a90b374e85a1f9185fd6b66f9
+  - enabled: 1
+    path: Assets/Scenes/Level03-fire-rope.unity
+    guid: c7355883043c045e2b7a285775f7b032
+  - enabled: 1
+    path: Assets/Scenes/Level03-UCLA.unity
+    guid: 503bec9d7842f401f8a9037c75ddab3e
+  - enabled: 1
+    path: Assets/Scenes/Level03-end.unity
+    guid: 2c943fd71fd4e4199be1d9a6346616d2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
