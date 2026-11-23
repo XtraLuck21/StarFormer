@@ -19,6 +19,8 @@ public sealed class Level03WaterRoom : MonoBehaviour
     public Transform[] flowDots;
     Vector3 leftBoltRest, rightBoltRest, paddleRest;
     float leftTravel, rightTravel;
+    public int WaterMotion { get; private set; }
+    public event System.Action<bool> TaskLatched;
     public bool LeftComplete { get; private set; }
     public bool RightComplete { get; private set; }
     public bool Completed { get; private set; }
@@ -42,15 +44,19 @@ public sealed class Level03WaterRoom : MonoBehaviour
         // Cover the whole visible aperture, not an invisible size/position button.
         InletBlocked = plugBox.isActiveAndEnabled && box.min.x <= mouth.min.x + .025f &&
             box.max.x >= mouth.max.x - .025f && box.min.y <= mouth.min.y + .025f && box.max.y >= mouth.max.y - .025f;
+        float previousWater = WaterProgress;
         WaterProgress = Mathf.MoveTowards(WaterProgress, InletBlocked ? 1f : 0f,
             Time.fixedDeltaTime / Mathf.Max(.1f, transferSeconds));
+        WaterMotion = WaterProgress > previousWater ? 1 : WaterProgress < previousWater ? -1 : 0;
         ApplyWater();
         var current = player.CurrentBody;
         if (current == null || !current.IsReady) return;
         // Every controlled form operates either mechanism by actual contact.
         // Water and room geometry suggest solutions, not a form whitelist.
-        if (leftTask.IsTouching(current.BodyCollider)) LeftComplete = true;
-        if (rightTask.IsTouching(current.BodyCollider)) RightComplete = true;
+        if (!LeftComplete && leftTask.IsTouching(current.BodyCollider))
+        { LeftComplete = true; TaskLatched?.Invoke(true); }
+        if (!RightComplete && rightTask.IsTouching(current.BodyCollider))
+        { RightComplete = true; TaskLatched?.Invoke(false); }
         exitGate.SetActive(!(LeftComplete && RightComplete));
         if (LeftComplete && RightComplete && exitSensor.IsTouching(current.BodyCollider)) Completed = true;
     }
@@ -77,19 +83,19 @@ public sealed class Level03WaterRoom : MonoBehaviour
         if(leftHandle) leftHandle.localRotation=Quaternion.Euler(0,0,-45*leftTravel);
         if(rightPaddle) rightPaddle.position=paddleRest+Vector3.up*rightTravel*.18f;
         Paint(sourcePipe,Water); Paint(leftPipe,InletBlocked?Water:Off); Paint(rightPipe,InletBlocked?Off:Water);
-        Paint(drainPipe,WaterProgress<.999f?Water:Off);
-        Paint(leftLink,LeftComplete?Color.green:new Color(.35f,.55f,.35f));
-        Paint(rightLink,RightComplete?Color.green:new Color(.55f,.35f,.7f));
+        Paint(drainPipe,WaterMotion > 0 ? Water : Off);
+        Paint(leftLink, new Color(.32f,.38f,.42f));
+        Paint(rightLink, new Color(.32f,.38f,.42f));
         if(flowDots != null && flowDots.Length >= 12)
         {
-            Flow(sourcePipe,0,true); Flow(leftPipe,3,InletBlocked);
-            Flow(rightPipe,6,!InletBlocked); Flow(drainPipe,9,WaterProgress<.999f);
+            Flow(sourcePipe,0,WaterMotion != 0); Flow(leftPipe,3,WaterMotion != 0, WaterMotion < 0);
+            Flow(rightPipe,6,WaterMotion < 0); Flow(drainPipe,9,WaterMotion > 0);
         }
         if(roomCamera) roomCamera.orthographicSize=Mathf.Max(7.2f,15.5f/Mathf.Max(.6f,roomCamera.aspect));
         if(status) status.text=Completed?"✓":"";
     }
     static void Paint(LineRenderer line,Color color) { if(line) line.startColor=line.endColor=color; }
-    void Flow(LineRenderer line,int offset,bool active)
+    void Flow(LineRenderer line,int offset,bool active, bool reverse = false)
     {
         if(!line) return;
         for(int i=0;i<3;i++)
@@ -97,6 +103,7 @@ public sealed class Level03WaterRoom : MonoBehaviour
             var dot=flowDots[offset+i]; dot.gameObject.SetActive(active);
             float t=Mathf.Repeat(Time.time*.28f+i/3f,1);
             float length=0; for(int p=1;p<line.positionCount;p++) length+=Vector3.Distance(line.GetPosition(p-1),line.GetPosition(p));
+            if (reverse) t = 1f - t;
             float distance=t*length;
             for(int p=1;p<line.positionCount;p++)
             {

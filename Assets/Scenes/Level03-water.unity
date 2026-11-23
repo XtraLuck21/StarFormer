@@ -3335,7 +3335,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5667407698696609276, guid: a37297e5a4e1148afae2e78a4843804d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.1
+      value: 1.35
       objectReference: {fileID: 0}
     - target: {fileID: 5667407698696609276, guid: a37297e5a4e1148afae2e78a4843804d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5685,6 +5685,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1377204484}
   - component: {fileID: 1377204483}
+  - component: {fileID: 1900300301}
   m_Layer: 0
   m_Name: Level03 - Water Room Whitebox
   m_TagString: Untagged
@@ -8494,3 +8495,17 @@ SceneRoots:
   - {fileID: 802266312}
   - {fileID: 1464503203}
   - {fileID: 1028133297}
+--- !u!114 &1900300301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377204482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54999bb3de9f4940be47208ec1b6240d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Level03WaterReadability
+  waterSurfaceShader: {fileID: 4800000, guid: e65f64ea82d1411e95f90cfcd022984d, type: 3}
+  waterPipeShader: {fileID: 4800000, guid: 440b01bea96940788a9155eaa791bf51, type: 3}

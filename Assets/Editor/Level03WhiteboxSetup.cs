@@ -59,7 +59,7 @@ public static class Level03WhiteboxSetup
         var left = Water("Left basin", -7.5f, 7, 1.2f);
         var right = Water("Right basin", 8, 8, 4.4f);
         Bubble("Socket handoff Bubble", new Vector2(-2.2f, 6.15f));
-        Bubble("Left inlet Bubble", new Vector2(-4.65f, 2.1f));
+        Bubble("Left inlet Bubble", new Vector2(-4.65f, 1.35f));
         Bubble("Right recovery Bubble", new Vector2(11.4f, .65f));
         var a = Marker("A - Bubble switch", new Vector2(-9.4f, .75f), new Vector2(.65f, .65f), Color.cyan);
         var b = Marker("B - Ball target", new Vector2(9.5f, 2.98f), new Vector2(.65f, .15f), new Color(.8f, .5f, 1));
