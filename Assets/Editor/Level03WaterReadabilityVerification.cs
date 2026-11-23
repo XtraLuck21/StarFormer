@@ -95,6 +95,8 @@ public static class Level03WaterReadabilityVerification
                 case 0:
                     if (Time.time - since < 1) break;
                     Check(!room.flowDots[9].gameObject.activeSelf,"No idle drainage");
+                    // Standalone mechanism fixture. The separate WaterCarrier test covers the real exit.
+                    Object.Destroy(room.player.GetComponent<Level03ChapterFlow>());
                     sample=room.GetComponent<Level03WaterVisualSample>();
                     Check(sample!=null && sample.MaterialsReady,"Sample materials ready");
                     Check(!ShaderUtil.ShaderHasError(room.leftWater.GetComponent<SpriteRenderer>().sharedMaterial.shader),"Surface shader compiled");

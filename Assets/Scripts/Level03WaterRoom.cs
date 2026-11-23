@@ -38,7 +38,7 @@ public sealed class Level03WaterRoom : MonoBehaviour
     }
     void FixedUpdate()
     {
-        if (player == null || player.IsDead || player.IsRestarting) return;
+        if (player == null || !player.isActiveAndEnabled || player.IsDead || player.IsRestarting) return;
         Bounds box = plugBox.BodyCollider.bounds;
         Bounds mouth = pipeMouth.bounds;
         // Cover the whole visible aperture, not an invisible size/position button.
@@ -58,7 +58,11 @@ public sealed class Level03WaterRoom : MonoBehaviour
         if (!RightComplete && rightTask.IsTouching(current.BodyCollider))
         { RightComplete = true; TaskLatched?.Invoke(false); }
         exitGate.SetActive(!(LeftComplete && RightComplete));
-        if (LeftComplete && RightComplete && exitSensor.IsTouching(current.BodyCollider)) Completed = true;
+        if (!Completed && LeftComplete && RightComplete && exitSensor.IsTouching(current.BodyCollider))
+        {
+            var flow = player.GetComponent<Level03ChapterFlow>();
+            if (flow == null || flow.TryEnterCarrier()) Completed = true;
+        }
     }
     void ApplyWater()
     {

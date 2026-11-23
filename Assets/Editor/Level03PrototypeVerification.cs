@@ -78,7 +78,7 @@ public static class Level03PrototypeVerification
                     break;
                 case 10:if(Time.time-since>1.3f)Go(11,Key.D);break;
                 case 11:
-                    if(r.Completed){Capture("clear");Log("PASS free cart placement, silk traversal, exit without visiting old switch platform");previousRoom=r.GetInstanceID();p.ConfirmManualRestart(true);Go(12);}
+                    if(r.Completed){Capture("clear");Log("PASS free cart placement, silk traversal, exit without visiting old switch platform");previousRoom=r.GetInstanceID();p.ConfirmManualRestart(false);Go(12);}
                     break;
                 case 12:
                     if(r.GetInstanceID()!=previousRoom){Check(!r.Completed&&r.carrier.position.x<0,"Restart resets cart and completion");Finish();}
