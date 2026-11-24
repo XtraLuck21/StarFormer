@@ -82,18 +82,15 @@ public class LevelTransitionUI : MonoBehaviour
         transition.BindCompletionHome(completion.NextLevelButton);
     }
 
-    public static void ShowLevel2Completion(string menuSceneName, PlayerPossessionController playerController, Sprite starWithExam)
+    public static void ShowLevel2Completion(string nextSceneName, PlayerPossessionController playerController, Sprite starWithExam)
     {
-        if (starWithExam == null)
-        {
-            ShowFinalResult(menuSceneName, playerController, "Level2Complete/StarStudying",
-                "Level Complete!", "You made it to class on time. You are a super star now!");
-            return;
-        }
+        // Keep the same Next Level / Home destinations even if the scene's illustration reference is missing.
+        if (starWithExam == null) starWithExam = Resources.Load<Sprite>("Level2Complete/StarWithExam");
         LevelTransitionUI transition = Begin(playerController);
         if (transition == null) return;
         var completion = transition.gameObject.AddComponent<Level2CompletionUI>();
-        completion.Initialize(starWithExam, () => transition.ContinueToScene(menuSceneName));
+        completion.Initialize(starWithExam, () => transition.ContinueToScene(nextSceneName));
+        transition.BindCompletionHome(completion.NextLevelButton);
     }
 
     private void BindCompletionHome(Button nextLevel)

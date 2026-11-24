@@ -14,10 +14,11 @@ public sealed class Level2CompletionUI : SchoolCompletionCard
 
     protected override bool AnimateIllustration => false;
 
-    public void Initialize(Sprite starWithExam, Action backToMap)
+    public void Initialize(Sprite starWithExam, Action continueToNextLevel)
     {
-        InitializeCard(starWithExam, backToMap, "Level 2 Complete!", null, "Back to Map  \u2192",
+        InitializeCard(starWithExam, continueToNextLevel, "Level 2 Complete!", null, "Next Level  \u2192",
             illustrationY: 136f);
+        Illustration.GetComponent<Image>().enabled = starWithExam != null;
         Sprite bareStar = Resources.Load<Sprite>("Level2Complete/ExamStar");
         Sprite heldExam = Resources.Load<Sprite>("Level2Complete/HeldExam");
         if (bareStar != null && heldExam != null)
