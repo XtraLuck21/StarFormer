@@ -74,7 +74,20 @@ public static class Level03UCLAVerification
                 case 211:if(Time.time-since>.7f){Check(r.VictoryPosition.x<victoryPoint.x-2&&Mathf.Abs(r.VictoryPosition.y-victoryPoint.y)<.01f,"Victory Star walks left without jumping");Check(!b.gameObject.activeSelf&&!r.fan.IsBlowing&&r.Score==3,"Victory ignores abilities and keeps completed score");Go(212,Key.D);}break;
                 case 212:if(Time.time-since>3){Check(Mathf.Abs(r.VictoryPosition.x-21.4f)<.02f,"Victory right boundary holds");Go(213,Key.A);}break;
                 case 213:if(Time.time-since>4.5f){Check(Mathf.Abs(r.VictoryPosition.x-2.2f)<.02f,"Victory left boundary holds");Go(214,Key.D);}break;
-                case 214:if(Time.time-since>1.55f){Capture("victory-walk-banner");Log("PASS victory left/right walk, boundaries and no puzzle interactions");Go(24,Key.R);}break;
+                case 214:if(Time.time-since>1.55f){Capture("victory-walk-banner");Log("PASS victory left/right walk, boundaries and no puzzle interactions");
+                    Button("Home · Restart").onClick.Invoke();
+                    Check(Object.FindFirstObjectByType<MainMenuButtonUI>().IsOpen && Time.timeScale==0 && !p.enabled,"Victory Home opens the shared pause menu");
+                    victoryPoint=r.VictoryPosition;pausedAt=EditorApplication.timeSinceStartup;Go(215,Key.D);}break;
+                case 215:
+                    if(EditorApplication.timeSinceStartup-pausedAt<.35)break;
+                    Check(Vector2.Distance(r.VictoryPosition,victoryPoint)<.001f,"Home pauses Victory walking");Capture("victory-home-paused");
+                    Button("Continue Playing").onClick.Invoke();
+                    Check(Time.timeScale==1 && p.enabled && r.Completed && !b.gameObject.activeSelf,"Home Continue keeps Victory and restores time");
+                    Go(216,Key.D);break;
+                case 216:
+                    if(Time.time-since<.4f)break;
+                    Check(r.VictoryPosition.x>victoryPoint.x+1,"Victory walking resumes after Home");
+                    Log("PASS Victory Home pause and resume");Go(24,Key.R);break;
                 case 24:
                     held=Array.Empty<Key>();if(!MenuOpen(p))break;
                     Check(Time.timeScale==0 && !p.IsRestarting,"Finale R opens menu without immediate restart");
