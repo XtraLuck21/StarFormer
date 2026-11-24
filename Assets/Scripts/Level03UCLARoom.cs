@@ -1,5 +1,7 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>Two-room finale prototype. Persistent reveals are scoped to this scene's retry session.</summary>
 public sealed class Level03UCLARoom : MonoBehaviour
@@ -33,7 +35,17 @@ public sealed class Level03UCLARoom : MonoBehaviour
     public int BallCount { get; private set; }
     static bool stageEntered, panelCleared, spikesCleared, leftCleared;
     static int signSteps;
-    readonly bool[] caught = new bool[3];
+    Transform victoryStar;
+    MobileFormControls mobileControls;
+    public Vector2 VictoryPosition => victoryStar != null ? (Vector2)victoryStar.position : Vector2.zero;
+    bool[] caught;
+    Vector2[] cargoSpawns;
+    public PossessableBody pressureBox;
+    public int Score => (leftCleared ? 1 : 0) + (panelCleared ? 1 : 0) + (spikesCleared ? 1 : 0);
+    public bool RightCleared => spikesCleared;
+    public event Action<int> ScoreChanged;
+    int reportedScore;
+    public bool IsCargoCaught(int index) => caught != null && index >= 0 && index < caught.Length && caught[index];
     Vector3 bucketStart, spikeStart, leftStart;
     float doorStart, revealTime;
     Collider2D[] spikeColliders;
@@ -43,6 +55,11 @@ public sealed class Level03UCLARoom : MonoBehaviour
     {
         if (!player.IsCurrentCheckpoint("UCLA-stage")) ResetSession();
         if (!stageEntered && player.GetComponent<Level03ChapterFlow>() == null) PlayerPossessionController.ResetCheckpointSession();
+        victoryStar = trojan.GetComponentInChildren<StarVisual>(true).transform;
+        mobileControls = player.GetComponent<MobileFormControls>();
+        caught = new bool[cargo.Length];
+        cargoSpawns = new Vector2[cargo.Length];
+        for (int i=0; i<cargo.Length; i++) cargoSpawns[i]=cargo[i].position;
         bucketStart = bucket.position; doorStart = entranceDoor.position.y;
         spikeStart = spikeAssembly.transform.position; leftStart = leftCover.transform.position;
         spikeColliders = spikeAssembly.GetComponentsInChildren<Collider2D>();
@@ -58,18 +75,20 @@ public sealed class Level03UCLARoom : MonoBehaviour
     {
         if (stageEntered)
         {
-            BallCount = 3; DoorOpen = true;
+            BallCount = cargo.Length; DoorOpen = true;
             for (int i = 0; i < cargo.Length; i++) Capture(i);
             entranceDoor.position = new Vector2(0, doorStart + 3.8f);
         }
         if (!panelCleared && signSteps > 0) panel.LiftForBox(panel.CurrentBottom + signSteps * .7f);
-        if (leftCleared) { leftCover.SetActive(false); leftRibbons.SetActive(true); leftButtonLight.color = Color.green; }
+        if (leftCleared) { leftCover.SetActive(false); leftRibbons.SetActive(true); leftButtonLight.color = new Color(1,.81f,.35f); }
         RefreshTicks();
         if (panelCleared) { panel.enabled = false; panelCover.SetActive(false); }
-        if (spikesCleared) { spikeAssembly.SetActive(false); ribbons.SetActive(true); buttonLight.color = Color.green; }
+        if (spikesCleared) { spikeAssembly.SetActive(false); ribbons.SetActive(true); buttonLight.color = new Color(1,.81f,.35f); }
         LeftCharge = leftCleared ? 1 : 0; RightCharge = spikesCleared ? 1 : 0;
         UpdateChargeBars();
         trojan.SetActive(false);
+        reportedScore = Score;
+        ScoreChanged?.Invoke(Score);
     }
     void FixedUpdate()
     {
@@ -80,10 +99,10 @@ public sealed class Level03UCLARoom : MonoBehaviour
             { Capture(i); BallCount++; }
             // A missed shot is reusable, never a consumed key.
             if (!caught[i] && cargo[i].position.y < .35f)
-            { cargo[i].position = new Vector2(-6.6f + i * .8f, 2.4f); cargo[i].linearVelocity = Vector2.zero; }
+            { cargo[i].position = cargoSpawns[i]; cargo[i].linearVelocity = Vector2.zero; cargo[i].angularVelocity = 0; }
         }
-        DoorOpen |= BallCount >= 3;
-        bucket.position = Vector3.MoveTowards(bucket.position, bucketStart + Vector3.down * (.3f * BallCount), Time.fixedDeltaTime);
+        DoorOpen |= BallCount >= cargo.Length;
+        bucket.position = Vector3.MoveTowards(bucket.position, bucketStart + Vector3.down * (.9f * BallCount / Mathf.Max(1, cargo.Length)), Time.fixedDeltaTime);
         if (DoorOpen) entranceDoor.MovePosition(Vector2.MoveTowards(entranceDoor.position, new Vector2(0, doorStart + 3.8f), 2 * Time.fixedDeltaTime));
         if (!panelCleared)
         {
@@ -100,27 +119,34 @@ public sealed class Level03UCLARoom : MonoBehaviour
             if (stageEntered)
             {
                 LeftCharge = Charge(LeftCharge, leftCleared, leftButton.bounds.Intersects(body.BodyCollider.bounds));
-                RightCharge = Charge(RightCharge, spikesCleared, highButton.bounds.Intersects(body.BodyCollider.bounds));
+                // The physical box, including its abandoned body, supplies pressure.
+                // No Star/Ball/Bubble can satisfy this floor plate by merely passing through it.
+                bool boxPress = pressureBox != null && pressureBox.gameObject.activeInHierarchy &&
+                    pressureBox.BodyCollider.enabled && pressureBox.IsGrounded() &&
+                    highButton.bounds.Intersects(pressureBox.BodyCollider.bounds) &&
+                    pressureBox.BodyCollider.bounds.min.y <= highButton.bounds.max.y + .03f;
+                RightCharge = Charge(RightCharge, spikesCleared, pressureBox != null ? boxPress : highButton.bounds.Intersects(body.BodyCollider.bounds));
                 UpdateChargeBars();
             }
             if (stageEntered && !leftCleared && LeftCharge >= 1)
-            { leftCleared = true; leftButtonLight.color = Color.green; leftRibbons.SetActive(true); }
+            { leftCleared = true; leftButtonLight.color = new Color(1,.81f,.35f); leftRibbons.SetActive(true); }
             if (stageEntered && !spikesCleared && RightCharge >= 1)
             {
-                spikesCleared = true; buttonLight.color = Color.green;
+                spikesCleared = true; buttonLight.color = new Color(1,.81f,.35f);
                 foreach (var c in spikeColliders) c.enabled = false;
                 ribbons.SetActive(true);
             }
         }
+        if (Score != reportedScore) { reportedScore = Score; ScoreChanged?.Invoke(Score); }
         if (spikesCleared && spikeAssembly.activeSelf)
         {
-            spikeAssembly.transform.position = Vector3.MoveTowards(spikeAssembly.transform.position, spikeStart + Vector3.right * 2.5f, 3 * Time.fixedDeltaTime);
-            if (spikeAssembly.transform.position.x >= spikeStart.x + 2.49f) spikeAssembly.SetActive(false);
+            spikeAssembly.transform.position = Vector3.MoveTowards(spikeAssembly.transform.position, spikeStart + Vector3.up * 5.2f, 4 * Time.fixedDeltaTime);
+            if (spikeAssembly.transform.position.y >= spikeStart.y + 5.19f) spikeAssembly.SetActive(false);
         }
         if (leftCleared && leftCover.activeSelf)
         {
-            leftCover.transform.position = Vector3.MoveTowards(leftCover.transform.position, leftStart + Vector3.left * 2.5f, 3 * Time.fixedDeltaTime);
-            if (leftCover.transform.position.x <= leftStart.x - 2.49f) leftCover.SetActive(false);
+            leftCover.transform.position = Vector3.MoveTowards(leftCover.transform.position, leftStart + Vector3.up * 5.2f, 4 * Time.fixedDeltaTime);
+            if (leftCover.transform.position.y >= leftStart.y + 5.19f) leftCover.SetActive(false);
         }
         if (stageEntered && panelCleared && leftCleared && spikesCleared && !leftCover.activeSelf && !spikeAssembly.activeSelf && !Completed)
         {
@@ -140,19 +166,34 @@ public sealed class Level03UCLARoom : MonoBehaviour
     }
     void RefreshTicks()
     {
-        for (int i = 0; i < signTicks.Length; i++) signTicks[i].color = i < signSteps ? Color.green : new Color(.4f,.45f,.52f);
+        for (int i = 0; i < signTicks.Length; i++) signTicks[i].color = i < signSteps ? new Color(1,.81f,.35f) : new Color(.4f,.45f,.52f);
     }
     void Capture(int i)
     {
         caught[i] = true;
         cargo[i].simulated = false;
         cargo[i].transform.SetParent(bucket, true);
-        cargo[i].transform.localPosition = new Vector3(-.65f + i * .65f, .25f, -.1f);
+        cargo[i].transform.localPosition = new Vector3(-.75f + i * 1.5f / Mathf.Max(1, cargo.Length - 1), .25f, -.1f);
     }
     void Update()
     {
+        // Victory is a local walk-only presentation. Inactive gameplay bodies cannot
+        // possess, jump, blow, resize or trigger mechanisms; the shared R menu remains live.
+        if (Completed && !player.IsRestarting && Time.timeScale > 0f)
+        {
+            float axis=0;
+            if (mobileControls != null && mobileControls.MobileMode) axis=mobileControls.Movement.x;
+            else if (Keyboard.current != null)
+            {
+                var keys=Keyboard.current;
+                axis=(keys.dKey.isPressed||keys.rightArrowKey.isPressed?1:0)-(keys.aKey.isPressed||keys.leftArrowKey.isPressed?1:0);
+            }
+            var position= victoryStar.position;
+            position.x=Mathf.Clamp(position.x+Mathf.Clamp(axis,-1,1)*5*Time.deltaTime,2.2f,21.4f);
+            victoryStar.position=position;
+        }
         roomCamera.orthographicSize = Mathf.Max(4.4f, (stageEntered ? 11.7f : 7.2f) / roomCamera.aspect);
-        var target = new Vector3(stageEntered ? 11 : -6.2f, 3, -10);
+        var target = new Vector3(stageEntered ? 11 : -6.2f, stageEntered ? 4 : 3, -10);
         roomCamera.transform.position = Vector3.Lerp(roomCamera.transform.position, target, 6 * Time.deltaTime);
         cable.SetPosition(0, bucket.position + Vector3.up * .85f);
         cable.SetPosition(1, new Vector3(-2.4f,5.7f,0)); cable.SetPosition(2, new Vector3(0,5.7f,0));
@@ -167,6 +208,10 @@ public sealed class Level03UCLARoom : MonoBehaviour
         // Keep the controller listening for the shared R menu after the finale.
         // Its inactive body prevents gameplay movement while the clear presentation remains.
         fan.StopBlowing();
-        trojan.SetActive(true); status.text = "TROJAN  /  CLEAR";
+        // The finale owns the frame; hide remaining shells behind the equipped Star.
+        foreach(var shell in FindObjectsByType<PossessableBody>(FindObjectsSortMode.None))shell.gameObject.SetActive(false);
+        trojan.SetActive(true); status.text = "TROJAN VICTORY";
+        var equipment = player.GetComponent<Level03StarEquipment>();
+        if (equipment != null) equipment.ShowFinale(trojan.GetComponentInChildren<StarVisual>());
     }
 }

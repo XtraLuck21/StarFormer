@@ -20,6 +20,8 @@ public sealed class Level03StarEquipment : MonoBehaviour
     private SpriteRenderer helmet, armor, spear, shield, halo, core;
     private PossessableBody tracked;
     private SpriteRenderer star;
+    private StarVisual finale;
+    public void ShowFinale(StarVisual visual) { finale = visual; tracked = null; }
     private Transform visuals;
     private readonly List<Material> materials = new List<Material>();
     private float revealAge = 1;
@@ -64,7 +66,11 @@ public sealed class Level03StarEquipment : MonoBehaviour
             if (body != null && body.Form == BodyForm.Star) { HasHelmet = true; revealAge = 0; }
         }
         revealAge += Time.deltaTime;
-        if (tracked != body)
+        if (finale != null)
+        {
+            star = finale.GetComponent<SpriteRenderer>();
+        }
+        else if (tracked != body)
         {
             tracked = body;
             var visual = body != null && body.Form == BodyForm.Star ? body.GetComponentInChildren<StarVisual>(true) : null;

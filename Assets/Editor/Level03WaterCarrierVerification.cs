@@ -448,7 +448,7 @@ public static class Level03WaterCarrierVerification
             case 204:if(body.Form==BodyForm.Fan)Go(205,Key.F);break;
             case 205:
                 if(Time.time-since>.2f){held=Array.Empty<Key>();Check(!p.GetComponent<Level03StarEquipment>().ArmorVisible,"Fan hides armor");}
-                if(room.DoorOpen){Check(room.BallCount==3,"UCLA entry fan puzzle still opens door");Go(206,Key.Q);}break;
+                if(room.DoorOpen){Check(room.BallCount==room.cargo.Length,"UCLA entry fan puzzle still opens door");Go(206,Key.Q);}break;
             case 206:if(body.Form==BodyForm.Star)Go(207,Key.D);break;
             case 207:
                 if(!room.StageEntered)break;

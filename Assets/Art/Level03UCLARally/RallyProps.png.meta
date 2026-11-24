@@ -1,0 +1,554 @@
+fileFormatVersion: 2
+guid: 75201a6939b664259bff83aaf2fba1dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7637553380701735993
+    second: RallyProps_0
+  - first:
+      213: -7111175666496808024
+    second: RallyProps_1
+  - first:
+      213: 6699096073596995012
+    second: RallyProps_2
+  - first:
+      213: 2615814948835816554
+    second: RallyProps_3
+  - first:
+      213: -7676414891894086664
+    second: RallyProps_4
+  - first:
+      213: -8148793461489744058
+    second: RallyProps_5
+  - first:
+      213: 9086460621892003123
+    second: RallyProps_6
+  - first:
+      213: -1273067533581841866
+    second: RallyProps_7
+  - first:
+      213: 6606780458770149199
+    second: RallyProps_8
+  - first:
+      213: -6707912306000360868
+    second: RallyProps_9
+  - first:
+      213: 6530517498291982475
+    second: RallyProps_10
+  - first:
+      213: 8935710732778956222
+    second: RallyProps_11
+  - first:
+      213: 5164671163780536069
+    second: RallyProps_12
+  - first:
+      213: 5765429599645463808
+    second: RallyProps_13
+  - first:
+      213: -348224077916814593
+    second: RallyProps_14
+  - first:
+      213: 2288077192003835973
+    second: RallyProps_15
+  - first:
+      213: 5904402605382754262
+    second: RallyProps_16
+  - first:
+      213: 3378048694456935720
+    second: RallyProps_17
+  - first:
+      213: -2037067799216340050
+    second: RallyProps_18
+  - first:
+      213: 890163942083748246
+    second: RallyProps_19
+  - first:
+      213: -3239881838263497780
+    second: RallyProps_20
+  - first:
+      213: -8972889067573140932
+    second: RallyProps_21
+  - first:
+      213: 8177823466312273002
+    second: RallyProps_22
+  - first:
+      213: -4629600753949570568
+    second: RallyProps_23
+  - first:
+      213: 8970419462417351832
+    second: RallyProps_24
+  - first:
+      213: 4764224677267261105
+    second: RallyProps_25
+  - first:
+      213: -7052485567762136626
+    second: RallyProps_26
+  - first:
+      213: 5527688390289042122
+    second: RallyProps_27
+  - first:
+      213: 3773226893206963281
+    second: RallyProps_28
+  - first:
+      213: 7507157123888061838
+    second: RallyProps_29
+  - first:
+      213: 7710168608133138343
+    second: RallyProps_30
+  - first:
+      213: 7913080276731467208
+    second: RallyProps_31
+  - first:
+      213: -3993391754615955545
+    second: RallyProps_32
+  - first:
+      213: 7725263341843864140
+    second: RallyProps_33
+  - first:
+      213: 234363681447481101
+    second: RallyProps_34
+  - first:
+      213: -2187868547951715640
+    second: RallyProps_35
+  - first:
+      213: -2823309648048471056
+    second: RallyProps_36
+  - first:
+      213: 4420426022692419719
+    second: RallyProps_37
+  - first:
+      213: -7592232172557286315
+    second: RallyProps_38
+  - first:
+      213: -1094931649752900029
+    second: RallyProps_39
+  - first:
+      213: 7833135336487367002
+    second: RallyProps_40
+  - first:
+      213: 8585058548426247145
+    second: RallyProps_41
+  - first:
+      213: 5823240816703926973
+    second: RallyProps_42
+  - first:
+      213: -6510198005900426184
+    second: RallyProps_43
+  - first:
+      213: -6766440869473137899
+    second: RallyProps_44
+  - first:
+      213: -6860986026298671916
+    second: RallyProps_45
+  - first:
+      213: -6988209478194035676
+    second: RallyProps_46
+  - first:
+      213: 7808615856945737755
+    second: RallyProps_47
+  - first:
+      213: -6558624493807089641
+    second: RallyProps_48
+  - first:
+      213: -6390676287169153430
+    second: RallyProps_49
+  - first:
+      213: 5939248337554345343
+    second: RallyProps_50
+  - first:
+      213: 2084429739540951241
+    second: RallyProps_51
+  - first:
+      213: 1420266461734795933
+    second: RallyProps_52
+  - first:
+      213: -3418566533866136470
+    second: RallyProps_53
+  - first:
+      213: -9053141151809677178
+    second: RallyProps_54
+  - first:
+      213: 6771361004114366559
+    second: RallyProps_55
+  - first:
+      213: -5580545632676483986
+    second: RallyProps_56
+  - first:
+      213: -7514064167660859784
+    second: RallyProps_57
+  - first:
+      213: 350540180199050722
+    second: RallyProps_58
+  - first:
+      213: -3326793971044359174
+    second: RallyProps_59
+  - first:
+      213: 4432696363445613418
+    second: RallyProps_60
+  - first:
+      213: 7477746442741060828
+    second: RallyProps_61
+  - first:
+      213: 7568074949305058662
+    second: RallyProps_62
+  - first:
+      213: 1025761240297102286
+    second: RallyProps_63
+  - first:
+      213: -2945702648779925676
+    second: RallyProps_64
+  - first:
+      213: 3603018384310508750
+    second: RallyProps_65
+  - first:
+      213: 8606938891549773079
+    second: RallyProps_66
+  - first:
+      213: -5378775667171469647
+    second: Fan
+  - first:
+      213: 9073351476097207289
+    second: BlueBanner
+  - first:
+      213: -8722527342753658429
+    second: RedBanner
+  - first:
+      213: -6675553739597755054
+    second: Scoreboard
+  - first:
+      213: 6106740496235502331
+    second: Crate
+  - first:
+      213: -5035171132798472105
+    second: CargoBall
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fan
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 542
+        width: 393
+        height: 429
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b6dab75700ca55b0800000000000000
+      internalID: -5378775667171469647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueBanner
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 557
+        width: 349
+        height: 423
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb4a0748150bed70800000000000000
+      internalID: 9073351476097207289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedBanner
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 554
+        width: 351
+        height: 426
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9498f789b53f680800000000000000
+      internalID: -8722527342753658429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scoreboard
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 113
+        width: 529
+        height: 338
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25dce301e3bab53a0800000000000000
+      internalID: -6675553739597755054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crate
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 69
+        width: 382
+        height: 396
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa1c9d50208fb450800000000000000
+      internalID: 6106740496235502331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CargoBall
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 77
+        width: 373
+        height: 379
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750fe3e388a7f1ab0800000000000000
+      internalID: -5035171132798472105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BlueBanner: 9073351476097207289
+      CargoBall: -5035171132798472105
+      Crate: 6106740496235502331
+      Fan: -5378775667171469647
+      RallyProps_0: -7637553380701735993
+      RallyProps_1: -7111175666496808024
+      RallyProps_10: 6530517498291982475
+      RallyProps_11: 8935710732778956222
+      RallyProps_12: 5164671163780536069
+      RallyProps_13: 5765429599645463808
+      RallyProps_14: -348224077916814593
+      RallyProps_15: 2288077192003835973
+      RallyProps_16: 5904402605382754262
+      RallyProps_17: 3378048694456935720
+      RallyProps_18: -2037067799216340050
+      RallyProps_19: 890163942083748246
+      RallyProps_2: 6699096073596995012
+      RallyProps_20: -3239881838263497780
+      RallyProps_21: -8972889067573140932
+      RallyProps_22: 8177823466312273002
+      RallyProps_23: -4629600753949570568
+      RallyProps_24: 8970419462417351832
+      RallyProps_25: 4764224677267261105
+      RallyProps_26: -7052485567762136626
+      RallyProps_27: 5527688390289042122
+      RallyProps_28: 3773226893206963281
+      RallyProps_29: 7507157123888061838
+      RallyProps_3: 2615814948835816554
+      RallyProps_30: 7710168608133138343
+      RallyProps_31: 7913080276731467208
+      RallyProps_32: -3993391754615955545
+      RallyProps_33: 7725263341843864140
+      RallyProps_34: 234363681447481101
+      RallyProps_35: -2187868547951715640
+      RallyProps_36: -2823309648048471056
+      RallyProps_37: 4420426022692419719
+      RallyProps_38: -7592232172557286315
+      RallyProps_39: -1094931649752900029
+      RallyProps_4: -7676414891894086664
+      RallyProps_40: 7833135336487367002
+      RallyProps_41: 8585058548426247145
+      RallyProps_42: 5823240816703926973
+      RallyProps_43: -6510198005900426184
+      RallyProps_44: -6766440869473137899
+      RallyProps_45: -6860986026298671916
+      RallyProps_46: -6988209478194035676
+      RallyProps_47: 7808615856945737755
+      RallyProps_48: -6558624493807089641
+      RallyProps_49: -6390676287169153430
+      RallyProps_5: -8148793461489744058
+      RallyProps_50: 5939248337554345343
+      RallyProps_51: 2084429739540951241
+      RallyProps_52: 1420266461734795933
+      RallyProps_53: -3418566533866136470
+      RallyProps_54: -9053141151809677178
+      RallyProps_55: 6771361004114366559
+      RallyProps_56: -5580545632676483986
+      RallyProps_57: -7514064167660859784
+      RallyProps_58: 350540180199050722
+      RallyProps_59: -3326793971044359174
+      RallyProps_6: 9086460621892003123
+      RallyProps_60: 4432696363445613418
+      RallyProps_61: 7477746442741060828
+      RallyProps_62: 7568074949305058662
+      RallyProps_63: 1025761240297102286
+      RallyProps_64: -2945702648779925676
+      RallyProps_65: 3603018384310508750
+      RallyProps_66: 8606938891549773079
+      RallyProps_7: -1273067533581841866
+      RallyProps_8: 6606780458770149199
+      RallyProps_9: -6707912306000360868
+      RedBanner: -8722527342753658429
+      Scoreboard: -6675553739597755054
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
