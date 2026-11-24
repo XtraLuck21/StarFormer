@@ -2,19 +2,22 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Chapter-local appearance. Entry checkpoints imply the already-earned helmet;
-/// Carrier/UCLA entries also imply armor. Restarting Fire Rope resets both milestones.</summary>
+/// Carrier/UCLA entries also imply armor; UCLA adds ceremonial weapons.
+/// Restarting Fire Rope resets all appearance milestones.</summary>
 [DisallowMultipleComponent, DefaultExecutionOrder(150)]
 public sealed class Level03StarEquipment : MonoBehaviour
 {
     [SerializeField] private Sprite helmetSprite;
     [SerializeField] private Sprite armorSprite;
+    [SerializeField] private Sprite spearSprite;
+    [SerializeField] private Sprite shieldSprite;
     [SerializeField, Range(.5f,1.5f)] private float armorWidth = .88f;
     [SerializeField, Range(-.3f,.3f)] private float armorVerticalOffset = -.06f;
     [SerializeField] private Sprite softGlow;
     [SerializeField] private Material presentationMaterial;
     private PlayerPossessionController player;
     private Level03FireRopeRoom fireRoom;
-    private SpriteRenderer helmet, armor, halo, core;
+    private SpriteRenderer helmet, armor, spear, shield, halo, core;
     private PossessableBody tracked;
     private SpriteRenderer star;
     private Transform visuals;
@@ -24,6 +27,8 @@ public sealed class Level03StarEquipment : MonoBehaviour
     public bool HelmetVisible => helmet != null && helmet.enabled;
     public bool HasArmor { get; private set; }
     public bool ArmorVisible => armor != null && armor.enabled;
+    public bool HasWeapons { get; private set; }
+    public bool WeaponsVisible => spear != null && shield != null && spear.enabled && shield.enabled;
     public bool IsRevealing => HasHelmet && revealAge < .8f;
 
     void Awake()
@@ -32,14 +37,17 @@ public sealed class Level03StarEquipment : MonoBehaviour
         string scene = gameObject.scene.name;
         HasHelmet = scene == Level03ChapterFlow.WaterScene || scene == Level03ChapterFlow.CarrierScene || scene == Level03ChapterFlow.UCLAScene;
         HasArmor = scene == Level03ChapterFlow.CarrierScene || scene == Level03ChapterFlow.UCLAScene;
+        HasWeapons = scene == Level03ChapterFlow.UCLAScene;
         if (scene == Level03ChapterFlow.StartScene) fireRoom = FindFirstObjectByType<Level03FireRopeRoom>();
         visuals = new GameObject("Chapter Star appearance").transform;
         visuals.SetParent(transform, false);
         helmet = Sprite("Trojan helmet A", helmetSprite, 14);
         armor = Sprite("Trojan armor B", armorSprite, 13);
+        spear = Sprite("Trojan short spear B", spearSprite, 15);
+        shield = Sprite("Trojan sun shield B", shieldSprite, 16);
         halo = Sprite("Chapter Star halo", softGlow, 9);
         core = Sprite("Chapter Star inner light", null, 11);
-        helmet.enabled = armor.enabled = halo.enabled = core.enabled = false;
+        helmet.enabled = armor.enabled = spear.enabled = shield.enabled = halo.enabled = core.enabled = false;
     }
 
     void LateUpdate()
@@ -65,6 +73,8 @@ public sealed class Level03StarEquipment : MonoBehaviour
         bool visible = star != null && star.enabled && star.gameObject.activeInHierarchy && !player.IsDead && !player.IsRestarting;
         helmet.enabled = visible && HasHelmet;
         armor.enabled = visible && HasArmor && armorSprite != null;
+        spear.enabled = visible && HasWeapons && spearSprite != null;
+        shield.enabled = visible && HasWeapons && shieldSprite != null;
         // Fire Rope already owns its glow; other chapter scenes use this same appearance.
         halo.enabled = core.enabled = visible && fireRoom == null;
         if (!visible) return;
@@ -74,6 +84,18 @@ public sealed class Level03StarEquipment : MonoBehaviour
             // Entry already grants the outfit; no reveal delay or gameplay state change.
             armor.transform.position = star.bounds.center + Vector3.up * (width * armorVerticalOffset);
             armor.transform.localScale = Vector3.one * (width * armorWidth / armorSprite.bounds.size.x);
+        }
+        // Purely decorative: keep equipment upright like the helmet, with no colliders
+        // or changes to the Star's movement, possession or attack rules.
+        if (spear.enabled)
+        {
+            spear.transform.position = star.bounds.center + new Vector3(-.43f, .15f, 0) * width;
+            spear.transform.localScale = Vector3.one * (width * 1.15f / spearSprite.bounds.size.y);
+        }
+        if (shield.enabled)
+        {
+            shield.transform.position = star.bounds.center + new Vector3(.43f, -.015f, 0) * width;
+            shield.transform.localScale = Vector3.one * (width * .39f / shieldSprite.bounds.size.x);
         }
         float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(revealAge / .8f));
         helmet.transform.position = star.bounds.center + Vector3.up * (width * .25f + (1-t) * .45f);
