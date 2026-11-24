@@ -14,6 +14,8 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
     [SerializeField] private SeesawTilt2D seesaw;
     [SerializeField] private BoxCollider2D board;
     [SerializeField] private Transform[] gears;
+    [SerializeField] private SeesawGear2D yellowGear;
+    private bool gustRequested;
     [SerializeField] private BoxCollider2D entrance;
     [SerializeField] private BoxCollider2D exit;
     [SerializeField] private SeesawGateShatter entranceShatter;
@@ -40,10 +42,14 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
     private LineRenderer boardCrack;
     private LineRenderer entranceCrack;
 
-    private readonly List<LineRenderer> wind =
-        new List<LineRenderer>();
+    private readonly List<(LineRenderer Edge, LineRenderer Highlight)> wind =
+        new List<(LineRenderer, LineRenderer)>();
 
     private Vector3[] boardCrackPoints;
+    // Horizontal offsets along the same top-to-bottom seam used by the two broken faces.
+    private static readonly float[] FractureOffsets = { -.22f, .21f, -.10f, .36f, -.25f, .12f, -.18f };
+    internal static int FractureRows => FractureOffsets.Length;
+    internal static float FractureOffset(int row) => FractureOffsets[row];
     private float finaleImpactProgress;
     private bool boardBroken;
 
@@ -79,7 +85,7 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
 
     public void BeginYellowGust()
     {
-        if (HasStarted ||
+        if (gustRequested || HasStarted ||
             !stage.IsUnlocked ||
             stage.IsRevealing ||
             player.IsDead ||
@@ -88,6 +94,12 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
             return;
         }
 
+        gustRequested = true;
+    }
+
+    private void StartGust()
+    {
+        gustRequested = false;
         HasStarted = true;
         supplies.BeginGustBatch();
         seesaw.HoldLeftForOverload();
@@ -113,14 +125,15 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
 
     private void Update()
     {
-        if (!HasStarted ||
-            player.IsDead ||
+        if (player.IsDead ||
             player.IsRestarting ||
             Time.timeScale <= 0f)
         {
             return;
         }
 
+        if (gustRequested && (yellowGear == null || !yellowGear.WaitingForAssemblyTurn)) StartGust();
+        if (!HasStarted) return;
         elapsed += Time.deltaTime;
 
         if (ReleasedBallCount < 3 &&
@@ -134,6 +147,9 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
         }
 
         AnimateWind();
+        const float purpleRevealSeconds = .8f;
+        if (elapsed - Time.deltaTime < purpleRevealSeconds)
+            stage.RevealPurpleButton(Mathf.Clamp01(elapsed / purpleRevealSeconds));
 
         if (!IsCracked)
             return;
@@ -160,7 +176,7 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             Vector3 point = boardCrackPoints[i];
-            point.x += (i % 2 == 0 ? -1f : 1f) * finaleImpactProgress * .13f;
+            point.x += FractureOffset(i) * finaleImpactProgress * .4f;
             boardCrack.SetPosition(i, point);
         }
 
@@ -199,17 +215,22 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
         );
 
         entranceShatter.SetProgress(breakProgress);
-        exitShatter.SetProgress(breakProgress);
 
         if (breakProgress >= 1f)
         {
             entrance.enabled = false;
-            exit.enabled = false;
             entranceCrack.enabled = false;
             IsPassageOpen = true;
 
             HideEntranceHint();
         }
+    }
+
+    public void RevealTunnelExit(float progress)
+    {
+        if (!exit.enabled) return;
+        exitShatter.SetProgress(progress);
+        if (progress >= 1f) exit.enabled = false;
     }
 
     private void CreateEntranceHint()
@@ -229,7 +250,7 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
         entranceHint.outlineWidth = .15f;
         entranceHint.raycastTarget = false;
 
-        ApplyEntranceExclamation();
+        ApplyEntranceArrow();
 
         MeshRenderer hintRenderer =
             hintObject.GetComponent<MeshRenderer>();
@@ -249,9 +270,9 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
         entranceHintAge = 0f;
     }
 
-    private void ApplyEntranceExclamation()
+    private void ApplyEntranceArrow()
     {
-        entranceHint.text = "!";
+        entranceHint.text = "↓";
         entranceHint.color = Color.yellow;
         entranceHint.fontSize = Mathf.Max(16f, entranceHintFontSize);
         entranceHint.alignment = TextAlignmentOptions.Center;
@@ -266,15 +287,13 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
             Transform oldHint = transform.Find("Spider Entrance Reminder");
             if (oldHint != null) entranceHint = oldHint.GetComponent<TextMeshPro>();
         }
-        if (entranceHint != null) ApplyEntranceExclamation();
+        if (entranceHint != null) ApplyEntranceArrow();
     }
 
     private void UpdateEntranceHint()
     {
         if (entranceHint == null)
             return;
-
-        ApplyEntranceExclamation();
 
         if (breaking ||
             IsPassageOpen ||
@@ -350,16 +369,16 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
             9
         );
 
-        boardCrackPoints = new Vector3[9];
+        boardCrackPoints = new Vector3[FractureOffsets.Length];
         Vector3 center = board.transform.localPosition;
 
         for (int i = 0; i < boardCrackPoints.Length; i++)
         {
             boardCrackPoints[i] = center + new Vector3(
-                i % 2 == 0 ? -.18f : .20f,
+                FractureOffset(i) * .6f,
                 board.size.y *
                 Mathf.Abs(board.transform.localScale.y) *
-                (.5f - i / 8f),
+                (.5f - i / (float)(boardCrackPoints.Length - 1)),
                 0f
             );
         }
@@ -397,28 +416,31 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
 
         CreateEntranceHint();
 
+        var taper = new AnimationCurve(
+            new Keyframe(0f, .2f),
+            new Keyframe(.32f, 1f),
+            new Keyframe(1f, 0f)
+        );
         for (int i = 0; i < 24; i++)
         {
-            wind.Add(
-                Line(
-                    "Leftward Gear Gust",
-                    transform,
-                    new Color(.65f, .87f, 1f, .3f),
-                    .035f,
-                    3
-                )
-            );
+            // A dark edge reads over the sky; the light center stays visible over the beam.
+            var edge = Line("Leftward Gear Gust Edge", transform, new Color(.16f, .36f, .43f, .72f), .13f, 3);
+            var highlight = Line("Leftward Gear Gust Highlight", transform, new Color(.83f, .96f, 1f, .92f), .065f, 3);
+            edge.widthCurve = highlight.widthCurve = taper;
+            highlight.sortingOrder = edge.sortingOrder + 1;
+            wind.Add((edge, highlight));
         }
     }
 
     private void AnimateWind()
     {
+        bool active = IsWindActive;
         for (int i = 0; i < wind.Count; i++)
         {
-            LineRenderer line = wind[i];
-            line.enabled = IsWindActive;
+            var (edge, highlight) = wind[i];
+            edge.enabled = highlight.enabled = active;
 
-            if (!line.enabled)
+            if (!active)
                 continue;
 
             Vector3 point;
@@ -450,18 +472,15 @@ public sealed class SeesawOverloadSequence : MonoBehaviour
 
             for (int j = 0; j < 3; j++)
             {
-                line.SetPosition(
-                    j,
-                    transform.InverseTransformPoint(
-                        point + new Vector3(
-                            j * .45f,
-                            Mathf.Sin(
-                                elapsed * 4f + i + j
-                            ) * .06f,
-                            0f
-                        )
+                Vector3 position = transform.InverseTransformPoint(
+                    point + new Vector3(
+                        j * .45f,
+                        Mathf.Sin(elapsed * 4f + i + j) * .06f,
+                        0f
                     )
                 );
+                edge.SetPosition(j, position);
+                highlight.SetPosition(j, position);
             }
         }
     }
