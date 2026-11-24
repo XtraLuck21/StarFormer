@@ -51,7 +51,7 @@ public static class Level03PrototypeVerification
                     }
                     break;
                 case 1:
-                    if(r.carrier.position.x>7.5f){Log("PASS single continuous push parks between the upper platforms");Go(2,Key.A);}
+                    if(r.carrier.position.x>7.5f){Log("PASS single continuous push reaches the projection area");Go(2,Key.A);}
                     break;
                 case 2:if(Time.time-since>.6f)Go(3,Key.A);break;
                 case 3:if(b.Form==BodyForm.Spider)Go(4,Key.A);break;
@@ -74,7 +74,7 @@ public static class Level03PrototypeVerification
                 case 8:if(Time.time-since>1.3f)Go(9,Key.D);break;
                 case 9:
                     Check(b.Form==BodyForm.Spider,"Remain Spider on way to cart");
-                    Check(r.carrier.position.x>7.2f && r.carrier.position.x<8.21f,"Single parking remains useful");
+                    Check(r.carrier.position.x >= r.GetComponent<Level03CarrierReadability>().PresentationRange.x && r.carrier.position.x <= r.RailLimits.y,"Cart remains in the traversable section of the rail");
                     if(pos.y>3.8f&&pos.x>7.4f){Go(10);Cast(b,new Vector2(10,5));}
                     break;
                 case 10:if(Time.time-since>1.3f)Go(11,Key.D);break;

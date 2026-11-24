@@ -10,19 +10,21 @@ public sealed class Level03CarrierRoom : MonoBehaviour
     public SpriteRenderer exitLight;
     public Camera roomCamera;
     public TMP_Text status;
+    [SerializeField] private Vector2 railLimits = new Vector2(-1f, 11.4f);
+    public Vector2 RailLimits => railLimits;
     public bool Completed { get; private set; }
     void Awake() { if (player.GetComponent<Level03ChapterFlow>() == null) PlayerPossessionController.ResetCheckpointSession(); }
     void FixedUpdate()
     {
         // Rails constrain movement without requiring a particular pushing form.
-        float x = Mathf.Clamp(carrier.position.x, -1f, 8.2f);
+        float x = Mathf.Clamp(carrier.position.x, railLimits.x, railLimits.y);
         if (x != carrier.position.x) { carrier.position = new Vector2(x, carrier.position.y); carrier.linearVelocity = Vector2.zero; }
         if (!player.isActiveAndEnabled || player.IsDead || player.IsRestarting || player.CurrentBody == null) return;
         if (!Completed && exitSensor.IsTouching(player.CurrentBody.BodyCollider))
         {
             var flow = player.GetComponent<Level03ChapterFlow>();
             if (flow == null || flow.TryEnterUCLA())
-            { Completed = true; exitLight.color = Color.green; status.text = "CLEAR"; }
+            { Completed = true; exitLight.color = Color.green; if (status != null) status.text = "CLEAR"; }
         }
     }
     void Update()
