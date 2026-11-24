@@ -17,6 +17,32 @@ public sealed class Level03WaterRoom : MonoBehaviour
     public LineRenderer sourcePipe, leftPipe, rightPipe, drainPipe, leftLink, rightLink;
     public Transform leftBolt, rightBolt, leftHandle, rightPaddle, catchWater;
     public Transform[] flowDots;
+    // A near-aligned, full-size plug can touch its handoff Bubble before sealing.
+    // Seat it once at that handoff, without widening the actual aperture test.
+    const float SeatingReach = .35f;
+    bool seatAfterHandoff;
+    readonly System.Collections.Generic.List<Collider2D> seatingObstacles = new System.Collections.Generic.List<Collider2D>();
+    void OnEnable() { if (player != null) player.PossessionTransferred += OnTransfer; }
+    void OnDisable() { if (player != null) player.PossessionTransferred -= OnTransfer; seatAfterHandoff = false; }
+    void OnTransfer(PossessableBody previous, PossessableBody next)
+    { seatAfterHandoff = previous == plugBox && next != null && next.Form == BodyForm.Bubble; }
+    void SeatPlugAfterHandoff()
+    {
+        Physics2D.SyncTransforms();
+        Bounds box=plugBox.BodyCollider.bounds, mouth=pipeMouth.bounds;
+        float dx=mouth.center.x-box.center.x;
+        if (Mathf.Abs(dx)>SeatingReach || box.size.x<mouth.size.x ||
+            box.min.y>mouth.min.y+.025f || box.max.y<mouth.max.y-.025f) return;
+        // Ignore mere support contact, but never move the plug into another solid.
+        var filter=new ContactFilter2D();filter.SetLayerMask(Physics2D.GetLayerCollisionMask(plugBox.gameObject.layer));filter.useTriggers=false;
+        Vector2 size=(Vector2)box.size-Vector2.one*.03f;
+        Physics2D.OverlapBox((Vector2)box.center+Vector2.right*dx,size,0,filter,seatingObstacles);
+        foreach(var other in seatingObstacles)
+            if(other.attachedRigidbody!=plugBox.Body && !Physics2D.GetIgnoreCollision(plugBox.BodyCollider,other)) return;
+        plugBox.Body.position += Vector2.right*dx;
+        var velocity=plugBox.Body.linearVelocity;velocity.x=0;plugBox.Body.linearVelocity=velocity;
+        Physics2D.SyncTransforms();
+    }
     Vector3 leftBoltRest, rightBoltRest, paddleRest;
     float leftTravel, rightTravel;
     public int WaterMotion { get; private set; }
@@ -39,6 +65,7 @@ public sealed class Level03WaterRoom : MonoBehaviour
     void FixedUpdate()
     {
         if (player == null || !player.isActiveAndEnabled || player.IsDead || player.IsRestarting) return;
+        if (seatAfterHandoff) { seatAfterHandoff=false; SeatPlugAfterHandoff(); }
         Bounds box = plugBox.BodyCollider.bounds;
         Bounds mouth = pipeMouth.bounds;
         // Cover the whole visible aperture, not an invisible size/position button.

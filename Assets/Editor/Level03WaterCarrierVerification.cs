@@ -23,6 +23,8 @@ public static class Level03WaterCarrierVerification
     static float sampledTime;
     static int leftEvents, rightEvents;
     static bool bubbleExit;
+    static float socketApproachX;
+    static bool brightExitSeen,dimExitSeen;
     static double menuAt;
     static int previousPlayer;
     static Key[] held = Array.Empty<Key>();
@@ -39,7 +41,8 @@ public static class Level03WaterCarrierVerification
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 Application.runInBackground = true;
                 leftFirst = true; bubbleExit = !SessionState.GetBool(Running + ".LeftFirst", true);
-                passed=false; pulseSeen=false; sample=null; leftEvents=rightEvents=0;
+                passed=false; pulseSeen=false; brightExitSeen=dimExitSeen=false; sample=null; leftEvents=rightEvents=0;
+                socketApproachX=SessionState.GetFloat(Running+".SocketX",-2.15f);
                 step = 0; since = Time.time; deadline = EditorApplication.timeSinceStartup + 360;
                 EditorApplication.update += Tick;
             }
@@ -60,7 +63,9 @@ public static class Level03WaterCarrierVerification
     public static void Run() => Begin(true);
     [MenuItem("StarFormer/Level03/Verify Water to Carrier to UCLA - Bubble Exit")]
     public static void RunReverse() => Begin(false);
-    static void Begin(bool first)
+    [MenuItem("StarFormer/Level03/Verify Water Offset Socket Handoff")]
+    public static void RunOffset() => Begin(true,-1.9f);
+    static void Begin(bool first,float socketX=-2.15f)
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;
         if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -70,6 +75,7 @@ public static class Level03WaterCarrierVerification
         SessionState.SetInt(Running + ".Background", (int)InputSystem.settings.backgroundBehavior);
         SessionState.SetBool(Running + ".RunBackground", Application.runInBackground);
         SessionState.SetBool(Running + ".LeftFirst", first);
+        SessionState.SetFloat(Running+".SocketX",socketX);
         SessionState.SetBool(Running, true); EditorApplication.EnterPlaymode();
     }
 
@@ -84,7 +90,7 @@ public static class Level03WaterCarrierVerification
             { TickCarrier(); return; }
             if (room == null) room = Object.FindFirstObjectByType<Level03WaterRoom>();
             if (room == null || room.player.CurrentBody == null) return;
-            if (sample != null && sample.PulseVisible && !pulseSeen)
+            if (sample != null && (sample.PulseVisible || (Object.FindFirstObjectByType<Level03WaterCourtyard>() != null && Object.FindFirstObjectByType<Level03WaterCourtyard>().SignalPulseVisible)) && !pulseSeen)
             {
                 pulseSeen=true; Capture("round-signal");
             }
@@ -115,6 +121,8 @@ public static class Level03WaterCarrierVerification
                     room.TaskLatched += left => { if(left) leftEvents++; else rightEvents++; };
                     sampledTime=sample.VisualTime;
                     Check(room.sourcePipe.sharedMaterial.GetFloat("_Flow")>0 && room.rightPipe.sharedMaterial.GetFloat("_Flow")>0,"Initial supply animates continuously");
+                    var initialArt=Object.FindFirstObjectByType<Level03WaterCourtyard>();
+                    if(initialArt!=null)Check(!initialArt.ExitGlowActive && initialArt.HintVisible && !initialArt.HintDismissed && initialArt.LockIconVisible(0) && initialArt.LockIconVisible(1),"Fresh room shows two small locks and no exit glow");
                     Capture("initial"); Check(!room.LeftComplete && !room.RightComplete && room.exitGate.activeSelf, "Initially locked");
                     Go(1, Key.D); break;
                 case 1:
@@ -125,16 +133,19 @@ public static class Level03WaterCarrierVerification
                     if (Time.time - since > .8f) Go(3, Key.A, Key.K);
                     break;
                 case 3:
-                    if (pos.x < -2.15f) Go(4, Key.J);
+                    if (pos.x < socketApproachX) Go(4, Key.J);
                     break;
                 case 4:
-                    if (body.Form == BodyForm.Bubble) Go(5);
+                    if (body.Form == BodyForm.Bubble) { Capture("socket-handoff"); File.AppendAllText(Output,"HANDOFF box="+room.plugBox.BodyCollider.bounds+" mouth="+room.pipeMouth.bounds+" blocked="+room.InletBlocked+"\n"); Go(5); }
                     break;
                 case 5:
+                    Check(Time.time-since<7,"Socket handoff must leave the enlarged Box sealing the inlet");
                     if (room.WaterProgress < .999f || pos.y < 7f) break;
                     Check(room.InletBlocked && room.plugBox.BodyCollider.bounds.size.x >= 1.5f, "Box stays in socket after handoff");
                     Check(sample.VisualTime>sampledTime,"Water animation advances");
                     Check(room.sourcePipe.sharedMaterial.GetFloat("_Flow")>0 && room.leftPipe.sharedMaterial.GetFloat("_Flow")>0,"Diverted supply animates at settled water level");
+                    var sealedArt=Object.FindFirstObjectByType<Level03WaterCourtyard>();
+                    if(sealedArt!=null)Check(sealedArt.SealFeedbackVisible,"Sealed inlet has visible feedback");
                     Capture("diverted"); Go(leftFirst ? 10 : 20); break;
                 // Approach the left station as Star, then swim under the baffle.
                 case 10:
@@ -196,7 +207,11 @@ public static class Level03WaterCarrierVerification
                     if (pos.x >= 5f) Go(21, Key.Q);
                     break;
                 case 21:
-                    if (body.Form == BodyForm.Star) Go(22);
+                    if (body.Form == BodyForm.Star) {
+                        var traversedArt=Object.FindFirstObjectByType<Level03WaterCourtyard>();
+                        if(traversedArt!=null)Check(!traversedArt.ExitGlowActive && traversedArt.HintDismissed && !traversedArt.HintVisible,"Bubble crossing dismisses the entire hint board");
+                        Capture("hint-dismissed");Go(22);
+                    }
                     break;
                 case 22:
                     if (body.Form == BodyForm.BouncyBall) Go(23, Key.D);
@@ -220,8 +235,19 @@ public static class Level03WaterCarrierVerification
                     break;
                 // Exit on the left side of the baffle, as Star.
                 case 30:
+                    var courtyard=Object.FindFirstObjectByType<Level03WaterCourtyard>();
+                    if(courtyard!=null) {
+                        Check(courtyard.ExitGlowActive,"Exit glow starts after both tasks");
+                        if(courtyard.ExitGlowStrength>.90f && !brightExitSeen){brightExitSeen=true;Capture("exit-bright");}
+                        if(courtyard.ExitGlowStrength<.10f && !dimExitSeen){dimExitSeen=true;Capture("exit-dim");}
+                        Check(!courtyard.LockIconVisible(0) && !courtyard.LockIconVisible(1),"Both padlocks disappear");
+                        Check(courtyard.FeedbackCount==2 && leftEvents==1 && rightEvents==1,"Each courtyard lock gives exactly one feedback event");
+                        Check(courtyard.Objective.text=="BOTH LOCKS RELEASED / EXIT OPEN" && pulseSeen,"Both-lock objective and unlock pulse displayed");
+                    }
                     if (pos.y > (bubbleExit ? 4.1f : 5.5f))
                     {
+                        if(courtyard!=null && (!brightExitSeen || !dimExitSeen)) { held=Array.Empty<Key>();break; }
+                        Capture("locks-released");
                         var menu=room.player.gameObject.AddComponent<RestartMenuUI>();menu.Show(room.player);
                         Check(Time.timeScale==0 && !flow.TryEnterCarrier(),"Paused exit cannot transition");
                         menu.Close();Check(Time.timeScale==1,"Cancel restores time");Go(31,Key.A);
@@ -257,6 +283,7 @@ public static class Level03WaterCarrierVerification
         {
             var fire=Object.FindFirstObjectByType<Level03FireRopeRoom>();
             if(fire==null)return;
+            Check(!p.GetComponent<Level03StarEquipment>().HasHelmet,"Chapter restart clears helmet");
             Check(!Level03ChapterFlow.HasCheckpoint && !fire.RopeBurned && pos.x < -16,"Full Level 3 restart returns to original opening");
             Check(Time.timeScale==1 && body.Form==BodyForm.Star,"Chapter restart restores Star and time");
             File.AppendAllText(Output,"PASS: continuous Water -> Carrier -> UCLA; UCLA entry death/menu recovery, stage checkpoint and full chapter restart\n");
@@ -271,6 +298,7 @@ public static class Level03WaterCarrierVerification
         {
             Check(Level03ChapterFlow.HasCarrierCheckpoint && p.IsCurrentCheckpoint(Level03ChapterFlow.CarrierCheckpoint),"Destination entry checkpoint committed");
             Check(body.Form==BodyForm.Star && Vector2.Distance(pos,Level03ChapterFlow.CarrierSpawn)<.5f,"Any exiting form arrives as safe Star");
+            Check(p.GetComponent<Level03StarEquipment>().HasHelmet,"Helmet persists into Carrier");
             Check(Object.FindObjectsByType<PlayerPossessionController>(FindObjectsSortMode.None).Length==1,"One player after handoff");
             Check(Object.FindObjectsByType<Level03WaterRoom>(FindObjectsSortMode.None).Length==0,"Old Water room unloaded");
             Check(Object.FindObjectsByType<Level03ChapterFlow>(FindObjectsSortMode.None).Length==1,"One chapter controller");
@@ -361,6 +389,7 @@ public static class Level03WaterCarrierVerification
             Check(Object.FindObjectsByType<Level03CarrierRoom>(FindObjectsSortMode.None).Length==0,"Carrier objects unloaded");
             Check(Object.FindObjectsByType<PlayerPossessionController>(FindObjectsSortMode.None).Length==1,"Only one UCLA player");
             Check(!room.StageEntered && !room.DoorOpen,"UCLA starts fresh puzzle");
+            Check(p.GetComponent<Level03StarEquipment>().HasHelmet,"Helmet persists into UCLA");
             File.AppendAllText(Output,"PASS: Carrier exit -> UCLA safe Star; UCLA entry checkpoint saved; old room unloaded\n");
             Go(200);
         }

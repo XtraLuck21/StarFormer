@@ -1,0 +1,108 @@
+{
+  "assets": [
+    {
+      "file": "CourtyardBackground.png",
+      "role": "background",
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "source": {
+        "kind": "ai_generated",
+        "tool": "built-in imagegen",
+        "original": "exec-2b233317-bb2b-493d-a738-f6faec853bdc.png"
+      },
+      "license": "Generated for this project from user-approved concept references; not a third-party stock asset.",
+      "collision": "none",
+      "approval": "User-approved direction; integrated result awaiting visual review",
+      "technical_checks_passed": true,
+      "validation": "PNG decode, dimensions, transparency where required, contact sheet and Unity camera renders checked. Gameplay regressions passed in Unity Editor on 2026-11-23.",
+      "import": {
+        "pixels_per_unit": 128,
+        "filter": "Bilinear",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "fallback_physics": false,
+        "max_texture_size": 2048,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "generation_brief": "Twilight collegiate fountain courtyard, blue-violet atmosphere, warm window lights, quiet arches and foliage, no gameplay geometry or text. Match approved Water and Fire Rope references."
+    },
+    {
+      "file": "TrojanHelmetA.png",
+      "role": "helmet overlay",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "source": {
+        "kind": "ai_generated",
+        "tool": "built-in imagegen",
+        "original": "exec-d2dcf4eb-d1ce-4395-b3d7-d3986c41ec00.png"
+      },
+      "license": "Generated for this project from user-approved concept references; not a third-party stock asset.",
+      "collision": "none",
+      "approval": "User-approved direction; integrated result awaiting visual review",
+      "technical_checks_passed": true,
+      "validation": "PNG decode, dimensions, transparency where required, contact sheet and Unity camera renders checked. Gameplay regressions passed in Unity Editor on 2026-11-23.",
+      "import": {
+        "pixels_per_unit": 128,
+        "filter": "Bilinear",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "fallback_physics": false,
+        "max_texture_size": 512,
+        "pivot": [
+          0.5,
+          0.25
+        ]
+      },
+      "generation_brief": "Variant A open half-helmet: warm gold brow, cardinal red plume, readable side-front silhouette, no face, body or scenery, transparent background."
+    },
+    {
+      "file": "TrojanMedallion.png",
+      "role": "paired mechanism emblem",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source": {
+        "kind": "ai_generated",
+        "tool": "built-in imagegen",
+        "original": "exec-114d63fa-a5bd-432b-aca0-75d366413e74.png"
+      },
+      "license": "Generated for this project from user-approved concept references; not a third-party stock asset.",
+      "collision": "none",
+      "approval": "User-approved direction; integrated result awaiting visual review",
+      "technical_checks_passed": true,
+      "validation": "PNG decode, dimensions, transparency where required, contact sheet and Unity camera renders checked. Gameplay regressions passed in Unity Editor on 2026-11-23.",
+      "import": {
+        "pixels_per_unit": 128,
+        "filter": "Bilinear",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "fallback_physics": false,
+        "max_texture_size": 512,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "generation_brief": "Gold Trojan profile helmet silhouette on purple circular medallion with gold rim, no text, transparent surroundings."
+    }
+  ],
+  "reused": [
+    "Level03FireRope/StoneTile.png",
+    "Level03FireRope/WelcomeBoard.png",
+    "Level03FireRope/CastleGate.png",
+    "Level03FireRope/SoftGlow.png",
+    "Level03FireRope/Fonts/Cinzel.ttf (OFL)"
+  ],
+  "notes": "USC shield is code-authored geometry with editable lettering. Concepts and sprites are separate assets."
+}

@@ -66,7 +66,8 @@ public sealed class Level03ChapterFlow : MonoBehaviour
 
     IEnumerator Start()
     {
-        if (gameObject.scene.name == WaterScene || gameObject.scene.name == CarrierScene)
+        if (gameObject.scene.name == CarrierScene ||
+            (gameObject.scene.name == WaterScene && FindFirstObjectByType<Level03WaterCourtyard>() == null))
             gameObject.AddComponent<Level03PassageMarkers>().Initialize(gameObject.scene.name);
         if (!arrival) yield break;
         // Allow the new controller's Start to initialize its own Star before freezing it.
@@ -75,7 +76,9 @@ public sealed class Level03ChapterFlow : MonoBehaviour
         yield return Fade(1, 0);
         RestorePlayer();
         IsTransitioning = false;
-        if (fade != null) Destroy(fade.canvas.gameObject);
+        // Scene teardown can destroy the Canvas before its Image.
+        if (fade != null && fade.canvas != null) Destroy(fade.canvas.gameObject);
+        fade = null;
         if (gameObject.scene.name == CarrierScene || gameObject.scene.name == UCLAScene)
             player.CheckpointFeedback.ShowSaved();
     }
@@ -180,6 +183,8 @@ public sealed class Level03ChapterFlow : MonoBehaviour
         StopAllCoroutines();
         if (IsTransitioning) RestorePlayer();
         IsTransitioning = false;
-        if (fade != null) Destroy(fade.canvas.gameObject);
+        // Scene teardown can destroy the Canvas before its Image.
+        if (fade != null && fade.canvas != null) Destroy(fade.canvas.gameObject);
+        fade = null;
     }
 }

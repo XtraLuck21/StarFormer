@@ -27,7 +27,7 @@ public sealed class Level03WaterVisualSample : MonoBehaviour
     public float VisualTime => visualTime;
     public bool MaterialsReady => poolMaterials.Count == 4 && pipeMaterials.Count == 4;
 
-    public void Initialize(Level03WaterRoom owner, Shader surfaceShader, Shader pipeShader)
+    public void Initialize(Level03WaterRoom owner, Shader surfaceShader, Shader pipeShader, bool decorateRoundLock = true)
     {
         room = owner;
         root = new GameObject("Water and round-lock sample").transform;
@@ -57,7 +57,7 @@ public sealed class Level03WaterVisualSample : MonoBehaviour
             }
             // Show the recessed plumbing through the platform cutaway and over basin water.
             // Its outlined casing distinguishes it from the bright, solid platform lips.
-            Line("Pipe metal casing", points, .34f, new Color(.45f,.58f,.61f), 1);
+            Line("Pipe metal casing", points, .34f, new Color(.67f,.47f,.23f), 1);
             Line("Pipe recessed channel", points, .26f, new Color(.035f,.075f,.10f), 2);
             pipe.sharedMaterial = Own(pipeShader);
             pipeMaterials.Add(pipe.sharedMaterial);
@@ -65,7 +65,7 @@ public sealed class Level03WaterVisualSample : MonoBehaviour
             pipe.textureMode = LineTextureMode.Tile;
             pipe.sortingOrder = 3;
             foreach (var point in points)
-                Ring("Pipe joint", point, .17f, new Color(.56f,.72f,.75f), 4);
+                Ring("Pipe joint", point, .17f, new Color(.90f,.72f,.39f), 4);
         }
         // Keep the whole plug above the plumbing without changing its internal order.
         // StarVisual rebuilds at order 10 when possessed; offsetting each renderer
@@ -78,7 +78,7 @@ public sealed class Level03WaterVisualSample : MonoBehaviour
         plugSorting.sortingOrder = plugRenderer.sortingOrder + 10;
         // New water textures replace the old square flow dots, without changing their state logic.
         foreach (var dot in room.flowDots) dot.GetComponent<SpriteRenderer>().enabled = false;
-        BuildRoundStation();
+        if (decorateRoundLock) BuildRoundStation();
         SyncWater();
     }
 
@@ -156,10 +156,11 @@ public sealed class Level03WaterVisualSample : MonoBehaviour
     }
     void LateUpdate()
     {
-        if (!MaterialsReady || stationRing == null) return;
+        if (!MaterialsReady) return;
         visualTime += Time.deltaTime;
         SyncWater();
         feedbackAge += Time.deltaTime;
+        if (stationRing == null) return;
         float pop = feedbackAge < .35f ? Mathf.Sin(feedbackAge/.35f*Mathf.PI) * .055f : 0;
         SetRing(stationRing,room.leftHandle.position,.36f+pop);
         SetRing(boltRing,room.leftBolt.position,.29f);
