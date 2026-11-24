@@ -2,16 +2,19 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Chapter-local appearance. Entry checkpoints imply the already-earned helmet;
-/// restarting Fire Rope resets it without adding a separate save system.</summary>
+/// Carrier/UCLA entries also imply armor. Restarting Fire Rope resets both milestones.</summary>
 [DisallowMultipleComponent, DefaultExecutionOrder(150)]
 public sealed class Level03StarEquipment : MonoBehaviour
 {
     [SerializeField] private Sprite helmetSprite;
+    [SerializeField] private Sprite armorSprite;
+    [SerializeField, Range(.5f,1.5f)] private float armorWidth = .88f;
+    [SerializeField, Range(-.3f,.3f)] private float armorVerticalOffset = -.06f;
     [SerializeField] private Sprite softGlow;
     [SerializeField] private Material presentationMaterial;
     private PlayerPossessionController player;
     private Level03FireRopeRoom fireRoom;
-    private SpriteRenderer helmet, halo, core;
+    private SpriteRenderer helmet, armor, halo, core;
     private PossessableBody tracked;
     private SpriteRenderer star;
     private Transform visuals;
@@ -19,6 +22,8 @@ public sealed class Level03StarEquipment : MonoBehaviour
     private float revealAge = 1;
     public bool HasHelmet { get; private set; }
     public bool HelmetVisible => helmet != null && helmet.enabled;
+    public bool HasArmor { get; private set; }
+    public bool ArmorVisible => armor != null && armor.enabled;
     public bool IsRevealing => HasHelmet && revealAge < .8f;
 
     void Awake()
@@ -26,13 +31,15 @@ public sealed class Level03StarEquipment : MonoBehaviour
         player = GetComponent<PlayerPossessionController>();
         string scene = gameObject.scene.name;
         HasHelmet = scene == Level03ChapterFlow.WaterScene || scene == Level03ChapterFlow.CarrierScene || scene == Level03ChapterFlow.UCLAScene;
+        HasArmor = scene == Level03ChapterFlow.CarrierScene || scene == Level03ChapterFlow.UCLAScene;
         if (scene == Level03ChapterFlow.StartScene) fireRoom = FindFirstObjectByType<Level03FireRopeRoom>();
         visuals = new GameObject("Chapter Star appearance").transform;
         visuals.SetParent(transform, false);
         helmet = Sprite("Trojan helmet A", helmetSprite, 14);
+        armor = Sprite("Trojan armor B", armorSprite, 13);
         halo = Sprite("Chapter Star halo", softGlow, 9);
         core = Sprite("Chapter Star inner light", null, 11);
-        helmet.enabled = halo.enabled = core.enabled = false;
+        helmet.enabled = armor.enabled = halo.enabled = core.enabled = false;
     }
 
     void LateUpdate()
@@ -57,10 +64,17 @@ public sealed class Level03StarEquipment : MonoBehaviour
         }
         bool visible = star != null && star.enabled && star.gameObject.activeInHierarchy && !player.IsDead && !player.IsRestarting;
         helmet.enabled = visible && HasHelmet;
+        armor.enabled = visible && HasArmor && armorSprite != null;
         // Fire Rope already owns its glow; other chapter scenes use this same appearance.
         halo.enabled = core.enabled = visible && fireRoom == null;
         if (!visible) return;
         float width = Mathf.Max(.1f, star.bounds.size.x);
+        if (armor.enabled)
+        {
+            // Entry already grants the outfit; no reveal delay or gameplay state change.
+            armor.transform.position = star.bounds.center + Vector3.up * (width * armorVerticalOffset);
+            armor.transform.localScale = Vector3.one * (width * armorWidth / armorSprite.bounds.size.x);
+        }
         float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(revealAge / .8f));
         helmet.transform.position = star.bounds.center + Vector3.up * (width * .25f + (1-t) * .45f);
         // The imported pivot is at the open brow; artwork has deliberate transparent padding.

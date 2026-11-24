@@ -95,6 +95,39 @@
         ]
       },
       "generation_brief": "Gold Trojan profile helmet silhouette on purple circular medallion with gold rim, no text, transparent surroundings."
+    },
+    {
+      "file": "TrojanArmorB.png",
+      "role": "Star torso armor overlay for Carrier and UCLA",
+      "source_dimensions": [
+        1511,
+        1041
+      ],
+      "source": {
+        "kind": "ai_generated",
+        "tool": "built-in imagegen",
+        "original": "exec-9680b7c3-ede7-4e91-952a-7b723890072a.png",
+        "reference": "level3-star-armor-b-approved.png"
+      },
+      "license": "Generated for this project from the user-approved B concept; not a third-party stock asset.",
+      "collision": "none",
+      "approval": "User approved concept B; integrated appearance awaiting review",
+      "technical_checks_passed": true,
+      "import": {
+        "pixels_per_unit": 128,
+        "filter": "Bilinear",
+        "mipmaps": false,
+        "compression": "Uncompressed",
+        "mesh": "FullRect",
+        "fallback_physics": false,
+        "max_texture_size": 512,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "generation_brief": "Isolated transparent B ceremonial armor only: three broad curved gold plates, cardinal-red seams, two rounded shoulder caps and small chest sun. Preserve approved painted cartoon style; no star body, helmet, text, background or external glow.",
+      "validation": "PNG dimensions/alpha and contact sheet checked; Unity sprite import and actual game-size/close camera renders reviewed. Controller-input Water -> Carrier -> UCLA regression passed, including Carrier arrival/death/menu armor visibility, possession hiding, UCLA persistence and full chapter restart. Scene diffs contain only armor references and sizing values."
     }
   ],
   "reused": [

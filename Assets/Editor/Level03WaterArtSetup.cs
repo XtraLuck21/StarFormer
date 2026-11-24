@@ -25,6 +25,7 @@ public static class Level03WaterArtSetup
         Import(Folder+"/CourtyardBackground.png",new Vector2(.5f,.5f),2048);
         Import(Folder+"/TrojanMedallion.png",new Vector2(.5f,.5f),512);
         Import(Folder+"/TrojanHelmetA.png",new Vector2(.50f,.25f),512);
+        Import(Folder+"/TrojanArmorB.png",new Vector2(.5f,.5f),512);
         material=AssetDatabase.LoadAssetAtPath<Material>(Shared+"/Presentation.mat");
         font=CreateFont();
         foreach(string sceneName in new[]{Level03ChapterFlow.StartScene,Level03ChapterFlow.WaterScene,Level03ChapterFlow.CarrierScene,Level03ChapterFlow.UCLAScene})
@@ -33,6 +34,7 @@ public static class Level03WaterArtSetup
             var p=Object.FindFirstObjectByType<PlayerPossessionController>();
             string before=GeometrySnapshot();
             var appearance=p.GetComponent<Level03StarEquipment>();if(appearance==null)appearance=p.gameObject.AddComponent<Level03StarEquipment>();
+            Set(appearance,"armorSprite",sceneName==Level03ChapterFlow.CarrierScene || sceneName==Level03ChapterFlow.UCLAScene?Load("TrojanArmorB.png"):null);
             Set(appearance,"helmetSprite",Load("TrojanHelmetA.png"));Set(appearance,"softGlow",SharedSprite("SoftGlow.png"));Set(appearance,"presentationMaterial",material);
             if(sceneName==Level03ChapterFlow.WaterScene)InstallWater();
             if(before!=GeometrySnapshot())throw new InvalidOperationException("Art changed collision/body geometry: "+sceneName);
@@ -40,6 +42,27 @@ public static class Level03WaterArtSetup
         }
         AssetDatabase.SaveAssets();EditorSceneManager.OpenScene("Assets/Scenes/Level03-water.unity");
         File.WriteAllText("/private/tmp/courtyard-setup.txt","PASS: four scenes saved; collider, rigidbody and controller geometry unchanged. Water artwork has no colliders.\n");
+    }
+    [MenuItem("StarFormer/Level03/Apply Trojan Armor B")]
+    public static void ApplyArmor()
+    {
+        if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Stop Play Mode first.");
+        if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
+        Import(Folder+"/TrojanArmorB.png",new Vector2(.5f,.5f),512);
+        foreach(string sceneName in new[]{Level03ChapterFlow.CarrierScene,Level03ChapterFlow.UCLAScene})
+        {
+            var scene=EditorSceneManager.OpenScene("Assets/Scenes/"+sceneName+".unity");
+            string before=GeometrySnapshot();
+            var appearance=Object.FindFirstObjectByType<Level03StarEquipment>();
+            if(appearance==null)throw new InvalidOperationException("Missing chapter appearance in "+sceneName);
+            Set(appearance,"armorSprite",Load("TrojanArmorB.png"));
+            var settings=new SerializedObject(appearance);
+            settings.FindProperty("armorWidth").floatValue=.88f;settings.FindProperty("armorVerticalOffset").floatValue=-.06f;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            if(before!=GeometrySnapshot())throw new InvalidOperationException("Armor changed collision geometry: "+sceneName);
+            EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+        }
+        AssetDatabase.SaveAssets();EditorSceneManager.OpenScene("Assets/Scenes/"+Level03ChapterFlow.CarrierScene+".unity");
     }
     static void InstallWater()
     {

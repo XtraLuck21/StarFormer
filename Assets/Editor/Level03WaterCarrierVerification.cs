@@ -121,6 +121,7 @@ public static class Level03WaterCarrierVerification
                     room.TaskLatched += left => { if(left) leftEvents++; else rightEvents++; };
                     sampledTime=sample.VisualTime;
                     Check(room.sourcePipe.sharedMaterial.GetFloat("_Flow")>0 && room.rightPipe.sharedMaterial.GetFloat("_Flow")>0,"Initial supply animates continuously");
+                    Check(!room.player.GetComponent<Level03StarEquipment>().HasArmor,"Water has no premature armor");
                     var initialArt=Object.FindFirstObjectByType<Level03WaterCourtyard>();
                     if(initialArt!=null)Check(!initialArt.ExitGlowActive && initialArt.HintVisible && !initialArt.HintDismissed && initialArt.LockIconVisible(0) && initialArt.LockIconVisible(1),"Fresh room shows two small locks and no exit glow");
                     Capture("initial"); Check(!room.LeftComplete && !room.RightComplete && room.exitGate.activeSelf, "Initially locked");
@@ -283,7 +284,7 @@ public static class Level03WaterCarrierVerification
         {
             var fire=Object.FindFirstObjectByType<Level03FireRopeRoom>();
             if(fire==null)return;
-            Check(!p.GetComponent<Level03StarEquipment>().HasHelmet,"Chapter restart clears helmet");
+            Check(!p.GetComponent<Level03StarEquipment>().HasHelmet && !p.GetComponent<Level03StarEquipment>().HasArmor,"Chapter restart clears helmet and armor");
             Check(!Level03ChapterFlow.HasCheckpoint && !fire.RopeBurned && pos.x < -16,"Full Level 3 restart returns to original opening");
             Check(Time.timeScale==1 && body.Form==BodyForm.Star,"Chapter restart restores Star and time");
             File.AppendAllText(Output,"PASS: continuous Water -> Carrier -> UCLA; UCLA entry death/menu recovery, stage checkpoint and full chapter restart\n");
@@ -298,7 +299,7 @@ public static class Level03WaterCarrierVerification
         {
             Check(Level03ChapterFlow.HasCarrierCheckpoint && p.IsCurrentCheckpoint(Level03ChapterFlow.CarrierCheckpoint),"Destination entry checkpoint committed");
             Check(body.Form==BodyForm.Star && Vector2.Distance(pos,Level03ChapterFlow.CarrierSpawn)<.5f,"Any exiting form arrives as safe Star");
-            Check(p.GetComponent<Level03StarEquipment>().HasHelmet,"Helmet persists into Carrier");
+            Check(p.GetComponent<Level03StarEquipment>().HasHelmet && p.GetComponent<Level03StarEquipment>().HasArmor,"Carrier entry grants helmet and armor");
             Check(Object.FindObjectsByType<PlayerPossessionController>(FindObjectsSortMode.None).Length==1,"One player after handoff");
             Check(Object.FindObjectsByType<Level03WaterRoom>(FindObjectsSortMode.None).Length==0,"Old Water room unloaded");
             Check(Object.FindObjectsByType<Level03ChapterFlow>(FindObjectsSortMode.None).Length==1,"One chapter controller");
@@ -311,7 +312,7 @@ public static class Level03WaterCarrierVerification
             if(step>100) Check(body.Form==BodyForm.Spider && !p.enabled && !body.Body.simulated,"Spider exit freezes for handoff");
             InputSystem.QueueStateEvent(keyboard,new KeyboardState());return;
         }
-        if(step!=119)Check(!p.IsDead,"No unexpected Carrier deaths");
+        if(step!=119 && step!=124)Check(!p.IsDead,"No unexpected Carrier deaths");
         if(EditorApplication.timeSinceStartup>nextReport)
         {
             nextReport=EditorApplication.timeSinceStartup+2;
@@ -324,7 +325,21 @@ public static class Level03WaterCarrierVerification
                 if(Time.time-since<.7f)break;
                 Check(p.enabled && body.Body.simulated && Time.timeScale==1,"Fade returns control and simulation");
                 Check(GameObject.Find("Chapter doorway fade")==null,"Fade overlay removed");
-                Capture("carrier-entry");menuAt=EditorApplication.timeSinceStartup;Go(101,Key.R);break;
+                CheckArmoredStar(p,"Carrier arrival");Capture("carrier-entry");
+                Go(122,Key.R);break;
+            case 122:
+                held=Array.Empty<Key>();
+                if(p.GetComponent<RestartMenuUI>()==null || !p.GetComponent<RestartMenuUI>().IsOpen)break;
+                previousPlayer=p.GetInstanceID();Button("Return to Checkpoint").onClick.Invoke();Go(123);break;
+            case 123:
+                if(p.GetInstanceID()==previousPlayer || Time.time-since<.25f)break;
+                CheckCarrierReset(p,carrier);CheckArmoredStar(p,"Carrier checkpoint retry");
+                previousPlayer=p.GetInstanceID();p.KillControlledBody(body);Go(124);break;
+            case 124:
+                if(p.GetInstanceID()==previousPlayer || Time.time-since<.25f)break;
+                CheckCarrierReset(p,carrier);CheckArmoredStar(p,"Carrier death recovery");
+                File.AppendAllText(Output,"PASS: Carrier armor visible on arrival, checkpoint retry and death recovery\n");
+                menuAt=EditorApplication.timeSinceStartup;Go(101,Key.R);break;
             case 101:
                 held=Array.Empty<Key>();
                 var menu=p.GetComponent<RestartMenuUI>();
@@ -335,7 +350,9 @@ public static class Level03WaterCarrierVerification
                 Button("Cancel").onClick.Invoke();Check(Time.timeScale==1,"Cancel resumes Carrier");Go(102,Key.D);break;
             case 102:
                 if(carrier.carrier.position.x>7.5f)Go(103,Key.A);break;
-            case 103:if(Time.time-since>.6f)Go(105,Key.A);break;
+            case 103:
+                if(Time.time-since>.1f)Check(!p.GetComponent<Level03StarEquipment>().ArmorVisible && !p.GetComponent<Level03StarEquipment>().HelmetVisible,"Possessed Box hides chapter equipment");
+                if(Time.time-since>.6f)Go(105,Key.A);break;
             case 105:if(body.Form==BodyForm.Spider)Go(106,Key.A);break;
             case 106:
                 Check(body.Form==BodyForm.Spider,"Spider keeps control on bypass");
@@ -343,6 +360,7 @@ public static class Level03WaterCarrierVerification
             case 107:if(Time.time-since>.8f)Go(108,Key.D);break;
             case 108:
                 Check(body.Form==BodyForm.Spider,"Pause and reverse do not possess abandoned Box");
+                Check(!p.GetComponent<Level03StarEquipment>().ArmorVisible,"Spider hides chapter armor");
                 if(Time.time-since>.25f)Go(109,Key.A);break;
             case 109:
                 Check(body.Form==BodyForm.Spider,"Cross bypass as Spider");
@@ -389,7 +407,7 @@ public static class Level03WaterCarrierVerification
             Check(Object.FindObjectsByType<Level03CarrierRoom>(FindObjectsSortMode.None).Length==0,"Carrier objects unloaded");
             Check(Object.FindObjectsByType<PlayerPossessionController>(FindObjectsSortMode.None).Length==1,"Only one UCLA player");
             Check(!room.StageEntered && !room.DoorOpen,"UCLA starts fresh puzzle");
-            Check(p.GetComponent<Level03StarEquipment>().HasHelmet,"Helmet persists into UCLA");
+            Check(p.GetComponent<Level03StarEquipment>().HasHelmet && p.GetComponent<Level03StarEquipment>().HasArmor,"Helmet and armor persist into UCLA");
             File.AppendAllText(Output,"PASS: Carrier exit -> UCLA safe Star; UCLA entry checkpoint saved; old room unloaded\n");
             Go(200);
         }
@@ -404,7 +422,7 @@ public static class Level03WaterCarrierVerification
             case 200:
                 if(Time.time-since<.7f)break;
                 Check(p.enabled && body.Body.simulated && Time.timeScale==1 && GameObject.Find("Chapter doorway fade")==null,"UCLA fade restores control and removes overlay");
-                Capture("ucla-entry");Go(201,Key.R);break;
+                CheckArmoredStar(p,"UCLA arrival");Capture("ucla-entry");Go(201,Key.R);break;
             case 201:
                 held=Array.Empty<Key>();
                 var menu=p.GetComponent<RestartMenuUI>();if(menu==null || !menu.IsOpen)break;
@@ -429,7 +447,7 @@ public static class Level03WaterCarrierVerification
                 Go(204,Key.D);break;
             case 204:if(body.Form==BodyForm.Fan)Go(205,Key.F);break;
             case 205:
-                if(Time.time-since>.2f)held=Array.Empty<Key>();
+                if(Time.time-since>.2f){held=Array.Empty<Key>();Check(!p.GetComponent<Level03StarEquipment>().ArmorVisible,"Fan hides armor");}
                 if(room.DoorOpen){Check(room.BallCount==3,"UCLA entry fan puzzle still opens door");Go(206,Key.Q);}break;
             case 206:if(body.Form==BodyForm.Star)Go(207,Key.D);break;
             case 207:
@@ -457,6 +475,7 @@ public static class Level03WaterCarrierVerification
     }
     static void CheckUCLAEntry(PlayerPossessionController p,Level03UCLARoom room)
     {
+        Check(p.GetComponent<Level03StarEquipment>().HasArmor,"UCLA retry retains armor milestone");
         Check(p.IsCurrentCheckpoint(Level03ChapterFlow.UCLACheckpoint) && Level03ChapterFlow.HasUCLACheckpoint,"UCLA entry checkpoint survives retry");
         Check(p.CurrentBody.Form==BodyForm.Star && Vector2.Distance(p.CurrentBody.Body.position,Level03ChapterFlow.UCLASpawn)<.6f,"UCLA entry restores safe Star");
         Check(!room.StageEntered && !room.DoorOpen && room.BallCount==0 && room.SignSteps==0,"UCLA entry resets the puzzle");
@@ -466,6 +485,12 @@ public static class Level03WaterCarrierVerification
     {
         foreach(var b in Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None))if(b.name==name)return b;
         throw new Exception("Missing menu button: "+name);
+    }
+    static void CheckArmoredStar(PlayerPossessionController p,string context)
+    {
+        var equipment=p.GetComponent<Level03StarEquipment>();
+        Check(equipment.HasArmor && equipment.ArmorVisible && equipment.HelmetVisible,context+" shows complete outfit");
+        Check(equipment.GetComponentsInChildren<Collider2D>().Length==0,"Equipment adds no player colliders");
     }
     static void CheckCarrierReset(PlayerPossessionController p,Level03CarrierRoom room)
     {

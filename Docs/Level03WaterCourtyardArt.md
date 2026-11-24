@@ -1,4 +1,4 @@
-# Water courtyard and first Trojan milestone
+# Water courtyard and Trojan equipment milestones
 
 Approved direction: twilight Trojan Fountain Court, fixed wooden rule board, matching purple Trojan profile medallions and cardinal/gold USC shields. Dashed links remain visible around the upper and right edges of the hint board. No audio added.
 
@@ -12,7 +12,8 @@ Approved direction: twilight Trojan Fountain Court, fixed wooden rule board, mat
 - Water now uses the existing top-left FormControlsHUD with its CollectionContent reference. The bottom controls strip is disabled.
 - The open half-helmet from approved variant A appears after the Star reaches the safe bank beyond the lowered Fire Rope bridge. Its short reveal leaves movement available. The existing castle exit still owns the checkpoint/scene transition.
 - Water, Carrier and UCLA entry scenes imply the completed Fire Rope milestone and show the helmet whenever the currently controlled body is Star. The helmet is not drawn on an abandoned Star or on the ownership mark of a possessed host. Checkpoint retry keeps it; Restart Level returns to unequipped Fire Rope. Opening a later scene directly for testing also grants its prerequisite appearance.
-- There is no new persistent save format or new checkpoint. Armor, tool/weapon and the final growth ceremony remain future work.
+- Carrier and UCLA also grant the approved B ceremonial armor on entry. It is visible with the helmet as soon as the controlled Star is rendered, including arrival fades. Checkpoint and death recovery retain it; possession hides it and returning to Star restores it. Fire Rope and Water do not grant armor.
+- There is no new persistent save format or new checkpoint. Tool/weapon and the final growth ceremony remain future work.
 
 ## Integration
 
@@ -67,3 +68,14 @@ Runtime verification and current screenshots are archived in maps/art/level3-2-w
 The three-line board now hints at mastery of water and each form's potential rather than directly stating both form rules. Font remains Cinzel, 3.5-point world text, in the existing wooden board. Existing Bubble-triggered dismissal is unchanged.
 
 Targeted live Editor verification simulated task events and confirmed centered lock positions, text fitting, the two shake cycles followed by fading, pause/resume, duplicate-event suppression, first-lock independence and both-lock castle glow. This pass was not a full puzzle or continuous-scene playthrough. Evidence: maps/art/level3-2-water-mastery-hint.png and level3-2-water-mastery-check.txt.
+
+
+## Carrier armor B (2026-11-23)
+
+The approved layered gold cuirass, cardinal seams, small shoulder caps and chest sun are imported as a separate transparent overlay. The existing helmet sprite is unchanged. The armor sorts above the Star core and below the helmet, at 0.88 times the Star sprite width (including source padding), with a -0.06-width vertical offset. Only the currently controlled Star wears it.
+
+`Level03WaterArtSetup.ApplyArmor` updates only Carrier/UCLA references and checks collider geometry before saving; the full courtyard installer also preserves these bindings. Scene entry determines the milestone using the existing chapter structure, so Carrier/UCLA retries retain armor and Restart Level resets it without a new save format.
+
+Verified in Unity 6000.3.22f1: actual Water exit into armored Carrier Star; Carrier menu checkpoint and death recovery retain visible helmet/armor; Box, Spider and Fan hide the armor; UCLA arrival retains the visible outfit; chapter restart clears both equipment milestones. Existing Water and Carrier puzzles and UCLA entry/stage recovery checks passed in the same automated run. No runtime errors captured. Only Carrier/UCLA scene armor references and size/offset values changed; collision and movement settings are unchanged. This is not a packaged-build or full UCLA-finale validation. Native-scale and close camera evidence: maps/art/level3-star-armor-b-in-game.png and level3-star-armor-b-close.png.
+
+Carrier entry no longer creates the placeholder STAGE ACCESS doorframe or label. The armored Star appears directly at the existing safe spawn. Water's castle exit, the transition fade, Carrier checkpoint and upper exit are unchanged.

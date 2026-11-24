@@ -66,8 +66,7 @@ public sealed class Level03ChapterFlow : MonoBehaviour
 
     IEnumerator Start()
     {
-        if (gameObject.scene.name == CarrierScene ||
-            (gameObject.scene.name == WaterScene && FindFirstObjectByType<Level03WaterCourtyard>() == null))
+        if (gameObject.scene.name == WaterScene && FindFirstObjectByType<Level03WaterCourtyard>() == null)
             gameObject.AddComponent<Level03PassageMarkers>().Initialize(gameObject.scene.name);
         if (!arrival) yield break;
         // Allow the new controller's Start to initialize its own Star before freezing it.

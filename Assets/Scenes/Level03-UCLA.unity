@@ -8145,6 +8145,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level03StarEquipment
   helmetSprite: {fileID: 21300000, guid: a409ab46bc29240ba90b8a5991ee89e6, type: 3}
+  armorSprite: {fileID: 21300000, guid: 9bdb9013054dc43a09ac375cf8a85f97, type: 3}
+  armorWidth: 0.88
+  armorVerticalOffset: -0.06
   softGlow: {fileID: 21300000, guid: 0dd118e223d9045a8b9978023887502b, type: 3}
   presentationMaterial: {fileID: 2100000, guid: d6c46fe0038cd446fb155d308ee33210, type: 2}
 --- !u!1 &1910462954
