@@ -21,6 +21,12 @@ public sealed class Level03StarEquipment : MonoBehaviour
     private PossessableBody tracked;
     private SpriteRenderer star;
     private StarVisual finale;
+    // Shared artwork for the ending portraits; never duplicate equipment textures.
+    public Sprite HelmetArtwork => helmetSprite;
+    public Sprite ArmorArtwork => armorSprite;
+    public Sprite SpearArtwork => spearSprite;
+    public Sprite ShieldArtwork => shieldSprite;
+    public Sprite GlowArtwork => softGlow;
     public void ShowFinale(StarVisual visual) { finale = visual; tracked = null; }
     private Transform visuals;
     private readonly List<Material> materials = new List<Material>();

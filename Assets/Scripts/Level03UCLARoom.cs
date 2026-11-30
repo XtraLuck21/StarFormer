@@ -36,6 +36,7 @@ public sealed class Level03UCLARoom : MonoBehaviour
     static bool stageEntered, panelCleared, spikesCleared, leftCleared;
     static int signSteps;
     Transform victoryStar;
+    public Level03EndingPresentation Ending { get; private set; }
     MobileFormControls mobileControls;
     public Vector2 VictoryPosition => victoryStar != null ? (Vector2)victoryStar.position : Vector2.zero;
     bool[] caught;
@@ -179,7 +180,7 @@ public sealed class Level03UCLARoom : MonoBehaviour
     {
         // Victory is a local walk-only presentation. Inactive gameplay bodies cannot
         // possess, jump, blow, resize or trigger mechanisms; the shared R menu remains live.
-        if (Completed && !player.IsRestarting && Time.timeScale > 0f)
+        if (Completed && !player.IsRestarting && Time.timeScale > 0f && (Ending == null || !Ending.IsOpen))
         {
             float axis=0;
             if (mobileControls != null && mobileControls.MobileMode) axis=mobileControls.Movement.x;
@@ -201,6 +202,7 @@ public sealed class Level03UCLARoom : MonoBehaviour
     }
     void Complete()
     {
+        if (Completed) return;
         Completed = true;
         // A local finale presentation, not a new global release ability or playable form.
         player.ClearInputForRestartMenu();
@@ -213,5 +215,7 @@ public sealed class Level03UCLARoom : MonoBehaviour
         trojan.SetActive(true); status.text = "TROJAN VICTORY";
         var equipment = player.GetComponent<Level03StarEquipment>();
         if (equipment != null) equipment.ShowFinale(trojan.GetComponentInChildren<StarVisual>());
+        Ending = gameObject.AddComponent<Level03EndingPresentation>();
+        Ending.Initialize(this, equipment);
     }
 }
