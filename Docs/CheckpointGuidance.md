@@ -1,6 +1,6 @@
 # Checkpoints, restart and pause menus
 
-Gold 0.1.0 was published November 17, 2026 to the main site and `gold/`. Deployment succeeded and all 14 hosted runtime files matched the verified export. [Gold release record](Gold-0.1.0.md)
+The November 30 Gold update (`gold-0.1.1`, publishing commit `bd69985`) is live on the main site and `gold/`, including Level Three. Deployment/file checks passed; Safari startup passed after reloading both sites. Full hosted gameplay acceptance remains separate. [Current release record](Gold-0.1.1.md) · [Historical Gold 0.1.0](Gold-0.1.0.md)
 
 ## Level01 checkpoints
 

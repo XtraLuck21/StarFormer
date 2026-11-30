@@ -1,18 +1,20 @@
 # Publish StarFormer to GitHub Pages
 
-## Gold 0.1.1 — local preparation, not published
+## Gold 0.1.1 — November 30 update published
 
-Prepared November 30, 2026 on `main` after PR #33 (`6a99640`). Player and Analytics versions are `gold-0.1.1`. This includes the merged Kindergarten/Level01 polish and the complete USC Level Three chapter. The local export is `Builds/WebGL-Gold-0.1.1/`; do not overwrite older verified exports. No source commit, push, Pages copy, root-index update, hosted Gold replacement or backend deployment is part of this preparation.
+The complete USC chapter and merged Kindergarten/Level01 polish were published from `Builds/WebGL-Gold-0.1.1/` to the [main site](https://xtraluck21.github.io/StarFormer/) and [Gold mirror](https://xtraluck21.github.io/StarFormer/gold/). Publishing commit [`bd69985`](https://github.com/XtraLuck21/StarFormer/commit/bd69985063ab238e6b77333f11fee8761188c723) is on `gh-pages`; [Pages deployment](https://github.com/XtraLuck21/StarFormer/actions/runs/46507876421) succeeded. All 14 hosted runtime files matched the verified local export. X-MAGIC and historical builds were preserved.
 
-Use `GoldReleaseBuild.Build` for the current twelve-scene release. It validates scene order, GUIDs, missing scripts and existing route references, checks the USC Navigation entrance, refreshes the seven currently tracked analytics maps, and invokes `WebGLBuild.Build`. The historical eight-scene Beta command below is not the current Gold command. `Level03-end` remains disabled; the finale is inside UCLA.
+The package retains `gold-0.1.1`, a version label used by the previous Gold export too. Use the publication date, commit and hashes in [the release record](Gold-0.1.1.md) to distinguish this update. Earlier text identifying the immediately preceding hosted version as Gold 0.1.0 was inaccurate. The Gold 0.1.0 section below is historical, not the current site state.
 
-See [Gold 0.1.1](Gold-0.1.1.md) for the exact command, artifact hashes, actual checks and outstanding acceptance. Level Three is included in gameplay but is not added to the analytics tracked-scene list. Updated local catalogs do not deploy Apps Script or establish production data delivery. Historical `Maps/releases.json` remains the published-history archive; do not record this unpublished candidate as deployed.
+Use `GoldReleaseBuild.Build` for the current twelve-scene source. It validates scene order, GUIDs, missing scripts and existing route references, checks the USC Navigation entrance, refreshes seven tracked analytics maps, and invokes `WebGLBuild.Build`. The historical eight-scene Beta command below is not the current Gold command. `Level03-end` remains disabled; the finale is inside UCLA.
 
-Before any later publication, approve the destination scope, run the remaining browser/gameplay checks, and copy only the verified export. Source commits and Pages publishing commits are separate. Preserve X-MAGIC and historical packages unless separately requested. Record the eventual source/publishing commits, deployment outcome and hosted-file hash comparison only after they exist.
+Safari initially displayed a loading error on both sites; ordinary reloads then allowed Play in Window to enter Navigation on each. No patch or redeployment was made, and the original cause remains unconfirmed. Full hosted gameplay/device acceptance is still separate. See [release checks and Safari follow-up](Gold-0.1.1.md#safari-loading-report-and-follow-up).
+
+Level Three is included in gameplay but not added to the analytics tracked-scene list. Local map regeneration and Web publication do not deploy Apps Script or establish production delivery. Future releases should use a distinct version, preserve historical builds, compare staged/committed/hosted bytes, and explicitly verify browser startup before reporting success.
 
 ## Gold 0.1.0 published
 
-Gold 0.1.0 was published on November 17, 2026 to the main site and `gold/`. Both serve the verified `Builds/WebGL-Gold-0.1.0/` export. [Main site](https://xtraluck21.github.io/StarFormer/) · [Gold site](https://xtraluck21.github.io/StarFormer/gold/)
+Gold 0.1.0 was published on November 17, 2026 to the main site and `gold/`. At that publication, both served the verified `Builds/WebGL-Gold-0.1.0/` export; they now serve the November 30 update above. [Main site](https://xtraluck21.github.io/StarFormer/) · [Gold site](https://xtraluck21.github.io/StarFormer/gold/)
 
 The `gh-pages` publishing commit is `8b3075d`. GitHub Pages deployment succeeded, and all 14 hosted runtime files matched the local export by SHA-256. Build settings, reproduction steps and remaining gameplay checks are recorded in the Gold release document. [Deployment](https://github.com/XtraLuck21/StarFormer/actions/runs/44143878818) · [Gold release record](Gold-0.1.0.md)
 

@@ -1,6 +1,6 @@
 # Level Three — USC campus journey
 
-Current source on `main` includes PR #33 (merge `6a99640`, November 30, 2026). This describes the implementation, not a claim that the new Gold package has been published.
+Current source on `main` includes PR #33 (merge `6a99640`, November 30, 2026). The chapter was published on November 30 to the [main site](https://xtraluck21.github.io/StarFormer/) and [Gold mirror](https://xtraluck21.github.io/StarFormer/gold/) in Pages commit `bd69985`; see [release evidence](Gold-0.1.1.md).
 
 ## Route and goals
 

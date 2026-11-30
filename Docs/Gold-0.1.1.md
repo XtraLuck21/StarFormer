@@ -1,10 +1,25 @@
-# Gold 0.1.1 — local release candidate
+# Gold 0.1.1 — November 30 published update
 
-Prepared November 30, 2026. **Not committed, pushed or published by this preparation.** Existing hosted Gold 0.1.0, the root index, X-MAGIC and the Pages checkout are unchanged.
+Published November 30, 2026 to the [main site](https://xtraluck21.github.io/StarFormer/) and [Gold mirror](https://xtraluck21.github.io/StarFormer/gold/). Both serve the verified `Builds/WebGL-Gold-0.1.1/` export with the complete USC chapter and ending. X-MAGIC and historical builds were preserved.
+
+The package label remains `gold-0.1.1`, which was already used by the earlier Gold publication (`d1365ca`). The earlier preparation note incorrectly described the immediately preceding hosted package as Gold 0.1.0. Identify this update by its November 30 publication, commit and hashes below, not by the version label alone.
+
+## Publication evidence
+
+| Item | Recorded result |
+| --- | --- |
+| Publishing branch / checkout | `gh-pages` / `StarFormer-Pages` |
+| Publishing commit | [`bd69985`](https://github.com/XtraLuck21/StarFormer/commit/bd69985063ab238e6b77333f11fee8761188c723) |
+| GitHub Pages | [Run 46507876421](https://github.com/XtraLuck21/StarFormer/actions/runs/46507876421) completed successfully |
+| Changed destinations | Root `index.html`, `Build/`, `TemplateData/` and their `gold/` equivalents |
+| Package integrity | Both staged and committed copies matched the seven local runtime files byte for byte |
+| Hosted integrity | All 14 runtime files across root and `gold/` returned HTTP 200 and matched the local SHA-256 hashes |
+| Preserved content | All 74 tracked files outside the publication scope retained their hashes, including X-MAGIC and historical builds |
+| Backend | No Apps Script deployment or production analytics delivery verification |
 
 ## Source and scope
 
-- Source: `main` at `6a99640c2d911be395f19534c8399ced55a7fbb1`, the merge of [PR #33](https://github.com/XtraLuck21/StarFormer/pull/33), plus the uncommitted release preparation documented here.
+- Source: `main` at `6a99640c2d911be395f19534c8399ced55a7fbb1`, the merge of [PR #33](https://github.com/XtraLuck21/StarFormer/pull/33), plus the release preparation subsequently committed as `2e37f4d` (Level Three documentation: `ca0b3bc`). The export was produced before those source commits; this records its build baseline and changes, not an embedded final revision stamp.
 - Includes merged Kindergarten/Level01 polish and the USC chapter: Fire Rope → Water → Carrier → UCLA → growth portrait/fireworks. Navigation USC and Level02 Next Level enter Fire Rope.
 - Includes chapter entrance/stage checkpoints, shared Home/R recovery, helmet/armor/final equipment, campus/fountain/film-club/stadium art, readable mechanism pairing and final team thanks. See [Level Three](level-3.md).
 - This release preparation changes version/build configuration and documentation, not puzzle logic or authored scene geometry.
@@ -42,7 +57,13 @@ Level03-fire-rope, Level03-water, Level03-carrier, Level03-UCLA
 - Seven tracked analytics map entries were regenerated; catalog/manifest versions match and their source hashes match current scene files. Historical map entries/files retained.
 - Local HTTP browser smoke: gold-0.1.1 launch page loaded, Play in Window opened Navigation, USC entered Fire Rope with its welcome art, Home opened Paused, Main Menu confirmation returned to Navigation. No error-level browser console entries were captured during these checks. All seven runtime files returned HTTP 200; the optional favicon request returned 404.
 
-Not performed for this candidate: complete Kindergarten-to-finale or Fire Rope-to-UCLA Web playthrough, Level02 completion-button traversal in the exported build, every checkpoint/death/order permutation, touch-device acceptance, performance profiling, production analytics delivery, backend catalog deployment or hosted verification. Prior developer Unity acceptance is recorded separately in scene docs; it does not substitute for these candidate-specific checks.
+Not performed for this published update: complete Kindergarten-to-finale or Fire Rope-to-UCLA Web playthrough, Level02 completion-button traversal in the exported build, every checkpoint/death/order permutation, touch-device acceptance, performance profiling, production analytics delivery, backend catalog deployment or a complete hosted gameplay regression. Prior developer Unity acceptance is recorded separately in scene docs; it does not substitute for these release-specific checks.
+
+## Safari loading report and follow-up
+
+After publication, the developer reported “The game could not load” on both URLs in Safari. Both failed tabs were observed directly. A normal reload on each tab reached “Ready for a new adventure?”, and Play in Window successfully opened Navigation on both sites. The Gold tab was left at the game menu.
+
+A further check of the normal root resource URLs (without the earlier verification query parameter) returned HTTP 200 and the expected bytes for all seven files. No code change, browser-setting change, cache clearing or redeployment was needed for this recovery. A transient loading or cache issue is plausible, but the original browser error was not captured and the cause remains unconfirmed. This verifies Safari startup after reload, not permanent resolution of every loading failure or full USC traversal.
 
 ## Reproduce locally
 
@@ -63,14 +84,11 @@ fi
 
 Use a graphics-enabled batch invocation because analytics map export renders preview scenes. Serve a completed export over local HTTP rather than opening index.html as a file. Check the log and process result before treating a new output as usable.
 
-## Commit groups and later publication
+## Source records and future updates
 
-1. Level Three documentation: `level-3.md`, GameplaySpec, ScriptGuide, CheckpointGuidance, level-2 and UCLA rally notes.
-2. Gold preparation: this record, README/publishing guide, version/build settings, Gold build helper and shared validator refactor, current map catalogs/manifest and seven generated map images.
+Level Three documentation was committed as `ca0b3bc`, and Gold build/version/map preparation as `2e37f4d`. The separate Pages commit above contains the exported website. Builds/Logs remain local artifacts, not source-repository deliverables.
 
-Do not stage Builds/Logs or generated performance-test resources. Source commits will be created by the owner. The source revision above is the merged baseline, not a future commit hash containing preparation changes.
-
-Before later publication, complete the desired browser/device acceptance, confirm publication destinations, commit the intended source changes, and compare the copied package against these hashes. Publishing the Web player and deploying the Apps Script map catalog are separate operations. Do not add an unpublished candidate to the published-release history or claim that refreshed local catalogs are live. Record eventual publishing commit/deployment/hosted checks only when performed.
+For future publications, use a fresh version/output directory, retain earlier verification evidence, and check the exact destination scope before copying. Verify both committed bytes and hosted files, then run actual browser startup checks; file hashes alone do not establish successful initialization. Publishing the Web player and deploying the Apps Script map catalog are separate operations. The seven-scene analytics coverage is unchanged, and Level Three is not claimed as instrumented.
 
 ## Runtime file hashes
 

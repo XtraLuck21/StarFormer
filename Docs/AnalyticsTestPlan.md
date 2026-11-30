@@ -3,7 +3,22 @@
 For the seven-scene analytics v2 integration, real maps and test/production
 rollout, see [AnalyticsAllLevels.md](AnalyticsAllLevels.md).
 
-Last updated: 2026-11-20. Earlier dated release checks below remain historical.
+Last updated: 2026-11-30. Earlier dated release checks below remain historical.
+
+## November 30 Gold publication acceptance
+
+The USC-inclusive Gold update was published to root and `gold/` as Pages commit `bd69985`. [Release record, deployment link and hashes](Gold-0.1.1.md).
+
+| Check | Evidence / scope |
+| --- | --- |
+| Deployment and export integrity | Pages succeeded; all 14 hosted runtime files returned HTTP 200 and matched the verified local export |
+| Local Web startup | Navigation → USC → Fire Rope; Home pause and Main Menu return passed |
+| Hosted Safari startup | Both initially failed tabs loaded after normal refresh; Play in Window opened Navigation on each |
+| Loading-failure cause | Unconfirmed; no original browser error captured, no patch or redeployment made |
+| Full hosted route, checkpoints, mobile and performance | Not rerun for this publication |
+| Production analytics/backend | Not verified or deployed in this publication; tracking remains seven pre-Level-Three gameplay scenes |
+
+The version string `gold-0.1.1` was reused from an earlier Gold export. It does not uniquely identify the November 30 artifact or analytics cohort; use publication/commit/hash evidence for the package and do not infer event delivery from deployment success. Earlier source acceptance sections below retain their original scope and open gameplay checks.
 
 ## Level01 polish source acceptance
 

@@ -1,6 +1,6 @@
 # Gameplay Specification
 
-Gold 0.1.0 was published November 17, 2026 to the main site and `gold/`. Deployment succeeded and all 14 hosted runtime files matched the verified export. [Gold release record](Gold-0.1.0.md)
+The November 30 Gold update (`gold-0.1.1`, publishing commit `bd69985`) is live on the main site and `gold/`, including Level Three. Deployment/file checks passed; Safari startup passed after reloading both sites. Full hosted gameplay acceptance remains separate. [Current release record](Gold-0.1.1.md) · [Historical Gold 0.1.0](Gold-0.1.0.md)
 
 **Current source:** PR #33 adds the complete USC Level Three chapter, shared retry/Home flow, equipment progression and growth-portrait ending; see [Level Three](level-3.md). Kindergarten polish updates the opening tutorials and graduation flow; `gold-level-1-polish` extends the woodland theme to Level01, adds water-route choices and revises reminders, checkpoint placement and shared Collection Book icons after the recorded Gold export. Later polish adds the acceptance-letter completion page, shorter SAVE presentations, SAVE rearming after any contact separation, direct RUIN activation and reminder rendering behind player forms. The sections below describe that source state; historical publication evidence remains separate.
 
@@ -10,7 +10,7 @@ Gold 0.1.0 was published November 17, 2026 to the main site and `gold/`. Deploym
 Navigation → IntroBox → IntroBubble → IntroBouncyBall → Level01 → IntroSpider → IntroFan → Level02 → Fire Rope → Water → Carrier → UCLA → Celebration
 ```
 
-Navigation uses A/D to move and Space to jump. Navigation offers Kindergarten → IntroBox, Level 1 → Level01, Elementary School → IntroSpider Level 2 → Level02 and USC → Level03-fire-rope. The Star jumps into the upper entrances and drops onto the lower entrances; click and touch selection are also supported. Bounce/flash feedback finishes before the Entering overlay and scene load. Menu entry starts a fresh checkpoint session. Mainmenu remains a disabled legacy scene.
+Navigation uses A/D to move and Space to jump. Navigation offers Kindergarten → IntroBox, Level 1 → Level01, Elementary School → IntroSpider, Level 2 → Level02 and USC → Level03-fire-rope. The Star jumps into the upper entrances and drops onto the lower entrances; click and touch selection are also supported. Bounce/flash feedback finishes before the Entering overlay and scene load. Menu entry starts a fresh checkpoint session. Mainmenu remains a disabled legacy scene.
 
 | Scene | Purpose |
 | --- | --- |
