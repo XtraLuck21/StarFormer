@@ -28,11 +28,16 @@ public static class BetaReleaseBuild
 
     public static void ExportMapsAndVerify()
     {
+        ExportMapsAndVerify(ExpectedScenes, "Logs/BetaReleaseSceneVerification.json");
+    }
+
+    internal static void ExportMapsAndVerify(string[] expectedScenes, string reportPath)
+    {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Stop Play Mode before release preparation.");
         var enabled = EditorBuildSettings.scenes.Where(s => s.enabled).ToArray();
         var names = enabled.Select(s => Path.GetFileNameWithoutExtension(s.path)).ToArray();
-        Require(names.SequenceEqual(ExpectedScenes), "Enabled build scene order differs from the release scene list.");
+        Require(names.SequenceEqual(expectedScenes), "Enabled build scene order differs from the release scene list.");
         var settings = Resources.Load<AnalyticsSettings>("AnalyticsSettings");
         Require(settings != null && settings.CollectionEnabled, "Production analytics configuration is missing or disabled.");
         string settingsText = File.ReadAllText("Assets/Resources/AnalyticsSettings.asset");
@@ -60,6 +65,9 @@ public static class BetaReleaseBuild
                     var entrances = objects.Select(t => t.GetComponent<NavigationEntrance>()).Where(c => c != null);
                     Require(entrances.Any(c => new SerializedObject(c).FindProperty("destinationScene").stringValue == "Level02"),
                         "Navigation has no Level02 destination.");
+                    if (expectedScenes.Contains("Level03-fire-rope"))
+                        Require(entrances.Any(c => new SerializedObject(c).FindProperty("destinationScene").stringValue == "Level03-fire-rope"),
+                            "Navigation has no Level Three destination.");
                 }
                 if (name == "Level01")
                     Require(objects.Any(t => t.GetComponent<AdvancedCheckpointController>() != null), "Promoted Level01 checkpoint system missing.");
@@ -80,12 +88,12 @@ public static class BetaReleaseBuild
             finally { EditorSceneManager.ClosePreviewScene(preview); }
         }
         Directory.CreateDirectory("Logs");
-        File.WriteAllText("Logs/BetaReleaseSceneVerification.json", JsonUtility.ToJson(new Verification {
+        File.WriteAllText(reportPath, JsonUtility.ToJson(new Verification {
             unityVersion = Application.unityVersion, playerVersion = PlayerSettings.bundleVersion,
             analyticsVersion = PlayerSettings.bundleVersion, scenes = checks.ToArray()
         }, true));
         AnalyticsMapExporter.ExportAll();
-        Debug.Log("BETA RELEASE VERIFICATION PASS: eight enabled scenes, valid scene identities/references, no missing scripts, seven current analytics maps.");
+        Debug.Log($"RELEASE VERIFICATION PASS: {enabled.Length} enabled scenes, valid scene identities/references, no missing scripts, current tracked analytics maps.");
     }
 
     public static void Build()

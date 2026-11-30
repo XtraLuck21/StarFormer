@@ -29,6 +29,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level02.unity
     guid: 7c566eddba60a82469938fe898ff5d22
+  - enabled: 1
+    path: Assets/Scenes/Level03-fire-rope.unity
+    guid: c7355883043c045e2b7a285775f7b032
+  - enabled: 1
+    path: Assets/Scenes/Level03-water.unity
+    guid: aac54e7c1dc71448ebc9888e9de59d7d
+  - enabled: 1
+    path: Assets/Scenes/Level03-carrier.unity
+    guid: cbe57c5a90b374e85a1f9185fd6b66f9
+  - enabled: 1
+    path: Assets/Scenes/Level03-UCLA.unity
+    guid: 503bec9d7842f401f8a9037c75ddab3e
   - enabled: 0
     path: Assets/Scenes/Level01_Reference.unity
     guid: 37e5e5570a0e04b47b11d23a1f0e575d
@@ -50,19 +62,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Mainmenu.unity
     guid: f55470b11274c45348b65232721ac362
-  - enabled: 1
-    path: Assets/Scenes/Level03-water.unity
-    guid: aac54e7c1dc71448ebc9888e9de59d7d
-  - enabled: 1
-    path: Assets/Scenes/Level03-carrier.unity
-    guid: cbe57c5a90b374e85a1f9185fd6b66f9
-  - enabled: 1
-    path: Assets/Scenes/Level03-fire-rope.unity
-    guid: c7355883043c045e2b7a285775f7b032
-  - enabled: 1
-    path: Assets/Scenes/Level03-UCLA.unity
-    guid: 503bec9d7842f401f8a9037c75ddab3e
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Level03-end.unity
     guid: 2c943fd71fd4e4199be1d9a6346616d2
   m_configObjects:

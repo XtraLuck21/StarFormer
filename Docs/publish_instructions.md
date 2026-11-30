@@ -1,10 +1,14 @@
 # Publish StarFormer to GitHub Pages
 
-## Kindergarten polish source changes awaiting release
+## Gold 0.1.1 — local preparation, not published
 
-`gold-polish-kindergarten` through `2cbed98` changes three tutorial scenes, their woodland/UI art, recovery and graduation; it does not publish a new Gold build. Keep the recorded Gold 0.1.0 export intact. Choose the next version/output separately, save the final scenes and regenerate their analytics maps/catalog before exporting. Map/backend and hosted gameplay acceptance remain release work, not completed branch work.
+Prepared November 30, 2026 on `main` after PR #33 (`6a99640`). Player and Analytics versions are `gold-0.1.1`. This includes the merged Kindergarten/Level01 polish and the complete USC Level Three chapter. The local export is `Builds/WebGL-Gold-0.1.1/`; do not overwrite older verified exports. No source commit, push, Pages copy, root-index update, hosted Gold replacement or backend deployment is part of this preparation.
 
-Use the [current branch checklist](AnalyticsTestPlan.md#kindergarten-polish-source-acceptance) alongside the full-game checks below. Historical release records retain their original versions and evidence.
+Use `GoldReleaseBuild.Build` for the current twelve-scene release. It validates scene order, GUIDs, missing scripts and existing route references, checks the USC Navigation entrance, refreshes the seven currently tracked analytics maps, and invokes `WebGLBuild.Build`. The historical eight-scene Beta command below is not the current Gold command. `Level03-end` remains disabled; the finale is inside UCLA.
+
+See [Gold 0.1.1](Gold-0.1.1.md) for the exact command, artifact hashes, actual checks and outstanding acceptance. Level Three is included in gameplay but is not added to the analytics tracked-scene list. Updated local catalogs do not deploy Apps Script or establish production data delivery. Historical `Maps/releases.json` remains the published-history archive; do not record this unpublished candidate as deployed.
+
+Before any later publication, approve the destination scope, run the remaining browser/gameplay checks, and copy only the verified export. Source commits and Pages publishing commits are separate. Preserve X-MAGIC and historical packages unless separately requested. Record the eventual source/publishing commits, deployment outcome and hosted-file hash comparison only after they exist.
 
 ## Gold 0.1.0 published
 
