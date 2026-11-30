@@ -1,0 +1,45 @@
+{
+  "scene": "Level03-carrier",
+  "approved_direction": "Outdoor Trojan film night; simplified layout without middle island; non-climbable sealed boundaries",
+  "assets": [
+    {
+      "file": "FilmProps.png",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "OpenAI imagegen",
+        "reference": "approved A art + B layout concept"
+      },
+      "license": "Generated for StarFormer; no third-party pack",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": true,
+      "technical_checks_passed": true,
+      "collision": "none; background-only",
+      "sprites": [
+        "Screen",
+        "Projector",
+        "Lamp",
+        "Cases"
+      ]
+    }
+  ],
+  "reused": [
+    "Level03WaterCourtyard/CourtyardBackground.png",
+    "Level03FireRope/StoneTile.png",
+    "Level03FireRope/WoodTile.png",
+    "Level03FireRope/SoftGlow.png",
+    "Level03WaterCourtyard/Courtyard Cinzel SDF.asset"
+  ],
+  "notes": "Native TMP text; no audio. Inspect native game view before accepting visual quality.",
+  "in_engine_review": {
+    "unity": "6000.3.22f1",
+    "game_camera": "1600x900",
+    "reviewed_states": [
+      "arrival",
+      "parked illumination"
+    ],
+    "status": "inspected in Editor; user visual review pending"
+  }
+}

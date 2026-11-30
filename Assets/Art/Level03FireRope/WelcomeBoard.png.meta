@@ -1,0 +1,1300 @@
+fileFormatVersion: 2
+guid: b88e8f3ba5c4f4ddd94cb332c6d00f90
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6018695780059957504
+    second: WelcomeBoard_0
+  - first:
+      213: -7659415095652226491
+    second: WelcomeBoard_1
+  - first:
+      213: 8356002522178150490
+    second: WelcomeBoard_2
+  - first:
+      213: 4318692668957719396
+    second: WelcomeBoard_3
+  - first:
+      213: -8083249837338567489
+    second: WelcomeBoard_4
+  - first:
+      213: 7791615350518611328
+    second: WelcomeBoard_5
+  - first:
+      213: 49719553037917649
+    second: WelcomeBoard_6
+  - first:
+      213: 8696903948201826954
+    second: WelcomeBoard_7
+  - first:
+      213: -1921375605598216336
+    second: WelcomeBoard_8
+  - first:
+      213: 5353714498713192603
+    second: WelcomeBoard_9
+  - first:
+      213: 2654461335805320176
+    second: WelcomeBoard_10
+  - first:
+      213: -2092322492959485409
+    second: WelcomeBoard_11
+  - first:
+      213: 289904503496948597
+    second: WelcomeBoard_12
+  - first:
+      213: 3522107963004663645
+    second: WelcomeBoard_13
+  - first:
+      213: 4469456708304795945
+    second: WelcomeBoard_14
+  - first:
+      213: -2293582169794729938
+    second: WelcomeBoard_15
+  - first:
+      213: 157429358480630705
+    second: WelcomeBoard_16
+  - first:
+      213: 1039165506395565447
+    second: WelcomeBoard_17
+  - first:
+      213: -8357610355748878808
+    second: WelcomeBoard_18
+  - first:
+      213: 8974381656607736896
+    second: WelcomeBoard_19
+  - first:
+      213: -1225682479964477552
+    second: WelcomeBoard_20
+  - first:
+      213: 384361631226889826
+    second: WelcomeBoard_21
+  - first:
+      213: 6521321343378702848
+    second: WelcomeBoard_22
+  - first:
+      213: 2749030291781428238
+    second: WelcomeBoard_23
+  - first:
+      213: -8560915873328421675
+    second: WelcomeBoard_24
+  - first:
+      213: 4442007964315881899
+    second: WelcomeBoard_25
+  - first:
+      213: -5140586337052017553
+    second: WelcomeBoard_26
+  - first:
+      213: -7109214440126609432
+    second: WelcomeBoard_27
+  - first:
+      213: 7679795101402547618
+    second: WelcomeBoard_28
+  - first:
+      213: -7524184682481352442
+    second: WelcomeBoard_29
+  - first:
+      213: -4681887151590087107
+    second: WelcomeBoard_30
+  - first:
+      213: -5799253766126615665
+    second: WelcomeBoard_31
+  - first:
+      213: -7861873271487210735
+    second: WelcomeBoard_32
+  - first:
+      213: 5740761473854388514
+    second: WelcomeBoard_33
+  - first:
+      213: -4213535609544493952
+    second: WelcomeBoard_34
+  - first:
+      213: 853505990166198510
+    second: WelcomeBoard_35
+  - first:
+      213: -4896656526805722997
+    second: WelcomeBoard_36
+  - first:
+      213: -6121464799094810914
+    second: WelcomeBoard_37
+  - first:
+      213: 416144444142460840
+    second: WelcomeBoard_38
+  - first:
+      213: -2710879639258967664
+    second: WelcomeBoard_39
+  - first:
+      213: 2807827758827567490
+    second: WelcomeBoard_40
+  - first:
+      213: 2172599074813123885
+    second: WelcomeBoard_41
+  - first:
+      213: 3269086108057158755
+    second: WelcomeBoard_42
+  - first:
+      213: 6700006247723855254
+    second: WelcomeBoard_43
+  - first:
+      213: -6572629486989058375
+    second: WelcomeBoard_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WelcomeBoard_0
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 896
+        width: 30
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 009cd9d6ce3b68350800000000000000
+      internalID: 6018695780059957504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_1
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 906
+        width: 45
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a62644d8a44b590800000000000000
+      internalID: -7659415095652226491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_2
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 907
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5062bc950c76f370800000000000000
+      internalID: 8356002522178150490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_3
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 895
+        width: 152
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46bfe4bd9141feb30800000000000000
+      internalID: 4318692668957719396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_4
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 892
+        width: 36
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc53be891782df80800000000000000
+      internalID: -8083249837338567489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_5
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 905
+        width: 42
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d742a21e0612c60800000000000000
+      internalID: 7791615350518611328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_6
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 907
+        width: 67
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd57398ba3a0b000800000000000000
+      internalID: 49719553037917649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_7
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 919
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a134e001c91b870800000000000000
+      internalID: 8696903948201826954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_8
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 897
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f973c0117e555e0800000000000000
+      internalID: -1921375605598216336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_9
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 883
+        width: 53
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9888aca8f63c4a40800000000000000
+      internalID: 5353714498713192603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_10
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 911
+        width: 47
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb5fae558a86d420800000000000000
+      internalID: 2654461335805320176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_11
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 891
+        width: 77
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12179b37c396f2e0800000000000000
+      internalID: -2092322492959485409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_12
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 919
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57bb8b52c92f50400800000000000000
+      internalID: 289904503496948597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_13
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 897
+        width: 22
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d57b77b088a01e030800000000000000
+      internalID: 3522107963004663645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_14
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 929
+        width: 66
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9297e7d2233b60e30800000000000000
+      internalID: 4469456708304795945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_15
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 873
+        width: 59
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2827322b2f8b20e0800000000000000
+      internalID: -2293582169794729938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1568
+        height: 918
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3a47dda2d4f2200800000000000000
+      internalID: 157429358480630705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_17
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 909
+        width: 31
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78deb87b58bdb6e00800000000000000
+      internalID: 1039165506395565447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_18
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 906
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826467679adc30c80800000000000000
+      internalID: -8357610355748878808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_19
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 901
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 044c2e081986b8c70800000000000000
+      internalID: 8974381656607736896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_20
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 913
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0972c4647408dfee0800000000000000
+      internalID: -1225682479964477552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_21
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 905
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266819efdd6855500800000000000000
+      internalID: 384361631226889826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_22
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 913
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002c24ad533608a50800000000000000
+      internalID: 6521321343378702848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_23
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 867
+        width: 73
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04ab624c74862620800000000000000
+      internalID: 2749030291781428238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_24
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 880
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4a142fe54813980800000000000000
+      internalID: -8560915873328421675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_25
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 881
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba1118275be25ad30800000000000000
+      internalID: 4442007964315881899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_26
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 873
+        width: 32
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cb9c266f7f8a8b0800000000000000
+      internalID: -5140586337052017553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_27
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 891
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e70d28022ff65d90800000000000000
+      internalID: -7109214440126609432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_28
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 883
+        width: 29
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a542e694fc149a60800000000000000
+      internalID: 7679795101402547618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_29
+      rect:
+        serializedVersion: 2
+        x: 1531
+        y: 811
+        width: 37
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601834865e9b49790800000000000000
+      internalID: -7524184682481352442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_30
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 719
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36e10bf078960fb0800000000000000
+      internalID: -4681887151590087107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_31
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 151
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f834dabec69e48fa0800000000000000
+      internalID: -5799253766126615665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_32
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 97
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11bdddfd9e305e290800000000000000
+      internalID: -7861873271487210735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 69
+        width: 5
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 229b65505284baf40800000000000000
+      internalID: 5740761473854388514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_34
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 63
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08434a8ffa38685c0800000000000000
+      internalID: -4213535609544493952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_35
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 45
+        width: 54
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8368d0d2348db00800000000000000
+      internalID: 853505990166198510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_36
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 47
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8895ac15d49b0cb0800000000000000
+      internalID: -4896656526805722997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_37
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 46
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed655e8b2303c0ba0800000000000000
+      internalID: -6121464799094810914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_38
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 37
+        width: 46
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af1d58ca2176c500800000000000000
+      internalID: 416144444142460840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_39
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 55
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0915129b455016ad0800000000000000
+      internalID: -2710879639258967664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_40
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 53
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289f56b587867f620800000000000000
+      internalID: 2807827758827567490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_41
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 41
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d149df85f962e10800000000000000
+      internalID: 2172599074813123885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_42
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 17
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36449e2be702e5d20800000000000000
+      internalID: 3269086108057158755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_43
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 23
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d6a742f243bfc50800000000000000
+      internalID: 6700006247723855254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WelcomeBoard_44
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 23
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be52cb0e4459c4a0800000000000000
+      internalID: -6572629486989058375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WelcomeBoard_0: 6018695780059957504
+      WelcomeBoard_1: -7659415095652226491
+      WelcomeBoard_10: 2654461335805320176
+      WelcomeBoard_11: -2092322492959485409
+      WelcomeBoard_12: 289904503496948597
+      WelcomeBoard_13: 3522107963004663645
+      WelcomeBoard_14: 4469456708304795945
+      WelcomeBoard_15: -2293582169794729938
+      WelcomeBoard_16: 157429358480630705
+      WelcomeBoard_17: 1039165506395565447
+      WelcomeBoard_18: -8357610355748878808
+      WelcomeBoard_19: 8974381656607736896
+      WelcomeBoard_2: 8356002522178150490
+      WelcomeBoard_20: -1225682479964477552
+      WelcomeBoard_21: 384361631226889826
+      WelcomeBoard_22: 6521321343378702848
+      WelcomeBoard_23: 2749030291781428238
+      WelcomeBoard_24: -8560915873328421675
+      WelcomeBoard_25: 4442007964315881899
+      WelcomeBoard_26: -5140586337052017553
+      WelcomeBoard_27: -7109214440126609432
+      WelcomeBoard_28: 7679795101402547618
+      WelcomeBoard_29: -7524184682481352442
+      WelcomeBoard_3: 4318692668957719396
+      WelcomeBoard_30: -4681887151590087107
+      WelcomeBoard_31: -5799253766126615665
+      WelcomeBoard_32: -7861873271487210735
+      WelcomeBoard_33: 5740761473854388514
+      WelcomeBoard_34: -4213535609544493952
+      WelcomeBoard_35: 853505990166198510
+      WelcomeBoard_36: -4896656526805722997
+      WelcomeBoard_37: -6121464799094810914
+      WelcomeBoard_38: 416144444142460840
+      WelcomeBoard_39: -2710879639258967664
+      WelcomeBoard_4: -8083249837338567489
+      WelcomeBoard_40: 2807827758827567490
+      WelcomeBoard_41: 2172599074813123885
+      WelcomeBoard_42: 3269086108057158755
+      WelcomeBoard_43: 6700006247723855254
+      WelcomeBoard_44: -6572629486989058375
+      WelcomeBoard_5: 7791615350518611328
+      WelcomeBoard_6: 49719553037917649
+      WelcomeBoard_7: 8696903948201826954
+      WelcomeBoard_8: -1921375605598216336
+      WelcomeBoard_9: 5353714498713192603
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

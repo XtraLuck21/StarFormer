@@ -173,6 +173,7 @@ public class PlayerPossessionController : MonoBehaviour
         RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void ResetCheckpointSession()
     {
+        Level03ChapterFlow.ClearSession();
         hasCheckpoint = false;
         checkpointScene = null;
         checkpointId = null;
@@ -273,7 +274,7 @@ public class PlayerPossessionController : MonoBehaviour
             Debug.LogError("Add the current scene to the enabled build scene list before restarting.", this);
             return false;
         }
-        if (!clearCheckpoint && !HasSavedCheckpoint) return false;
+        if (!clearCheckpoint && !HasSavedCheckpoint && GetComponent<Level03ChapterFlow>() == null) return false;
         AnalyticsManager.Instance?.TrackManualRestart(clearCheckpoint ? "restart_level" : "retry_checkpoint");
         if (clearCheckpoint) ResetCheckpointSession();
         RequestRestart();
@@ -415,7 +416,9 @@ public class PlayerPossessionController : MonoBehaviour
         if (restartRequested)
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(gameObject.scene.buildIndex);
+            var chapter = GetComponent<Level03ChapterFlow>();
+            if (chapter != null) SceneManager.LoadScene(chapter.RetryScene);
+            else SceneManager.LoadScene(gameObject.scene.buildIndex);
             return;
         }
 
@@ -451,6 +454,9 @@ public class PlayerPossessionController : MonoBehaviour
 
             return;
         }
+
+        // An inactive host can still display restart choices (for example, a finale).
+        if (currentBody == null || !currentBody.isActiveAndEnabled) return;
 
         if (currentBody != null &&
             currentBody.Form == BodyForm.gravityBall)

@@ -51,7 +51,8 @@ public sealed class RestartMenuUI : MonoBehaviour
         backdrop.anchorMax = Vector2.one;
         backdrop.offsetMin = backdrop.offsetMax = Vector2.zero;
 
-        bool hasCheckpoint = player.HasSavedCheckpoint;
+        bool chapter = player.GetComponent<Level03ChapterFlow>() != null;
+        bool hasCheckpoint = player.HasSavedCheckpoint || chapter;
         float height = hasCheckpoint ? 360f : 280f;
         RectTransform panel = AddImage("Choices", backdrop, new Color(0.055f, 0.08f, 0.12f, 1f));
         panel.sizeDelta = new Vector2(560f, height);

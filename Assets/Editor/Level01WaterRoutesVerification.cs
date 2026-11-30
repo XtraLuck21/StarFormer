@@ -278,6 +278,9 @@ public static class Level01WaterRoutesVerification
         var rect = GameObject.Find("Current lesson").GetComponent<RectTransform>();
         Vector3[] corners = new Vector3[4]; rect.GetWorldCorners(corners);
         var canvas = rect.GetComponentInParent<Canvas>();
+        Check(canvas.renderMode == RenderMode.ScreenSpaceOverlay, "Recovery card renders above all world geometry");
+        Check(!rect.GetComponentsInChildren<UnityEngine.UI.Graphic>().Any(g => g.raycastTarget),
+            "Recovery card does not intercept pointer input");
         var uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         Vector2 bottomLeft = RectTransformUtility.WorldToScreenPoint(uiCamera, corners[0]);
         Vector2 topRight = RectTransformUtility.WorldToScreenPoint(uiCamera, corners[2]);

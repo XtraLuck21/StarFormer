@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "approved_direction": "USC twilight football rally, approved by user on 2026-11-23",
+  "source": {
+    "kind": "ai-generated",
+    "tool": "Built-in imagegen",
+    "date": "2026-11-23",
+    "rights_note": "Generated for this project using its approved art direction; no external asset pack. Record AI provenance for distribution review; no claim of exclusive rights."
+  },
+  "style": "Painted 2D campus stadium at dusk; purple-blue background, cardinal USC cloth, blue UCLA cloth, gold frames and native Cinzel lettering. Existing stone tiles and Star equipment retained.",
+  "technical": {
+    "engine": "Unity 6000.3.22f1",
+    "view": "Orthographic side view",
+    "review_resolution": "1600x900 plus editor Game view",
+    "ppu": 128,
+    "filter": "bilinear",
+    "mipmaps": false,
+    "compression": "uncompressed",
+    "max_texture_size": 2048,
+    "collision_role": "none",
+    "text": "Native TextMeshPro; no text baked into generated props"
+  },
+  "assets": [
+    {
+      "path": "RallyBackground.png",
+      "size": [
+        1754,
+        897
+      ],
+      "alpha": false,
+      "role": "Decorative stadium backdrop",
+      "tiling": "Not tiled; separate entry and arena backdrop, entry hidden after stage arrival",
+      "prompt_summary": "Wide painted twilight campus American-football stadium backdrop; distant stands, sandstone arches, campus towers, warm lamps, purple-blue sky, small goalpost. Side-view 2D game background. No text, characters, foreground platforms or puzzle props. Match approved campus rally concept."
+    },
+    {
+      "path": "RallyProps.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha": true,
+      "role": "Blue/red pennants, scoreboard and non-possessable letter-ball art. Fan/Crate atlas regions unused; native possessable body prefabs retained.",
+      "sprites": [
+        "Fan",
+        "BlueBanner",
+        "RedBanner",
+        "Scoreboard",
+        "Crate",
+        "CargoBall"
+      ],
+      "pivot": "center; per-region alpha bounding box",
+      "prompt_summary": "Transparent 2 by 3 isolated painted game-prop sheet: brass fan, blue gold-trimmed pennant, red gold-trimmed pennant; ornate two-team blank scoreboard, wooden equipment crate, glossy blue spherical ball. Match approved twilight campus football rally. No letters, labels, scenery or characters.",
+      "unused_sprites": [
+        "Fan",
+        "Crate"
+      ]
+    },
+    {
+      "path": "VictoryBanner.png",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha": true,
+      "role": "Central USC cloth banner behind liftable UCLA cover",
+      "source": "Built-in imagegen, 2026-11-23; no external asset download",
+      "prompt_summary": "Single blank horizontal cardinal-red ceremonial silk banner, antique double gold embroidered border and corner flourishes, painted front-facing 2D campus-game style, quiet center for native USC lettering, transparent background. No letters, logos, pole, scenery or characters.",
+      "import": "Single sprite, center pivot, bilinear, no mipmaps, uncompressed; Unity max-size 2048",
+      "collision_role": "none",
+      "verification": "RGBA alpha passed; reviewed at 1600x900 in Unity during stage and Victory"
+    }
+  ],
+  "reused_assets": [
+    "Level03FireRope StoneTile, WoodTile, CastleGate, SoftGlow and Presentation material",
+    "Level03WaterCourtyard Cinzel SDF",
+    "Existing helmet A, armor B and UCLA spear/shield B",
+    "Original Fan, Box, Bubble and Bouncy Ball body visuals and ownership markers",
+    "Level03FireRope WelcomeBoard reused for stage objective; native circle/square/chevron target graphics"
+  ],
+  "validation": {
+    "prop_alpha_and_dimensions": "passed",
+    "unity_sprite_import": "passed",
+    "native_scale_and_runtime_review": "passed; final visual review pending user",
+    "new_art_colliders": 0
+  },
+  "approval": "Concept approved; this implementation is the next reviewable version"
+}

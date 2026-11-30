@@ -45,7 +45,8 @@ public class HexagonSurfaceMovement : MonoBehaviour
     public float AttachmentDistance => WorldRadius + surfaceGap;
 
     public bool CanClimb(Collider2D surface) => surface != null && !surface.isTrigger &&
-        (surfaceMask.value & (1 << surface.gameObject.layer)) != 0;
+        (surfaceMask.value & (1 << surface.gameObject.layer)) != 0 &&
+        surface.GetComponentInParent<NonClimbableSurface>() == null;
 
     public bool TryAttachFromSilk(Collider2D surface, Vector2 normal)
     {
@@ -180,7 +181,8 @@ public class HexagonSurfaceMovement : MonoBehaviour
         filter.useTriggers = false;
         int count = Physics2D.CircleCast(origin, radius, direction, filter, surfaceHits, distance);
         for (int i = 0; i < count; i++)
-            if (surfaceHits[i].collider != null && surfaceHits[i].rigidbody != body) return surfaceHits[i];
+            if (surfaceHits[i].collider != null && surfaceHits[i].rigidbody != body)
+                return CanClimb(surfaceHits[i].collider) ? surfaceHits[i] : default;
         return default;
     }
 

@@ -31,6 +31,6 @@ public sealed class SmileGoalFlag : MonoBehaviour
         HasWon = true;
         player.ClearInputForRestartMenu();
         AnalyticsManager.Instance?.TrackLevelComplete(player.CurrentBody);
-        LevelTransitionUI.ShowLevel2Completion("Navigation", player, starWithExam);
+        LevelTransitionUI.ShowLevel2Completion(Level03ChapterFlow.StartScene, player, starWithExam);
     }
 }

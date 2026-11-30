@@ -1,0 +1,246 @@
+fileFormatVersion: 2
+guid: eda2b36e5477d4be59fb3955085d867b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5826955904212221800
+    second: TrojanWeaponsB_0
+  - first:
+      213: -7679711663492456875
+    second: TrojanWeaponsB_1
+  - first:
+      213: 6506543221423959584
+    second: TrojanWeaponsB_2
+  - first:
+      213: 5335048931332729842
+    second: TrojanWeaponsB_3
+  - first:
+      213: 1992943559537087365
+    second: TrojanWeaponsB_4
+  - first:
+      213: 6606313325326135926
+    second: TrojanWeaponsB_5
+  - first:
+      213: -127569740498168704
+    second: TrojanWeaponsB_6
+  - first:
+      213: -3912709932609153124
+    second: TrojanWeaponsB_7
+  - first:
+      213: -2086867122487077349
+    second: TrojanWeaponsB_8
+  - first:
+      213: -8502596701933854131
+    second: TrojanWeaponsB_9
+  - first:
+      213: 1886590782332830861
+    second: TrojanWeaponsB_10
+  - first:
+      213: -5361012935301541133
+    second: TrojanWeaponsB_11
+  - first:
+      213: 6260391723564721688
+    second: TrojanWeaponsB_12
+  - first:
+      213: -563420039120265530
+    second: TrojanWeaponsB_13
+  - first:
+      213: 2158127376518839238
+    second: TrojanWeaponsB_14
+  - first:
+      213: -2484264835010440562
+    second: TrojanWeaponsB_15
+  - first:
+      213: 665774572025179417
+    second: TrojanShortSpearB
+  - first:
+      213: 746099702100818737
+    second: TrojanSunShieldB
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TrojanShortSpearB
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 52
+        width: 156
+        height: 1130
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d6c02227e4d3900800000000000000
+      internalID: 665774572025179417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanSunShieldB
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 317
+        width: 533
+        height: 568
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b7ebed9bdaa5a00800000000000000
+      internalID: 746099702100818737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TrojanShortSpearB: 665774572025179417
+      TrojanSunShieldB: 746099702100818737
+      TrojanWeaponsB_0: 5826955904212221800
+      TrojanWeaponsB_1: -7679711663492456875
+      TrojanWeaponsB_10: 1886590782332830861
+      TrojanWeaponsB_11: -5361012935301541133
+      TrojanWeaponsB_12: 6260391723564721688
+      TrojanWeaponsB_13: -563420039120265530
+      TrojanWeaponsB_14: 2158127376518839238
+      TrojanWeaponsB_15: -2484264835010440562
+      TrojanWeaponsB_2: 6506543221423959584
+      TrojanWeaponsB_3: 5335048931332729842
+      TrojanWeaponsB_4: 1992943559537087365
+      TrojanWeaponsB_5: 6606313325326135926
+      TrojanWeaponsB_6: -127569740498168704
+      TrojanWeaponsB_7: -3912709932609153124
+      TrojanWeaponsB_8: -2086867122487077349
+      TrojanWeaponsB_9: -8502596701933854131
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

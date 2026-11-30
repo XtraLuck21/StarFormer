@@ -1,0 +1,14 @@
+{
+  "asset": "TrojanWeaponsB.png",
+  "role": "UCLA-only decorative spear and sun shield; existing helmet and armor remain separate",
+  "source": "Built-in imagegen; approved option B from level3-star-final-equipment-b-approved.png",
+  "generation_note": "AI-generated with the project's approved character concept as reference; no third-party asset download",
+  "prompt": "Extract only option B's upright wooden Trojan short spear with silver/gold head and cardinal round sun shield. Transparent sprite sheet, spear left, shield right, matching approved painted gold/crimson style. No character, hands, text, scenery, glow or shadows.",
+  "dimensions": [1254, 1254],
+  "alpha": "RGBA, real transparency preserved",
+  "import": "Unity Multiple sprites; alpha bounds in two regions; center pivots; 128 PPU; bilinear; no mipmaps; uncompressed; max 2048; no generated physics shapes",
+  "runtime_size": "Spear height 1.15 times Star width; shield width 0.39 times Star width",
+  "collision_role": "none",
+  "approval": "User approved B spear and shield concept",
+  "technical_checks_passed": true
+}

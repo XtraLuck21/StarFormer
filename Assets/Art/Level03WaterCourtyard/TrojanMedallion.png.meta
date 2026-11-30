@@ -1,0 +1,1222 @@
+fileFormatVersion: 2
+guid: e5ce9843b5705452ab0dfbf29b900838
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5411021769353628475
+    second: TrojanMedallion_0
+  - first:
+      213: 2046790467195597336
+    second: TrojanMedallion_1
+  - first:
+      213: 1208957067943970278
+    second: TrojanMedallion_2
+  - first:
+      213: -1021349465815987023
+    second: TrojanMedallion_3
+  - first:
+      213: 948342925877835743
+    second: TrojanMedallion_4
+  - first:
+      213: 7292851570459768612
+    second: TrojanMedallion_5
+  - first:
+      213: 8705791001278369475
+    second: TrojanMedallion_6
+  - first:
+      213: -534329489580799685
+    second: TrojanMedallion_7
+  - first:
+      213: -7775131056048180882
+    second: TrojanMedallion_8
+  - first:
+      213: 6677599195166630367
+    second: TrojanMedallion_9
+  - first:
+      213: 8641135421338238374
+    second: TrojanMedallion_10
+  - first:
+      213: -5666476848467396025
+    second: TrojanMedallion_11
+  - first:
+      213: -4626108236611371696
+    second: TrojanMedallion_12
+  - first:
+      213: 919057213513561876
+    second: TrojanMedallion_13
+  - first:
+      213: 6578974927597855815
+    second: TrojanMedallion_14
+  - first:
+      213: -6410215794455443360
+    second: TrojanMedallion_15
+  - first:
+      213: 4821545387969698464
+    second: TrojanMedallion_16
+  - first:
+      213: -44968703903126713
+    second: TrojanMedallion_17
+  - first:
+      213: 1854039852812796213
+    second: TrojanMedallion_18
+  - first:
+      213: 5267797585598507884
+    second: TrojanMedallion_19
+  - first:
+      213: -5680601483883252840
+    second: TrojanMedallion_20
+  - first:
+      213: -4863599803005886291
+    second: TrojanMedallion_21
+  - first:
+      213: 4872698380494427347
+    second: TrojanMedallion_22
+  - first:
+      213: 4941207905180181923
+    second: TrojanMedallion_23
+  - first:
+      213: -3664861108465328884
+    second: TrojanMedallion_24
+  - first:
+      213: 498538062515186704
+    second: TrojanMedallion_25
+  - first:
+      213: 3719986644229638903
+    second: TrojanMedallion_26
+  - first:
+      213: 2898201796427964697
+    second: TrojanMedallion_27
+  - first:
+      213: 7094900332518218360
+    second: TrojanMedallion_28
+  - first:
+      213: -2854880599349959977
+    second: TrojanMedallion_29
+  - first:
+      213: 2456050155581762606
+    second: TrojanMedallion_30
+  - first:
+      213: -2051456686163471093
+    second: TrojanMedallion_31
+  - first:
+      213: 8352294872897830213
+    second: TrojanMedallion_32
+  - first:
+      213: 8308709745902857086
+    second: TrojanMedallion_33
+  - first:
+      213: -7315326327505815455
+    second: TrojanMedallion_34
+  - first:
+      213: 4049039127035064276
+    second: TrojanMedallion_35
+  - first:
+      213: -6951318554841841847
+    second: TrojanMedallion_36
+  - first:
+      213: -748059021073602561
+    second: TrojanMedallion_37
+  - first:
+      213: 3044293629116949089
+    second: TrojanMedallion_38
+  - first:
+      213: 6910323885737979168
+    second: TrojanMedallion_39
+  - first:
+      213: -5932472814359850561
+    second: TrojanMedallion_40
+  - first:
+      213: -7057902349384428521
+    second: TrojanMedallion_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TrojanMedallion_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 0
+        width: 1186
+        height: 1224
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b8a3261afc71b40800000000000000
+      internalID: 5411021769353628475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_1
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 1124
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81279d6e519a76c10800000000000000
+      internalID: 2046790467195597336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_2
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1082
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e58f774c0417c010800000000000000
+      internalID: 1208957067943970278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_3
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 924
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bcc08a721073d1f0800000000000000
+      internalID: -1021349465815987023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_4
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 915
+        width: 164
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7f336ddd0392d00800000000000000
+      internalID: 948342925877835743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_5
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 889
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42777e83dd9653560800000000000000
+      internalID: 7292851570459768612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_6
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 875
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce4df75ace21d870800000000000000
+      internalID: 8705791001278369475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_7
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 809
+        width: 42
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b394584092ea598f0800000000000000
+      internalID: -534329489580799685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_8
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 793
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61f32abf7f291490800000000000000
+      internalID: -7775131056048180882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_9
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 787
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd1675ca6199bac50800000000000000
+      internalID: 6677599195166630367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_10
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 730
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ad39ec02ea7be770800000000000000
+      internalID: 8641135421338238374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_11
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 720
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a302f1451ac51b0800000000000000
+      internalID: -5666476848467396025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_12
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 740
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d3548a113cccfb0800000000000000
+      internalID: -4626108236611371696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_13
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 698
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4177cb39aa521cc00800000000000000
+      internalID: 919057213513561876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_14
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 650
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 744eba9f6d63d4b50800000000000000
+      internalID: 6578974927597855815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_15
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 649
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06882ed92b65a07a0800000000000000
+      internalID: -6410215794455443360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_16
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 643
+        width: 15
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa5b561cf199e240800000000000000
+      internalID: 4821545387969698464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_17
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 570
+        width: 34
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b28d9b33d306ff0800000000000000
+      internalID: -44968703903126713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_18
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 439
+        width: 33
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531035a4c6fdab910800000000000000
+      internalID: 1854039852812796213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_19
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 461
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b624e7ef9fa1940800000000000000
+      internalID: 5267797585598507884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_20
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 443
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893f49a2c037a21b0800000000000000
+      internalID: -5680601483883252840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_21
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 420
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0ac246fb5018cb0800000000000000
+      internalID: -4863599803005886291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_22
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 319
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4ddf24c5d4f9340800000000000000
+      internalID: 4872698380494427347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_23
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 295
+        width: 51
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5ed9df862b29440800000000000000
+      internalID: 4941207905180181923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_24
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 286
+        width: 27
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d97c63d3cc32dc0800000000000000
+      internalID: -3664861108465328884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_25
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 200
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01caa3bf9b92be600800000000000000
+      internalID: 498538062515186704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_26
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 264
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa4182c42c00a330800000000000000
+      internalID: 3719986644229638903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_27
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 262
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911ec73bd2b783820800000000000000
+      internalID: 2898201796427964697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_28
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 206
+        width: 39
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a9c841346267260800000000000000
+      internalID: 7094900332518218360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_29
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 275
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d2679f783d6168d0800000000000000
+      internalID: -2854880599349959977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_30
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 192
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c6ef19a94a51220800000000000000
+      internalID: 2456050155581762606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_31
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 198
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0550255303c783e0800000000000000
+      internalID: -2051456686163471093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_32
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 194
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d346e3fef49e370800000000000000
+      internalID: 8352294872897830213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_33
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 176
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7bad521e777e4370800000000000000
+      internalID: 8308709745902857086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_34
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 172
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 168f3f0a67dba7a90800000000000000
+      internalID: -7315326327505815455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_35
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 168
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df259022a3113830800000000000000
+      internalID: 4049039127035064276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_36
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 146
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ff112aa94f78f90800000000000000
+      internalID: -6951318554841841847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_37
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 119
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7a1e1a84c5e95f0800000000000000
+      internalID: -748059021073602561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_38
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 77
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16220832de08f3a20800000000000000
+      internalID: 3044293629116949089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_39
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 103
+        width: 35
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d2f4c26f666ef50800000000000000
+      internalID: 6910323885737979168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_40
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 25
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb15b6c286f9bada0800000000000000
+      internalID: -5932472814359850561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrojanMedallion_41
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 22
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714db85253b4d0e90800000000000000
+      internalID: -7057902349384428521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TrojanMedallion_0: 5411021769353628475
+      TrojanMedallion_1: 2046790467195597336
+      TrojanMedallion_10: 8641135421338238374
+      TrojanMedallion_11: -5666476848467396025
+      TrojanMedallion_12: -4626108236611371696
+      TrojanMedallion_13: 919057213513561876
+      TrojanMedallion_14: 6578974927597855815
+      TrojanMedallion_15: -6410215794455443360
+      TrojanMedallion_16: 4821545387969698464
+      TrojanMedallion_17: -44968703903126713
+      TrojanMedallion_18: 1854039852812796213
+      TrojanMedallion_19: 5267797585598507884
+      TrojanMedallion_2: 1208957067943970278
+      TrojanMedallion_20: -5680601483883252840
+      TrojanMedallion_21: -4863599803005886291
+      TrojanMedallion_22: 4872698380494427347
+      TrojanMedallion_23: 4941207905180181923
+      TrojanMedallion_24: -3664861108465328884
+      TrojanMedallion_25: 498538062515186704
+      TrojanMedallion_26: 3719986644229638903
+      TrojanMedallion_27: 2898201796427964697
+      TrojanMedallion_28: 7094900332518218360
+      TrojanMedallion_29: -2854880599349959977
+      TrojanMedallion_3: -1021349465815987023
+      TrojanMedallion_30: 2456050155581762606
+      TrojanMedallion_31: -2051456686163471093
+      TrojanMedallion_32: 8352294872897830213
+      TrojanMedallion_33: 8308709745902857086
+      TrojanMedallion_34: -7315326327505815455
+      TrojanMedallion_35: 4049039127035064276
+      TrojanMedallion_36: -6951318554841841847
+      TrojanMedallion_37: -748059021073602561
+      TrojanMedallion_38: 3044293629116949089
+      TrojanMedallion_39: 6910323885737979168
+      TrojanMedallion_4: 948342925877835743
+      TrojanMedallion_40: -5932472814359850561
+      TrojanMedallion_41: -7057902349384428521
+      TrojanMedallion_5: 7292851570459768612
+      TrojanMedallion_6: 8705791001278369475
+      TrojanMedallion_7: -534329489580799685
+      TrojanMedallion_8: -7775131056048180882
+      TrojanMedallion_9: 6677599195166630367
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
