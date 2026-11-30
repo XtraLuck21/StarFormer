@@ -23,7 +23,7 @@ The plate also accepts an abandoned Box. Passing Star/Ball/Bubble bodies do not 
 - Native TMP scoreboard pulses on scoring and retains three task tally lights.
 - Removed prototype room headings, instructions, slogans and bottom hints. Shared form controls remain in the top left; R still opens the shared retry menu.
 - Original Fan/Box/Bubble/Bouncy Ball visual identities and ownership markers are preserved. Generated Fan and crate variants are unused. Letter balls have larger bold gold lettering with dark edging.
-- Victory is a local walk-only presentation: A/D or left/right moves the equipped Star, clamped within the stage. Gameplay bodies stay inactive, so jumping, possession and puzzle actions are unavailable. R opens the shared retry menu and pauses the walk. The glow and equipment follow the Star.
+- After the growth-portrait card is dismissed with Stay & Celebrate, Victory is a local walk-only presentation: A/D or left/right moves the equipped Star, clamped within the stage. Gameplay bodies stay inactive, so jumping, possession and puzzle actions are unavailable. R opens the shared retry menu and pauses the walk. The glow and equipment follow the Star.
 - No new sounds, attacks or checkpoint locations. Existing floor/wall bounds, left canopy and central ratchet retained; right canopy/Bubble/spikes removed for the approved Box task.
 
 ## Editor tools
@@ -51,3 +51,9 @@ The objective/target revision passed the existing continuous UCLA route, partial
 1600×900 runtime captures and the Unity Game view were inspected. Prop dimensions and real alpha passed validation. Project reference check reports zero errors and six pre-existing naming warnings.
 
 Not covered by this pass: a fresh continuous Fire Rope→Water→Carrier→UCLA run, exported Web build, performance profiling, every task ordering or display aspect ratio. The editor tests exercise real physics with automated input; visual approval and exploratory play remain the user's review.
+
+## Growth portrait and final celebration (PR #33)
+
+Completion now opens `Level03EndingPresentation` inside UCLA: four growth portraits, team thanks, FIGHT ON and procedural fireworks. Stay & Celebrate reveals the walk-only stage; View Celebration reopens the card. Back to Menu clears the chapter checkpoint session and loads Navigation. The card yields to Home/R and does not add attacks or sound effects. `Level03-end` is unused.
+
+The developer accepted the ending in local Unity testing. Prior focused checks covered the card controls, walking limits, pause/retry/restart and return/re-entry without duplicate finale objects. Those checks do not replace a fresh end-to-end exported Gold playthrough. See [chapter overview](level-3.md) and [release acceptance](Gold-0.1.1.md).

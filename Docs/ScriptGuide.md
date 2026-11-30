@@ -8,7 +8,7 @@ Gold 0.1.0 was published November 17, 2026 to the main site and `gold/`. Deploym
 
 | Enabled index | Scene | Role / continuation |
 | --- | --- | --- |
-| 0 | [Navigation](../Assets/Scenes/Navigation.unity) | Interactive startup; Kindergarten, Level 1, Elementary School and Level 2 entrances |
+| 0 | [Navigation](../Assets/Scenes/Navigation.unity) | Interactive startup; Kindergarten, Level 1, Elementary School, Level 2 and USC entrances |
 | 1 | [IntroBox](../Assets/Scenes/IntroBox.unity) | Box flag opens an exit to IntroBubble |
 | 2 | [IntroBubble](../Assets/Scenes/IntroBubble.unity) | Grounded-Star flag opens passage to IntroBouncyBall; return to IntroBox |
 | 3 | [IntroBouncyBall](../Assets/Scenes/IntroBouncyBall.unity) | Bounce/float/compressed-bounce tutorial; return to Bubble, graduation choices to Level01 or Navigation |
@@ -16,12 +16,16 @@ Gold 0.1.0 was published November 17, 2026 to the main site and `gold/`. Deploym
 | 5 | [IntroSpider](../Assets/Scenes/IntroSpider.unity) | Continues to IntroFan |
 | 6 | [IntroFan](../Assets/Scenes/IntroFan.unity) | Continues to Level02 |
 | 7 | [Level02](../Assets/Scenes/Level02.unity) | Promoted chase/dark passage/seesaw/Smiley Face layout; custom raised-flag victory |
+| 8 | [Fire Rope](../Assets/Scenes/Level03-fire-rope.unity) | USC welcome, Fan/rope bridge; continues to Water |
+| 9 | [Water](../Assets/Scenes/Level03-water.unity) | Fountain courtyard and two locks; continues to Carrier |
+| 10 | [Carrier](../Assets/Scenes/Level03-carrier.unity) | Scaffold and Spider stage-building route; continues to UCLA |
+| 11 | [UCLA](../Assets/Scenes/Level03-UCLA.unity) | Stadium scoring tasks and final celebration |
 
 The current source names the Fan tutorial `IntroFan` (formerly `FanTutorial`), preserving its scene GUID. Published builds and historical analytics retain the old name. Deploy the local analytics compatibility update with the next game release; this rename does not update the hosted build.
 
-Transitions use scene names rather than adjacent build indices. The actual forward flow is Navigation → IntroBox → IntroBubble → IntroBouncyBall → Level01 → IntroSpider → IntroFan → Level02.
+Transitions use scene names rather than adjacent build indices. The actual forward flow is Navigation → IntroBox → IntroBubble → IntroBouncyBall → Level01 → IntroSpider → IntroFan → Level02 → Level03-fire-rope → Level03-water → Level03-carrier → Level03-UCLA → local celebration.
 
-[EditorBuildSettings.asset](../ProjectSettings/EditorBuildSettings.asset) owns the enabled list. [WebGLBuild.cs](../Assets/Editor/WebGLBuild.cs) exports that list. Keep Mainmenu, Level01_Legacy, Level01_Reference, Tutorial, WaterPlayground and Playground disabled. EnemyScene is a separate test scene, not part of this progression.
+[EditorBuildSettings.asset](../ProjectSettings/EditorBuildSettings.asset) owns the enabled list. [WebGLBuild.cs](../Assets/Editor/WebGLBuild.cs) exports that list. Keep Mainmenu, Level01_Legacy, Level01_Reference, Tutorial, WaterPlayground Playground and Level03-end disabled. EnemyScene is a separate test scene, not part of this progression.
 
 The former Advanced scene and GUID now belong to Level01. The previous Level01 scene and meta are preserved as [Level01_Legacy](../Assets/Scenes/Level01_Legacy.unity); Level01_Reference is a different historical reference. There is no second active Level01_Advanced scene. Classes named `Advanced*` are intentionally retained to avoid unrelated refactoring.
 
@@ -122,21 +126,21 @@ The promoted scene replaces the old layout, retained as Level02_legacy and exclu
 | Script | Behavior and wiring |
 | --- | --- |
 | [MainMenuUI.cs](../Assets/Scripts/MainMenuUI.cs) | OpenIntroLevels → IntroBox; OpenTutorial aliases it; OpenLevel1 → Level01; OpenLevel2Intro → IntroSpider; OpenLevel2 → Level02. Clears checkpoint sessions and restores time before loading. |
-| [MainMenuButtonUI.cs](../Assets/Scripts/MainMenuButtonUI.cs) / [HomeButtonGraphic.cs](../Assets/Scripts/HomeButtonGraphic.cs) | Shared runtime Home square in all seven gameplay scenes, house/Star graphic, Home · Restart tooltip, Paused menu, conditional checkpoint action, and restart/menu confirmations. Owns/restores pause and blocks underlying input. SetCompletionExit temporarily raises Home above graduation, changes its tooltip to Main Menu and routes directly through the completion owner, with navigation to Next Level. |
+| [MainMenuButtonUI.cs](../Assets/Scripts/MainMenuButtonUI.cs) / [HomeButtonGraphic.cs](../Assets/Scripts/HomeButtonGraphic.cs) | Shared runtime Home square in all eleven gameplay scenes, house/Star graphic, Home · Restart tooltip, Paused menu, conditional checkpoint action, and restart/menu confirmations. Owns/restores pause and blocks underlying input. SetCompletionExit temporarily raises Home above graduation, changes its tooltip to Main Menu and routes directly through the completion owner, with navigation to Next Level. |
 | [RestartMenuUI.cs](../Assets/Scripts/RestartMenuUI.cs) | R/touch restart choices; conditional Return to Checkpoint, Restart Level and Cancel. Escape/R cancels. Delegates recovery to the local player controller. |
 | [LevelNavigationUI.cs](../Assets/Scripts/LevelNavigationUI.cs) | Retained navigation callbacks; current visible gameplay menu is shared Home. Full restart clears progress; Retry preserves it. Uses current-scene identity; do not hardcode the old Advanced name. |
 | [LevelGoal.cs](../Assets/Scripts/LevelGoal.cs) | Optional required gate: an assigned active gate blocks, an absent gate does not. Validates destination and accepts a living controlled form. Current Level01 uses showElementaryAdmission with its studentStar sprite, IntroSpider destination and no gate; other instances retain the timed fallback. |
 | [LevelTransitionUI.cs](../Assets/Scripts/LevelTransitionUI.cs) | Owns pause, selection, duplicate guarding and scene loads. Timed mode loads after a real-time delay; final-result mode waits for its menu button. Kindergarten mode builds KindergartenGraduationUI; Level01 admission mode builds ElementaryAdmissionUI. Both expose Home above the backdrop and wait for Next Level or Navigation. Both exits clear checkpoint sessions and restore time. |
 | [ElementaryAdmissionUI.cs](../Assets/UI/ElementaryAdmissionUI.cs) / [AdmissionEnvelopeGraphic.cs](../Assets/UI/AdmissionEnvelopeGraphic.cs) | Level01 acceptance-letter layout, native text/button and envelope folds, transparent Star/notebook/pencil sprite and one-shot unscaled reveal. No progression timer; LevelTransitionUI owns both exits and pause. [Art provenance](../Assets/Art/ElementaryAdmission/manifest.json). |
-| [LevelGoaltoMenu.cs](../Assets/Scripts/LevelGoaltoMenu.cs) | Class LevelGoalToMenu: Level02 completion event and final-result overlay with Return to Main Menu. |
+| [LevelGoaltoMenu.cs](../Assets/Scripts/LevelGoaltoMenu.cs) | Class LevelGoalToMenu: Level02 completion event and final-result overlay with Next Level to Fire Rope and Home to Navigation. |
 | [MenuUIPlatform.cs](../Assets/Scripts/MenuUIPlatform.cs) | Aligns one-way colliders to UI rectangle tops using the menu camera. Contact does not submit buttons. |
 
-Navigation entrance targets are IntroBox, Level01, IntroSpider and Level02. IntroBouncyBall still continues to Level01; do not target Level01_Legacy. The older MainMenuUI/MenuUIPlatform helpers belong to retained Mainmenu and are not the current startup implementation.
+Navigation entrance targets are IntroBox, Level01, IntroSpider, Level02 and Level03-fire-rope (USC). IntroBouncyBall still continues to Level01; do not target Level01_Legacy. The older MainMenuUI/MenuUIPlatform helpers belong to retained Mainmenu and are not the current startup implementation.
 
 | Current navigation/help script | Responsibility |
 | --- | --- |
 | [NavigationStarController.cs](../Assets/Scripts/NavigationStarController.cs) | A/D and Space movement, contact/click entrance selection, bounce/flash animation, Entering overlay and destination load |
-| [NavigationEntrance.cs](../Assets/Scripts/NavigationEntrance.cs) | Scene destination and upper/lower interaction rules; Coming Soon has no scene |
+| [NavigationEntrance.cs](../Assets/Scripts/NavigationEntrance.cs) | Scene destination and upper/lower interaction rules; USC loads Level03-fire-rope |
 | [NavigationHelpBook.cs](../Assets/Scripts/NavigationHelpBook.cs) | Align book control with its world anchor, block Star input while open and disable entry-time interaction |
 | [CollectionBookGraphic.cs](../Assets/UI/CollectionBookGraphic.cs) | Procedural book icon; UseSquareCover enables the square cover at runtime. All ten configured non-Navigation scenes serialize the caption-free Home-sized icon directly, with obsolete caption/background graphics removed. SceneCollectionBookUI retains runtime normalization as a fallback; shared book content/discovery stays unchanged |
 | [HelpBookUnlocks.cs](../Assets/UI/HelpBookUnlocks.cs) | Sole in-memory form discovery record; RecordPossession after successful ownership, Changed event for both views, reset on application/Play launch. No PlayerPrefs access. |
@@ -155,7 +159,7 @@ Gold 0.1.0 was published November 17, 2026 to the main site and `gold/`. Deploym
 
 Beta 0.1.2 was published on November 6, 2026 to both the [main website](https://xtraluck21.github.io/StarFormer/) and [Beta website](https://xtraluck21.github.io/StarFormer/beta/). The same `Builds/WebGL-Beta-0.1.2` export was committed and pushed on `gh-pages` as [`64b35c6`](https://github.com/XtraLuck21/StarFormer/commit/64b35c6c5dbe50ffefc05e1590533cebf47888dc). [GitHub Pages deployment](https://github.com/XtraLuck21/StarFormer/actions/runs/42303613672) succeeded. All seven files at each URL (14 files total) returned HTTP 200 and matched the local export byte for byte by SHA-256. This verifies deployment and package integrity, not a new hosted gameplay playtest, mobile acceptance or production analytics delivery. Analytics map export/backend updates were not performed in this publication; Level02 repairs remain deferred to its replacement scene.
 
-Beta 0.1.1 was published on November 3, 2026 at [the Beta URL](https://xtraluck21.github.io/StarFormer/beta/), from source `9451511` as `gh-pages` commit `e81097e`. On November 5, all seven live Beta files returned HTTP 200 and matched `Builds/WebGL-Beta-0.1.1` and the publishing checkout byte for byte. This confirms the deployed package, not a new gameplay playtest or production analytics acceptance. Player/Analytics versions are `beta-0.1.1`; the released source tracks all seven gameplay scenes (IntroBox, IntroBubble, IntroBouncyBall, Level01, IntroSpider, FanTutorial and Level02), excluding Mainmenu. Current first-level checkpoint IDs remain ADV_CP1/2/3.
+Beta 0.1.1 was published on November 3, 2026 at [the Beta URL](https://xtraluck21.github.io/StarFormer/beta/), from source `9451511` as `gh-pages` commit `e81097e`. On November 5, all seven live Beta files returned HTTP 200 and matched `Builds/WebGL-Beta-0.1.1` and the publishing checkout byte for byte. This confirms the deployed package, not a new gameplay playtest or production analytics acceptance. Player/Analytics versions are `beta-0.1.1`; the released source tracks all eleven gameplay scenes (IntroBox, IntroBubble, IntroBouncyBall, Level01, IntroSpider, FanTutorial and Level02), excluding Mainmenu. Current first-level checkpoint IDs remain ADV_CP1/2/3.
 
 The November 4 paged help book, six-form demo animations, Unity Recorder package and Mainmenu layout/behavior changes (`3a03844`, `f05d433`, `55f6b6b`, `f2c5c48`) were integrated after the historical Beta 0.1.1 export; their runtime changes are included in Beta 0.1.2. Unity Recorder remains Editor tooling. The release-preparation patch was rebased to `2caffd9` on November 5, but the November 3 export was built from `9451511`. Shared version labels do not make current main identical to the published game.
 
@@ -174,3 +178,17 @@ The developer confirmed the merge and scene-promotion playtests. Isolated Unity 
 Post-publication follow-up: verify session-only discovery in the exported player, repeat the cleaned tutorial Help checks in the exported player (Level02 Help work is deferred), regenerate all seven maps, and validate the beta-0.1.2 Web player and backend data. Broader browser/mobile coverage and new-player readability remain separate checks. Previous release acceptance does not certify latest main; see [Beta-0.1.2.md](Beta-0.1.2.md).
 
 The isolated [session-discovery regression](../Assets/Editor/SessionDiscoveryVerification.cs) checks real ownership/UI paths, completion without group rewards, retries and a second Play session with domain reload disabled. Execution instructions, historical Help findings and the subsequent three-scene cleanup verification are in [AnalyticsTestPlan.md](AnalyticsTestPlan.md#session-discovery-regression).
+
+## Level Three chapter and ending
+
+Build indices 8–11 are Fire Rope, Water, Carrier and UCLA. `Level03-end` is an unused prototype excluded from the Gold 0.1.1 build. See [level-3.md](level-3.md) for goals, checkpoint IDs and acceptance scope.
+
+| Script | Responsibility |
+| --- | --- |
+| [Level03ChapterFlow.cs](../Assets/Scripts/Level03ChapterFlow.cs) | Guarded scene handoffs, safe entrance checkpoints, fades, chapter restart destination and transient input/body cleanup |
+| [Level03WaterRoom.cs](../Assets/Scripts/Level03WaterRoom.cs) | Water puzzle state, two-lock completion and exit eligibility |
+| [Level03CarrierRoom.cs](../Assets/Scripts/Level03CarrierRoom.cs) | Carrier puzzle and exit contact |
+| [Level03UCLARoom.cs](../Assets/Scripts/Level03UCLARoom.cs) | Stadium stage checkpoint, three scoring tasks, retry retention and walk-only completion |
+| [Level03StarEquipment.cs](../Assets/Scripts/Level03StarEquipment.cs) | Helmet, armor and final equipment presentation |
+| [Level03EndingPresentation.cs](../Assets/Scripts/Level03EndingPresentation.cs) | Growth portrait card, Stay/View Celebration and Navigation return, respecting Home/R pause ownership |
+| [Level03FinaleFireworks.cs](../Assets/Scripts/Level03FinaleFireworks.cs) | Procedural UI fireworks for the local finale |

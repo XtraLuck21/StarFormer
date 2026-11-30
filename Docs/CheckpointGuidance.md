@@ -34,13 +34,13 @@ The controller captures completed progress after checkpoint activation, includin
 
 ## Shared Home menu
 
-Each of the seven enabled gameplay scenes has the top-right house-and-Star square, sized 88 × 88 at a 24-pixel inset on the reference Canvas. It has no permanent text. Hover shows `Home · Restart`. Clicking opens `Paused` and freezes gameplay.
+Each of the eleven enabled gameplay scenes has the top-right house-and-Star square, sized 88 × 88 at a 24-pixel inset on the reference Canvas. It has no permanent text. Hover shows `Home · Restart`. Clicking opens `Paused` and freezes gameplay.
 
 | Choice | Behavior |
 | --- | --- |
 | Continue Playing | Close the menu and restore play; initially selected |
 | Return to Checkpoint | Disabled with `No checkpoint yet` before a save; otherwise reload using the retained recovery state |
-| Restart Level | Confirmation before clearing progress and reloading the current scene |
+| Restart Level | Confirmation before clearing progress and reloading the current level; Level Three restarts at Fire Rope |
 | Main Menu | Confirmation before clearing the session and loading Navigation |
 
 Confirmation defaults to Cancel. Cancelling a confirmation returns to Paused; Escape from Paused resumes. The menu blocks background interaction, does not stack over the R menu or a route cinematic, and restores its owned pause when disabled. It does not add Hint/Controls actions.
@@ -79,3 +79,18 @@ Historical checkpoint implementation and formal-Level01 promotion passed develop
 After RUIN cover removal (`c57d2aa`), isolated Unity checks passed checkpoint capture, HARD retention on Return to Checkpoint and NORMAL restoration on full restart, with no cover recreated. The removed cover state is no longer part of checkpoint recovery.
 
 The developer reported final Beta local and hosted playtests passed. The Level01 analytics screenshot confirms records, not a checkpoint-by-checkpoint metric audit. Continue targeted browser regression, including input/focus loss, narrow windows, real touch devices where controls exist, and pause during the death delay. Editor checks do not establish hosted-build or Google Sheets delivery results. See [AnalyticsTestPlan.md](AnalyticsTestPlan.md) for gameplay checkpoint IDs versus analytics Run/Attempt lifecycle.
+
+## Level Three chapter recovery
+
+Fire Rope → Water → Carrier → UCLA is one level. There is no Restart Room action. R offers Return to Checkpoint, Restart Level and Cancel; chapter Return to Checkpoint falls back to Fire Rope before the first save. Home uses the same chapter recovery routing.
+
+| Checkpoint | Recovery destination |
+| --- | --- |
+| `Level03-water-entry` | Water safe entrance |
+| `Level03-carrier-entry` | Carrier safe entrance |
+| `Level03-ucla-entry` | UCLA safe entrance before the ball task |
+| `UCLA-stage` | UCLA stadium interior; retain completed tasks and partial central ratchet progress |
+
+Later saves replace earlier ones. Movable bodies reset on reload; UCLA's stage controller explicitly retains puzzle progress. Direct Editor entry also creates a safe scene entrance. Restart Level clears the chapter and loads Fire Rope. Returning to Navigation clears the chapter. All saves are session-only.
+
+The final celebration stays inside UCLA. Home and R remain available, pause their underlying presentation, and restore time on cancellation. Stay & Celebrate permits only bounded horizontal movement; Back to Menu clears the session. See [Level Three](level-3.md).

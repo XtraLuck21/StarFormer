@@ -61,7 +61,7 @@ Beyond the door, the player must physically contact the waiting Spider. There is
 
 The hand's Box starts the final descent. Contact possession saves `SMILE_HAND_BOX`. K reduces its footprint for the spike-lined passage; J grows it where there is room. The currently restored layout has six larger spikes along the original contour, replacing the temporary small-spike layout. Passage is determined by real collider clearance, not an exact-size scripted gate; minimum scale is 0.5. The original descent uses normal physics and contains no added transport platform. The specific final spike placement still needs a fresh end-to-end playtest in the new export.
 
-Only the assigned Box can press the roof button. The button lowers and raises a flag, but does not itself win the level. The living controlled body must then touch the fully raised flag. A completion card pops in showing Star reading at a classroom desk ([StarStudying.png](../Assets/Resources/Level2Complete/StarStudying.png)), with **Level Complete!** and **You made it to class on time. You are a super star now!**. If the picture is missing, the plain text result is shown instead. Tap **Return to Main Menu** to reopen Navigation. This gives the resize challenge a concrete endpoint while preserving a final, readable action after the mechanism responds.
+Only the assigned Box can press the roof button. The button lowers and raises a flag, but does not itself win the level. The living controlled body must then touch the fully raised flag. The exam/stamp completion presentation waits for **Next Level →** to enter Fire Rope, or the top-right Home to return to Navigation. This preserves a readable endpoint after the mechanism responds. See [Level Three](level-3.md).
 
 ### Gameplay improvements and progression
 
@@ -151,8 +151,12 @@ Historical Beta 0.1.0 also includes this level (source `3a693ca`, gh-pages `1105
 ## 6. Remaining work and handoff
 
 1. Review the final six-spike Box descent in the exported player. Verify shrinking, both death recovery and manual checkpoint retry, the pressure button, retained flag state and actual flag contact.
-2. On a phone, reach the raised flag and tap Return to Main Menu on the result screen.
+2. Reach the raised flag; test Next Level into Fire Rope and separately Home back to Navigation, including touch input.
 3. Repeat opening chase -> dark passage -> seesaw -> lift -> face on desktop; test interruptions, full restart and Navigation re-entry. Inspect retained legacy CP01/CP02 callbacks separately rather than treating their presence as current-route coverage.
 4. Verify Home, Collection Book and all form controls on real phones, including multi-touch, focus loss, portrait/fullscreen transitions and held-input release. The obsolete empty Help component has been removed. Keep real-device input, pause ownership and all-form page coverage separate from the focused desktop book check.
 5. Keep the seven freshly exported maps and historical entries; export again after subsequent gameplay scene changes. The game build does not deploy the Apps Script backend or update its image store. Verify current `map_version` bindings and production `beta-0.1.3` rows separately.
 6. Publication is complete after owner approval: `beta/` serves 0.1.3, with root Beta 0.1.2 and historical Alpha paths preserved. Keep future releases scoped and retain their verification evidence. See [the new release record](Beta-0.1.3.md) for the exact build, hashes, commits and acceptance status.
+
+## Continuation into Level Three
+
+The final result retains its exam/stamp presentation. **Next Level →** loads `Level03-fire-rope`; the top-right Home returns to Navigation. Navigation also exposes a direct **USC** entrance. Both routes use the shared transition/session cleanup. The USC chapter ends with the UCLA growth portrait and fireworks, rather than loading the unused end-room prototype. See [Level Three](level-3.md).
