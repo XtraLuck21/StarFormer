@@ -330,7 +330,7 @@ function verifyAggregateDashboard() {
 // Base64 shards respect the byte limit even with non-ASCII labels. Evicted
 // shards are a cache miss, never a partially returned dashboard.
 function dashboardCacheKey_(key) {
-  return 'dashboard-v15-gold-level3-20261130-' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,key)).slice(0,40);
+  return 'dashboard-v16-gold-level3-entry-20261130-' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,key)).slice(0,40);
 }
 function dashboardCacheGet_(key) {
   const cache=CacheService.getScriptCache(), prefix=dashboardCacheKey_(key), index=cache.get(prefix);

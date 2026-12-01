@@ -185,7 +185,7 @@ console.log('PASS: IntroFan accepted alongside FanTutorial; exact-version map co
 // Published Beta 0.1.2 carried old map IDs even though its geometry changed.
 const stage1=runtime(),sapi=stage1.context;
 const health=sapi.doGet({parameter:{health:'1'}}).body;
-assert.equal(health.backend_revision,'gold-level3-20261130');
+assert.equal(health.backend_revision,'gold-level3-20261130-entry');
 assert.ok(health.levels.includes('IntroFan')&&health.levels.includes('FanTutorial'));
 const beta12=releases.find(r=>r.build==='beta-0.1.2'),beta11=releases.find(r=>r.build==='beta-0.1.1');
 assert.ok(beta12&&beta11);assert.equal(beta12.included_scenes.length,7);

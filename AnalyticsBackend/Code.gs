@@ -1,5 +1,5 @@
 const ANALYTICS_SCHEMA_VERSION = 2;
-const ANALYTICS_BACKEND_REVISION = 'gold-level3-20261130';
+const ANALYTICS_BACKEND_REVISION = 'gold-level3-20261130-entry';
 const MAX_REQUEST_CHARACTERS = 20000;
 const DASHBOARD_CACHE_SECONDS = 30;
 const ANALYTICS_SHEET_NAMES = Object.freeze({test:'RawEvents_Test', production:'RawEvents_Production'});

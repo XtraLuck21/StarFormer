@@ -1,6 +1,18 @@
 // Read-only, metric-specific cleaning. Never edits or deletes source rows.
-const DASHBOARD_CLEANING_REVISION = 'metric-cleaning-20261122';
+const DASHBOARD_CLEANING_REVISION = 'metric-cleaning-20261130-chapter-entry';
 const DASHBOARD_FORM_SEGMENT_LIMIT = 120;
+
+// These three room-entry checkpoints are the actual starts of sections in the
+// verified Gold analytics build, not mid-section resumes. Raw IDs stay intact.
+function dashboardFullRunStart_(row) {
+  if (!row) return false;
+  const checkpoint=String(row.checkpoint_id||'START');
+  if(checkpoint==='START')return true;
+  const entries={'Level03-water':'Level03-water-entry','Level03-carrier':'Level03-carrier-entry','Level03-UCLA':'Level03-ucla-entry'};
+  return row.build_version==='gold-0.1.1-analytics.1' && entries[row.level_name]===checkpoint &&
+    row.event_type==='level_start' && row.start_reason==='scene_start' &&
+    dashboardDuration_(row.level_active_seconds)===0 && row.entry_reason==='normal';
+}
 
 function dashboardCleanRows_(input) {
   const seen=new Set(), records=[], groups=new Map();
@@ -37,7 +49,7 @@ function dashboardCleanRows_(input) {
     const start=events.find(e=>e.row.event_type==='level_start')||
       events.find(e=>e.row.event_type==='attempt_start'&&e.row.start_reason==='level_start');
     if(!start)audit.missing_start_runs++;
-    const checkpointRestart=!!start&&String(start.row.checkpoint_id||'START')!=='START';
+    const checkpointRestart=!!start&&!dashboardFullRunStart_(start.row);
     if(checkpointRestart)audit.checkpoint_restart_runs++;
     const conflict=events.some(e=>e.row.map_version==='legacy-layout-conflict')||
       /^alpha-0\.1\./.test(events[0].row.build_version)&&events.some(e=>/^ADV_CP\d+$/.test(e.row.checkpoint_id||''));
@@ -96,7 +108,7 @@ function getDashboardOverview_(sourceRows,environment){
     const proxy=!goal&&events.find(dashboardIsCheckpointFinish_);
     const deaths=events.filter(row=>row.event_type==='death');
     const finish=goal||proxy,seconds=finish&&dashboardDuration_(finish.level_active_seconds);
-    const full=!!start&&String(start.checkpoint_id||'START')==='START';
+    const full=dashboardFullRunStart_(start);
     runs.push({build:events[0].build_version,level:dashboardLogicalLevel_(events[0].level_name),events:events,start:start,
       goal:goal,proxy:proxy,full:full,seconds:seconds,time_ok:!!finish&&finish._full_time_ok===true&&seconds!==null,
       deaths:deaths,latest:events.reduce((latest,row)=>{const stamp=dashboardTimestamp_(row.server_timestamp||row.client_timestamp);return stamp>latest?stamp:latest;},'')});
@@ -194,4 +206,24 @@ function verifyCleanedDashboard(){
     insights:o.insights.length,gold_l1:{deaths:data.view.deaths,timed_runs:data.view.completion.count},
     gold_l2:{deaths:level2.view.deaths,timed_runs:level2.view.completion.count}};
   console.log(JSON.stringify(summary));return summary;
+}
+
+// Read-only hosted-build acceptance. Returns anonymous scene totals, never raw IDs.
+function verifyGoldPublishedChapter() {
+  const build='gold-0.1.1-analytics.1',all=readDashboardRows_('production'),results=[];
+  ['Level03-fire-rope','Level03-water','Level03-carrier','Level03-UCLA'].forEach(level=>{
+    const rows=all.filter(row=>row.build_version===build&&row.level_name===level&&row.entry_reason==='normal');
+    const clean=dashboardCleanRows_(rows),view=buildDashboardView_(rows);
+    const starts=clean.rows.filter(row=>row.event_type==='level_start');
+    const binding=dashboardLegacyMapBinding_(build,level);
+    const map=getDashboardMap(level,starts.length?starts[0].map_version:binding.map_version,build);
+    if(!map)throw new Error('Hosted chapter map missing: '+level);
+    const result={build:build,level:level,events:view.event_count,starts:starts.length,
+      trusted_full_starts:starts.filter(row=>row._full_time_ok===true).length,
+      checkpoint_restarts:clean.audit.checkpoint_restart_runs,completes:view.completes,
+      timed_completes:view.completion.count,deaths:view.deaths,
+      form_seconds:Object.values(view.form_durations).reduce((a,b)=>a+b,0),map_loaded:true};
+    results.push(result);console.log(JSON.stringify(result));
+  });
+  return results;
 }

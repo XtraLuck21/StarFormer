@@ -46,3 +46,15 @@ for(const map of gold.maps){
 assert.equal(JSON.stringify(rt.sheets.RawEvents_Production.data),before);
 assert.equal(api.doGet({parameter:{health:'1'}}).body.levels.filter(n=>n.startsWith('Level03-')).length,4);
 console.log('PASS: latest Gold eleven maps, all Level3 receiver/collection settings, source coordinate alignment, cumulative retries, completion, reused Gold label isolation, immutable old rows.');
+
+// Authored chapter entry checkpoints are full section starts; later stage retries are not.
+for(const [level,checkpoint] of Object.entries({'Level03-water':'Level03-water-entry','Level03-carrier':'Level03-carrier-entry','Level03-UCLA':'Level03-ucla-entry'})){
+ const base={environment:'production',build_version:fixed.build,level_name:level,checkpoint_id:checkpoint};
+ const start=event({...base,event_type:'level_start',start_reason:'scene_start',level_active_seconds:0});
+ const goal=event({...base,event_type:'level_complete',level_active_seconds:45,client_timestamp:'2026-11-01T10:00:45Z'});
+ const view=api.buildDashboardView_([start,goal]);assert.equal(view.completion.count,1);assert.equal(view.completion.mean_seconds,45);
+ for(const patch of [{checkpoint_id:'UCLA-stage'},{build_version:'unknown-build'},{start_reason:'death_respawn'},{level_active_seconds:5},{entry_reason:'return'}]){
+  const rejected=api.buildDashboardView_([{...start,...patch},goal]);assert.equal(rejected.completion.count,0);
+ }
+}
+console.log('PASS: verified Level3 section-entry checkpoints count full starts; stage resumes, unknown builds, missing starts, nonzero entry clocks and returns stay excluded.');

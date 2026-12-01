@@ -39,3 +39,7 @@ Unity preview PNG originals are retained. Historical PNG map payloads are re-enc
 5. Save source in Git for review/integration without gameplay layout changes.
 
 The existing compiled `/gold/` game cannot start Level Three collection merely because the dashboard is updated. A replacement WebGL build is required. Historical events never emitted cannot be reconstructed as measured deaths or completion times.
+
+## Section start timing
+
+The verified repaired build starts Water, Carrier and UCLA at their authored `Level03-*-entry` checkpoints. A normal `level_start` / `scene_start` at active time zero there is a full section start. The backend recognizes only the three exact scene/checkpoint pairs for `gold-0.1.1-analytics.1`. `UCLA-stage` resumes, missing starts, other builds, returns and nonzero entry clocks remain excluded from full-run timing. Raw checkpoint IDs and source rows are never rewritten.
