@@ -19,6 +19,7 @@
     .map-mark{vector-effect:non-scaling-stroke;stroke:white;stroke-width:1.2}.map-caption{font-size:12px;color:var(--muted);margin-top:8px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
     .chart .section-head{align-items:center}.chart .section-head h3{margin:0;white-space:nowrap}.chart .section-head select{width:auto;min-width:0;max-width:60%;flex:1}.chart{padding:22px;min-height:210px}.histogram{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:185px;align-items:end}.histogram>.empty{grid-column:1/-1;align-self:center}.hist-column{text-align:center;min-width:0;font-size:11px}.hist-bar{background:var(--red);border-radius:5px 5px 0 0;margin:8px auto;width:72%}.hist-count{font-weight:700}.histogram.purple .hist-bar{background:var(--purple)}.histogram.blue .hist-bar{background:#4386d7}
     .summary{display:flex;flex-wrap:wrap;gap:20px 32px;margin:6px 0 18px}.summary strong{display:block;font-size:27px;letter-spacing:-.6px}.summary span{font-size:11px;color:var(--muted)}
+    .completion-bars{overflow:auto;max-height:900px}.completion-bars svg{display:block;width:100%;min-width:640px}.completion-bars>.empty{min-width:0}.completion-bar{fill:var(--purple)}
     .duration-track{height:6px;max-width:320px;min-width:90px;margin-top:7px;background:#eeecfb;border-radius:3px}.duration-fill{height:100%;border-radius:3px;background:var(--purple)}.table-wrap{overflow:auto;max-height:400px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);background:#fafbfc;position:sticky;top:0}tbody tr:last-child td{border-bottom:0}
     .stack{display:flex;height:36px;border-radius:10px;overflow:hidden;background:#e9ecf0;margin:12px 0 18px}.legend{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:13px}.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}.empty{padding:35px 16px;color:var(--muted);text-align:center}.muted{color:var(--muted)}
     [hidden]{display:none!important}@media(max-width:850px){.filters{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.map-frame{height:400px}.section-head{flex-direction:column}}
@@ -47,8 +48,8 @@
     <p>Level start → first checkpoint, checkpoint → next checkpoint, and last checkpoint → finish. Paused and unfocused time is excluded.</p><p id="interval-note"></p>
   </section>
   <section aria-labelledby="completion-title">
-    <div class="section-head"><div><div class="metric-no">03 / COMPLETION TIME</div><h2 id="completion-title">Level completion time</h2><p>Active play time across death respawns, grouped by duration.</p></div></div>
-    <div class="card padded"><div id="completion-summary" class="summary"></div><div id="completion-chart" class="histogram purple" role="img" aria-label="Level completion time distribution"></div><p id="completion-note"></p></div>
+    <div class="section-head"><div><div class="metric-no">03 / COMPLETION TIME</div><h2 id="completion-title">Completion time by player</h2><p>Active level time for every completed run.</p></div></div>
+    <div class="card padded"><div id="completion-summary" class="summary"></div><div id="completion-chart" class="completion-bars"></div><p id="completion-note"></p></div>
   </section>
   <section aria-labelledby="form-title"><div class="section-head"><div><div class="metric-no">04 / FORM USAGE</div><h2 id="form-title">Time in each form</h2><p>Total control time and share across all players, including Spider and Fan when used.</p></div><p id="form-total"></p></div><div class="card padded"><div id="form-stack" class="stack" role="img" aria-label="Time in each form"></div><div id="form-legend" class="legend"></div></div></section>
 </main>
@@ -56,14 +57,14 @@
 (function(){
   'use strict';
   const $=id=>document.getElementById(id);
-  const names={IntroBox:'Box tutorial',IntroBubble:'Bubble tutorial',IntroBouncyBall:'Bouncing Ball tutorial',Level01:'Level 1',IntroSpider:'Spider tutorial',IntroFan:'Fan tutorial',FanTutorial:'Fan tutorial (legacy)',Level02:'Level 2'};
+  const names={IntroBox:'Box tutorial',IntroBubble:'Bubble tutorial',IntroBouncyBall:'Bouncing Ball tutorial',Level01:'Level 1',IntroSpider:'Spider tutorial',IntroFan:'Fan tutorial',FanTutorial:'Fan tutorial (legacy)',Level02:'Level 2','Level03-water':'Level 3 · Water','Level03-carrier':'Level 3 · Carrier','Level03-fire-rope':'Level 3 · Fire & rope','Level03-UCLA':'Level 3 · UCLA'};
   const colors={Star:'#6657d9',Box:'#4386d7',Bubble:'#35a37a',BouncyBall:'#a860cb',Spider:'#d27b36',Fan:'#7a879a'};
   let latest=null,inFlight=false,queued=false,revision=0,activeMap=null,mapKey='',mapBounds=null,viewport=null,drag=null;
-  const mapCache=new Map();
+  const mapCache=new Map();let mapLoading=false,mapRevision=0;
   function text(id,value){$(id).textContent=value;}
   function time(value){if(value===null||value===undefined)return '—';const n=Math.round(Number(value)||0);return n<60?n+'s':Math.floor(n/60)+'m '+String(n%60).padStart(2,'0')+'s';}
   function number(value){return value===null||value===undefined?'—':Number(value).toFixed(1).replace('.0','');}
-  function label(id){const match=/^ADV_CP(\d+)$/.exec(id||'');return match?'Checkpoint '+match[1]:id==='START'?'Level start':id==='FINISH'?'Finish':String(id||'').replace(/_/g,' ').replace('BouncyBall','Ball');}
+  function label(id){const checkpoints={START:'Level start',FINISH:'Finish',SEESAW_ROOM:'Seesaw room',SMILE_FACE_ENTRY:'Smiley Face entry',SMILE_SPIDER_BASE:'Smiley Face · Spider start',SMILE_RIGHT_HEAD:'Smiley Face · right ear',SMILE_FOREHEAD_ENTRY:'Smiley Face · forehead',SMILE_HAND_BOX:'Smiley Face · Box route'};const match=/^ADV_CP(\d+)$/.exec(id||'');return checkpoints[id]||(match?'Checkpoint '+match[1]:String(id||'').replace(/_/g,' ').replace('BouncyBall','Ball'));}
   function intervalLabel(item){return label(item.from)+' → '+label(item.to);}
   function options(id,items,selected){const el=$(id);el.replaceChildren();items.forEach(item=>{const option=document.createElement('option');option.value=typeof item==='string'?item:item.id;option.textContent=typeof item==='string'?item:item.label;el.appendChild(option);});if(selected!==undefined)el.value=selected;}
   function selectedRequest(){return {environment:$('environment').value,build:$('build').value,level:$('level').value,map_version:$('map-version').value};}
@@ -76,9 +77,11 @@
       inFlight=false;$('refresh').disabled=false;
       if(requestedRevision!==revision){queued=false;refresh();return;}
       latest=response;
-      options('build',response.builds,response.selected_build);
+      options('build',response.builds.map(id=>({id:id,label:(response.build_labels||{})[id]||id})),response.selected_build);
       options('level',response.levels.map(id=>({id:id,label:names[id]||id})),response.selected_level);
-      options('map-version',response.map_versions.map(id=>({id:id,label:id==='legacy'?'Historical build':id==='legacy-layout-conflict'?'Historical layout — not verified':id==='unmapped'?'Map not exported':id})),response.selected_map_version);
+      const combined=(response.combined_builds||[]).length>0;
+      options('map-version',response.map_versions.map(id=>({id:id,label:response.map_labels&&response.map_labels[id]|| (combined?'Beta 0.1.4 reference map':id==='legacy'?'Historical build':id==='legacy-layout-conflict'?'Historical layout — not verified':id==='unmapped'?'Map not exported':id)})),response.selected_map_version);
+      $('map-version').disabled=combined;
       text('status','All players combined · '+response.view.event_count+' selected events · updated '+new Date(response.generated_at).toLocaleTimeString()+' · refresh every 30s');
       render();loadMap();if(queued){queued=false;refresh();}
     }).withFailureHandler(failure).getDashboardData(selectedRequest());
@@ -87,11 +90,15 @@
   function notice(id,message){$(id).hidden=!message;text(id,message||'');}
   function render(){
     const v=latest.view,messages=[];
-    if(!v.event_count)messages.push(latest.release_collects_level===false?'This game version does not collect data for this tutorial yet. Its map is shown below; a game update is needed to collect tutorial play data.':'No gameplay events have been received for this selection yet. The map, when available, is a reference layout.');
+    if((latest.combined_builds||[]).length)messages.push('Combined analysis: '+(latest.source_counts||[]).map(source=>source.build+' ('+source.events+' events)').join(' + ')+'. All recorded map versions are included. Original records are unchanged.');
+    if(latest.selected_level==='Level02'&&(latest.selected_build==='beta-0.1.3'||(latest.combined_builds||[]).length))messages.push('For Beta 0.1.3 Level 2, first arrival at the final Box-route checkpoint counts as an estimated completion. Beta 0.1.4 still uses the real goal.');
+    if(!v.event_count)messages.push(latest.release_collects_level===false?'This published game does not collect data for this scene yet. The map is a reference only; a new game build with collection enabled is required.':'No gameplay events have been received for this selection yet. The map, when available, is a reference layout.');
     if(latest.selected_map_version==='legacy-layout-conflict')messages.push('This build label was used with a different layout from its published release. These runs are kept separate; their matching map is not yet verified.');
     if(v.invalid_death_positions)messages.push(v.invalid_death_positions+' deaths have no valid position and cannot be plotted.');
     if(v.orphan_completions)messages.push(v.orphan_completions+' completions have no matching start and are excluded from completion statistics.');
-    if(v.invalid_completion_times)messages.push(v.invalid_completion_times+' completed runs have no valid duration.');
+    if(v.invalid_completion_times)messages.push(v.invalid_completion_times+' completed runs are excluded from full-run timing: missing/invalid clocks, no verified START entry, or uncertain layout.');
+    if(v.quality&&(v.quality.quarantined_segments||v.quality.ambiguous_form_segments))messages.push('Metric-specific cleaning applied: '+v.quality.quarantined_segments+' invalid/long form samples quarantined; '+v.quality.ambiguous_form_segments+' ambiguous form samples excluded. Valid deaths remain.');
+    if(v.inferred_start_runs)messages.push(v.inferred_start_runs+' estimated runs have no start event; their recorded run identities are included in the rate denominator.');
     notice('data-notice',messages.join(' '));
     renderCompletions(v);renderIntervals(v);renderForms(v);drawMap(false);
   }
@@ -104,10 +111,37 @@
     const max=Math.max(1,...bins.map(bin=>bin.count));bins.forEach(bin=>{const column=document.createElement('div');column.className='hist-column';const count=document.createElement('div'),bar=document.createElement('div'),label=document.createElement('span');count.className='hist-count';count.textContent=bin.count;bar.className='hist-bar';bar.style.height=bin.count/max*115+'px';label.textContent=bin.label;column.title=bin.label+' · '+bin.count;column.append(count,bar,label);target.appendChild(column);});
   }
   function renderCompletions(v){
-    const rate=v.runs?number(v.completes/v.runs*100)+'%':'—';
-    summary('completion-summary',[['Average time',time(v.completion.mean_seconds)],['Median time',time(v.completion.median_seconds)],['Completion rate',rate],['Completed runs',v.completes]]);
-    histogram('completion-chart',v.completion.distribution,'No completed runs in this selection.');
-    text('completion-note',v.completes+' of '+v.runs+' observed runs completed. Each completed run counts once; unfinished runs do not enter the time distribution. Paused and unfocused time is excluded.');
+    const estimated=v.checkpoint_estimates||0,rateRuns=v.runs,rateCompletes=v.completes;
+    const rate=rateRuns?number(rateCompletes/rateRuns*100)+'%':'—';
+    summary('completion-summary',[['Clean real-goal average',time(v.completion.mean_seconds)],['Clean real-goal median',time(v.completion.median_seconds)],['Timed real-goal runs',v.completion.count],['Observed-run completion / estimate rate',rate],[estimated?'Goal completions + estimates':'Recorded completed runs',v.completes]]);
+    const target=$('completion-chart'),runs=v.completion_runs||[];target.replaceChildren();
+    if(!runs.length)empty(target,'No completed runs with a valid duration in this selection.');
+    else{
+      const left=155,right=115,width=1000,rowHeight=88,top=20,plotWidth=width-left-right,plotBottom=top+runs.length*rowHeight;
+      const maximum=Math.max(1,...runs.map(run=>run.seconds))*1.12;
+      const chart=svg('svg',{viewBox:'0 0 '+width+' '+(plotBottom+52),role:'img','aria-label':'Completion time by anonymous player; each bar is one completed run'},target);
+      svg('title',{},chart).textContent='Completion time by player';
+      const counts=new Map();runs.forEach(run=>counts.set(run.player_label,(counts.get(run.player_label)||0)+1));
+      for(let i=0;i<=4;i++){
+        const x=left+plotWidth*i/4;
+        svg('line',{x1:x,y1:top,x2:x,y2:plotBottom,stroke:'#edf0f4','stroke-width':2},chart);
+        svg('text',{x:x,y:plotBottom+32,'text-anchor':'middle',fill:'#687080','font-size':16},chart).textContent=time(maximum*i/4);
+      }
+      runs.forEach((run,index)=>{
+        const y=top+index*rowHeight+12,barWidth=run.seconds/maximum*plotWidth;
+        const name=run.player_label+(counts.get(run.player_label)>1?' · Run '+run.run_number:'');
+        const group=svg('g',{},chart);
+        const proxy=run.completion_basis==='checkpoint_estimate';
+        svg('title',{},group).textContent=name+': '+time(run.seconds)+', '+run.deaths+' deaths before '+(proxy?'final checkpoint (estimated completion)':'completion');
+        svg('text',{x:left-15,y:y+24,'text-anchor':'end',fill:'#171a21','font-size':17,'font-weight':650},group).textContent=run.player_label;
+        if(counts.get(run.player_label)>1)svg('text',{x:left-15,y:y+47,'text-anchor':'end',fill:'#687080','font-size':14},group).textContent='Run '+run.run_number;
+        svg('rect',{x:left,y:y,width:barWidth,height:34,class:'completion-bar',style:proxy?'fill:#c48430':''},group);
+        svg('text',{x:left+barWidth+12,y:y+24,fill:'#171a21','font-size':18,'font-weight':650},group).textContent=time(run.seconds);
+        if(proxy||run.deaths)svg('text',{x:left,y:y+59,fill:'#687080','font-size':16},group).textContent=proxy?'Checkpoint estimate'+(run.deaths?' · '+run.deaths+' deaths before checkpoint':''):run.deaths+' '+(run.deaths===1?'death':'deaths')+' before completion';
+      });
+    }
+    const completionLead=estimated?(v.completes-estimated)+' goal completions + '+estimated+' checkpoint estimates out of '+v.runs+' observed runs. Purple: real goal time. Amber: Beta 0.1.3 Level 2 time to the final checkpoint, which ends before the actual goal. Checkpoint estimates are shown separately and never enter real-goal timing averages.':v.completes+' of '+v.runs+' observed runs completed.';
+    text('completion-note',completionLead+' Bars require a verified START entry and a trusted clock. Each bar is one completed run; repeated completions by the same player are shown separately. Labels are anonymous within this selection. Paused and unfocused time is excluded. Death counts include recorded deaths before that run completed.');
   }
   function renderIntervals(v){const body=$('checkpoint-intervals');body.replaceChildren();
     const maximum=Math.max(1,...v.checkpoint_intervals.map(item=>item.mean_seconds||0));
@@ -116,7 +150,7 @@
       if(item.mean_seconds!==null){const track=document.createElement('div'),fill=document.createElement('div');track.className='duration-track';fill.className='duration-fill';fill.style.width=item.mean_seconds/maximum*100+'%';track.appendChild(fill);row.children[1].appendChild(track);}
     });
     if(!body.children.length)tableRow(['No completed checkpoint segments yet.','—','0'],body);
-    const unfinished=v.unpassed_intervals.reduce((sum,item)=>sum+item.count,0),notes=['Only completed segments with both recorded endpoints enter the average.'];
+    const unfinished=v.unpassed_intervals.reduce((sum,item)=>sum+item.count,0),notes=['Only completed segments with both recorded endpoints and a trusted run clock enter the average.'];
     if(unfinished)notes.push(unfinished+' unfinished segments excluded.');
     if(v.unverified_intervals)notes.push(v.unverified_intervals+' completed segments have missing timing data and are excluded.');
     text('interval-note',notes.join(' '));
@@ -131,13 +165,14 @@
   }
   function loadMap(){
     const key=JSON.stringify([latest.selected_build,latest.selected_level,latest.selected_map_version]);
-    if(key===mapKey)return;mapKey=key;activeMap=null;viewport=null;mapBounds=null;
+    if(key===mapKey&&(activeMap||mapLoading))return;mapKey=key;activeMap=null;viewport=null;mapBounds=null;mapLoading=true;
+    const requestRevision=++mapRevision;
     notice('map-notice','Loading matching map…');drawMap(true);
-    if(mapCache.has(key)){acceptMap(key,mapCache.get(key));return;}
-    google.script.run.withSuccessHandler(map=>{mapCache.set(key,map);acceptMap(key,map);}).withFailureHandler(error=>{if(key===mapKey){notice('map-notice','Map could not load: '+error.message);mapKey='';drawMap(true);}}).getDashboardMap(latest.selected_level,latest.selected_map_version,latest.selected_build);
+    if(mapCache.has(key)){mapLoading=false;acceptMap(key,mapCache.get(key));return;}
+    google.script.run.withSuccessHandler(map=>{if(requestRevision!==mapRevision)return;mapLoading=false;if(map)mapCache.set(key,map);acceptMap(key,map);}).withFailureHandler(error=>{if(requestRevision===mapRevision&&key===mapKey){mapLoading=false;notice('map-notice','Map could not load: '+error.message);mapKey='';drawMap(true);}}).getDashboardMap(latest.selected_level,latest.selected_map_version,latest.selected_build);
   }
   function acceptMap(key,map){if(key!==mapKey)return;activeMap=map;viewport=null;
-    notice('map-notice',map?(map.historical_build?'Map background matched to '+map.historical_build+'.':''):'No verified map is available for this build/version. Death positions remain visible on the coordinate grid.');drawMap(true);
+    notice('map-notice',(map?(map.map_resolution==='combined-reference'?'Deaths from Beta 0.1.3 and 0.1.4 on one Beta 0.1.4 reference map. Coordinates are unchanged; minor layout differences may affect individual points.':map.historical_build?'Map background matched to '+map.historical_build+'.'+(map.map_resolution==='release-reconstruction'?' Reconstructed from the published scene layout because this game reported an older map ID.':''):''):'No verified map is available for this build/version. Death positions remain visible on the coordinate grid.')+(map&&map.layout_source==='published-serialized-scene'?' Initial sprite layout from the published game; scripted effects and later mechanism movement are not simulated.':''));drawMap(true);
   }
   function svg(name,attributes,parent){const node=document.createElementNS('http://www.w3.org/2000/svg',name);Object.entries(attributes||{}).forEach(([key,value])=>node.setAttribute(key,value));if(parent)parent.appendChild(node);return node;}
   function drawMap(reset){

@@ -15,7 +15,7 @@ MonoBehaviour:
   collectionEnabled: 1
   endpointUrl: https://script.google.com/macros/s/AKfycbwvouGhWcYK46treKMiCgguVT5qMNZkds9Ig5Iq56gEYUEypdGokJI9yAGdEzZUdxNY/exec
   environment: production
-  buildVersion: gold-0.1.1
+  buildVersion: gold-0.1.1-analytics.1
   logPayloadsInEditor: 1
   snapshotIntervalSeconds: 30
   trackedScenes:
@@ -26,3 +26,7 @@ MonoBehaviour:
   - IntroSpider
   - IntroFan
   - Level02
+  - Level03-fire-rope
+  - Level03-water
+  - Level03-carrier
+  - Level03-UCLA

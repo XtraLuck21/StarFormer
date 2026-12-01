@@ -1,0 +1,131 @@
+{
+  "publishing_commit": "24a450484f076ee703865eefdc19548f6a3b71f6",
+  "data_archive_path": "X-MAGIC/Build/b84710a6ec7f0b16ebef50a4d034ef94.data.unityweb",
+  "unity_version": "6000.3.22f1",
+  "source_project_available": false,
+  "build_scenes": [
+    "Assets/Scenes/Navigation.unity",
+    "Assets/Scenes/IntroBox.unity",
+    "Assets/Scenes/IntroBubble.unity",
+    "Assets/Scenes/IntroBouncyBall.unity",
+    "Assets/Scenes/Level01.unity",
+    "Assets/Scenes/IntroSpider.unity",
+    "Assets/Scenes/IntroFan.unity",
+    "Assets/Scenes/Level02.unity",
+    "Assets/Scenes/Level03-water.unity",
+    "Assets/Scenes/Level03-carrier.unity",
+    "Assets/Scenes/Level03-fire-rope.unity",
+    "Assets/Scenes/Level03-UCLA.unity"
+  ],
+  "embedded_analytics": {
+    "settings_name": "AnalyticsSettings",
+    "verified_strings": [
+      "https://script.google.com/macros/s/AKfycbwvouGhWcYK46treKMiCgguVT5qMNZkds9Ig5Iq56gEYUEypdGokJI9yAGdEzZUdxNY/exec",
+      "production",
+      "X-MAGIC",
+      "IntroBox",
+      "IntroBubble",
+      "IntroBouncyBall",
+      "Level01",
+      "IntroSpider",
+      "IntroFan",
+      "Level02"
+    ]
+  },
+  "embedded_runtime_map_catalog": {
+    "maps": [
+      {
+        "level_name": "IntroBox",
+        "map_version": "map-c17ba9d249b3-97c492b5bafb",
+        "image_file": "Maps/IntroBox/map-c17ba9d249b3-97c492b5bafb.png",
+        "source_scene_hash": "c17ba9d249b3191697f6fe1aad75361924e83400fe2b819245e0edd8bfd3fd96",
+        "image_data_url": "",
+        "min_x": -22.0,
+        "max_x": 18.0,
+        "min_y": -5.802083492279053,
+        "max_y": 6.802083492279053,
+        "width": 1920,
+        "height": 605
+      },
+      {
+        "level_name": "IntroBubble",
+        "map_version": "map-cd218b8e2236-09c8ce40b9ff",
+        "image_file": "Maps/IntroBubble/map-cd218b8e2236-09c8ce40b9ff.png",
+        "source_scene_hash": "cd218b8e223633564fc7a22ebd7bfbc67321f24543c37ce0d7ad77ee59fbc06d",
+        "image_data_url": "",
+        "min_x": -12.999999046325684,
+        "max_x": 12.166666984558105,
+        "min_y": -11.0,
+        "max_y": 7.75,
+        "width": 1208,
+        "height": 900
+      },
+      {
+        "level_name": "IntroBouncyBall",
+        "map_version": "map-55bc5f47d366-ca7bcc085f6c",
+        "image_file": "Maps/IntroBouncyBall/map-55bc5f47d366-ca7bcc085f6c.png",
+        "source_scene_hash": "55bc5f47d366a0aab899ee2be8d7a0cc69234e676ba73185aac8a69452cad79d",
+        "image_data_url": "",
+        "min_x": -10.604999542236328,
+        "max_x": 12.811666488647461,
+        "min_y": -5.960000038146973,
+        "max_y": 8.039999961853027,
+        "width": 1124,
+        "height": 672
+      },
+      {
+        "level_name": "Level01",
+        "map_version": "map-4edea7a04d70-f7d492e12018",
+        "image_file": "Maps/Level01/map-4edea7a04d70-f7d492e12018.png",
+        "source_scene_hash": "4edea7a04d70b0a76364e7c7c942f8591378bdfcf8ca15cf148af4c5c9e405c9",
+        "image_data_url": "",
+        "min_x": -3.0,
+        "max_x": 47.0,
+        "min_y": -5.5,
+        "max_y": 23.5,
+        "width": 2400,
+        "height": 1392
+      },
+      {
+        "level_name": "IntroSpider",
+        "map_version": "map-4962d9068924-2f5309453219",
+        "image_file": "Maps/IntroSpider/map-4962d9068924-2f5309453219.png",
+        "source_scene_hash": "4962d906892486512b1eaec010df4b0c72a5d3a4da432d5741ddb27c4861a40e",
+        "image_data_url": "",
+        "min_x": -14.40000057220459,
+        "max_x": 13.970000267028809,
+        "min_y": -6.501060962677002,
+        "max_y": 5.1010613441467285,
+        "width": 1362,
+        "height": 557
+      },
+      {
+        "level_name": "IntroFan",
+        "map_version": "map-8a5389c00caf-119e2f9f0235",
+        "image_file": "Maps/IntroFan/map-8a5389c00caf-119e2f9f0235.png",
+        "source_scene_hash": "8a5389c00caf765c40530df9d93b4ddb883f7be649e02c246b787e67132bfd0d",
+        "image_data_url": "",
+        "min_x": -5.394870281219482,
+        "max_x": 19.871849060058594,
+        "min_y": -8.556666374206543,
+        "max_y": 4.212088584899902,
+        "width": 1213,
+        "height": 613
+      },
+      {
+        "level_name": "Level02",
+        "map_version": "map-523c2c216464-25d6980e6928",
+        "image_file": "Maps/Level02/map-523c2c216464-25d6980e6928.png",
+        "source_scene_hash": "523c2c2164647db515d191dddea606065c91c565ec6666933f8145c3dcca0d55",
+        "image_data_url": "",
+        "min_x": -82.35786437988281,
+        "max_x": 69.06343078613281,
+        "min_y": -34.00946807861328,
+        "max_y": 36.45171356201172,
+        "width": 4096,
+        "height": 1906
+      }
+    ]
+  },
+  "asset_bundle_sha256": "6d83e59625e945d05b531561419be835adbfb5150718dac1ff947b7b2e78ade6"
+}

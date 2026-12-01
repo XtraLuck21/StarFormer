@@ -203,6 +203,7 @@ public sealed class Level03UCLARoom : MonoBehaviour
     void Complete()
     {
         if (Completed) return;
+        AnalyticsManager.Instance?.TrackLevelComplete(player.CurrentBody);
         Completed = true;
         // A local finale presentation, not a new global release ability or playable form.
         player.ClearInputForRestartMenu();

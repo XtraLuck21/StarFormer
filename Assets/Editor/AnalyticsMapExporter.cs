@@ -12,7 +12,8 @@ using UnityEngine.SceneManagement;
 public static class AnalyticsMapExporter
 {
     private static readonly string[] Scenes =
-        { "IntroBox", "IntroBubble", "IntroBouncyBall", "Level01", "IntroSpider", "IntroFan", "Level02" };
+        { "IntroBox", "IntroBubble", "IntroBouncyBall", "Level01", "IntroSpider", "IntroFan", "Level02",
+            "Level03-water", "Level03-carrier", "Level03-fire-rope", "Level03-UCLA" };
 
     [MenuItem("Analytics/Export all real level maps")]
     public static void ExportAll()
@@ -31,6 +32,12 @@ public static class AnalyticsMapExporter
         foreach (string sceneName in Scenes)
         {
             string scenePath = "Assets/Scenes/" + sceneName + ".unity";
+            if (!File.Exists(scenePath) && sceneName.StartsWith("Level03-", StringComparison.Ordinal))
+            {
+                Debug.LogWarning("[Analytics maps] Level 3 source is unavailable; skipped " + scenePath +
+                    ". Merge the X-MAGIC chapter source before exporting its runtime map catalog.");
+                continue;
+            }
             string sourceHash = Hash(File.ReadAllBytes(scenePath));
             Scene preview = EditorSceneManager.OpenPreviewScene(scenePath);
             try

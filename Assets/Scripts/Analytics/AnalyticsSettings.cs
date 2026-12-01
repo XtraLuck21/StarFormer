@@ -15,7 +15,8 @@ public sealed class AnalyticsSettings : ScriptableObject
     [SerializeField] private bool logPayloadsInEditor = true;
     [SerializeField, Min(5f)] private float snapshotIntervalSeconds = 30f;
     [SerializeField] private string[] trackedScenes =
-        { "IntroBox", "IntroBubble", "IntroBouncyBall", "Level01", "IntroSpider", "IntroFan", "Level02" };
+        { "IntroBox", "IntroBubble", "IntroBouncyBall", "Level01", "IntroSpider", "IntroFan", "Level02",
+            "Level03-water", "Level03-carrier", "Level03-fire-rope", "Level03-UCLA" };
 
     public bool CollectionEnabled => collectionEnabled;
     public string EndpointUrl => endpointUrl == null ? "" : endpointUrl.Trim();

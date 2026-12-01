@@ -19,6 +19,79 @@ public static class AnalyticsVerification
         VerifyLifecycle();
     }
 
+    // Configuration/lifecycle test only. Real Level 3 scenes and their custom
+    // exits still require a separate integration test from the X-MAGIC source.
+    public static void VerifyLevel3ConfigurationBatch()
+    {
+        string[] names = { "Level03-water", "Level03-carrier", "Level03-fire-rope", "Level03-UCLA" };
+        AnalyticsSettings settings = UnityEngine.Object.Instantiate(
+            Resources.Load<AnalyticsSettings>("AnalyticsSettings"));
+        var serialized = new SerializedObject(settings);
+        serialized.FindProperty("environment").stringValue = "test";
+        serialized.FindProperty("buildVersion").stringValue = "offline-level3-verification";
+        serialized.FindProperty("endpointUrl").stringValue = "";
+        serialized.FindProperty("logPayloadsInEditor").boolValue = true;
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+        var events = new List<AnalyticsEvent>();
+        Application.LogCallback collect = (message, stack, type) =>
+        {
+            if (message.StartsWith("[Analytics] "))
+                events.Add(JsonUtility.FromJson<AnalyticsEvent>(message.Substring(12)));
+        };
+        Application.logMessageReceived += collect;
+        var managerObject = new GameObject("Offline Level 3 analytics verification");
+        AnalyticsManager manager = managerObject.AddComponent<AnalyticsManager>();
+        Set(manager, "settings", settings);
+        Set(manager, "playerId", "offline-player");
+        Set(manager, "sessionId", "offline-session");
+        Set(manager, "mapCatalog", new AnalyticsMapCatalog
+        {
+            maps = names.Select(name => new AnalyticsMapEntry
+                { level_name = name, map_version = "offline-map-" + name }).ToArray()
+        });
+        var scenes = new List<Scene>();
+        try
+        {
+            foreach (string name in names)
+            {
+                Require(settings.TracksScene(name), "Scene is not configured for collection: " + name);
+                Scene scene = EditorSceneManager.NewPreviewScene();
+                scene.name = name;
+                scenes.Add(scene);
+                var bodyObject = new GameObject("Offline test body");
+                SceneManager.MoveGameObjectToScene(bodyObject, scene);
+                bodyObject.transform.position = new Vector3(12f, 4f, 0f);
+                PossessableBody body = bodyObject.AddComponent<PossessableBody>();
+                manager.BeginLevel(body, "START");
+                AnalyticsEvent start = events.Last(item => item.event_type == "level_start");
+                Require(start.level_name == name && start.map_version == "offline-map-" + name,
+                    "Level 3 start or map identity was lost.");
+                Set(manager, "levelActiveSeconds", 12f);
+                Set(manager, "currentFormActiveSeconds", 12f);
+                manager.TrackDeath(body, AnalyticsDeathCause.Other);
+                AnalyticsEvent death = events.Last(item => item.event_type == "death");
+                Require(death.level_name == name && death.has_position && death.position_x == 12f && death.position_y == 4f,
+                    "Level 3 death coordinates were lost.");
+                manager.BeginLevel(body, "START");
+                Require(events.Last().level_run_id == start.level_run_id && events.Last().level_active_seconds == 12f,
+                    "Level 3 death retry did not preserve cumulative time.");
+                manager.TrackLevelComplete(body);
+                manager.TrackLevelComplete(body);
+                Require(events.Count(item => item.level_name == name && item.event_type == "level_complete") == 1,
+                    "Level 3 completion must be emitted once.");
+            }
+            Debug.Log("[Analytics verification] PASS: all four Level 3 scene names, starts, death coordinates, retry clocks and one-time completions. Offline only; no network transport.");
+        }
+        finally
+        {
+            Application.logMessageReceived -= collect;
+            UnityEngine.Object.DestroyImmediate(managerObject);
+            UnityEngine.Object.DestroyImmediate(settings);
+            foreach (Scene scene in scenes)
+                if (scene.IsValid() && scene.isLoaded) EditorSceneManager.ClosePreviewScene(scene);
+        }
+    }
+
     private static void Set(AnalyticsManager manager, string field, object value) =>
         typeof(AnalyticsManager).GetField(field, Private).SetValue(manager, value);
 

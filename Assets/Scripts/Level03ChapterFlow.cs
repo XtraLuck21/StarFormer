@@ -115,6 +115,7 @@ public sealed class Level03ChapterFlow : MonoBehaviour
             Debug.LogError("Enable " + destination + " in the build scene list before using this doorway.", this);
             return false;
         }
+        AnalyticsManager.Instance?.TrackLevelComplete(player.CurrentBody);
         IsTransitioning = true;
         FreezePlayer();
         StartCoroutine(LoadDestination(destination, checkpoint, useFade));

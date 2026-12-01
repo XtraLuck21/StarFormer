@@ -63,6 +63,8 @@ public static class WebGLBuild
         foreach (string path in scenes)
         {
             string name = Path.GetFileNameWithoutExtension(path);
+            if (name.StartsWith("Level03-", StringComparison.Ordinal) && !settings.TracksScene(name))
+                throw new InvalidOperationException(name + " is enabled but analytics collection is missing. Add it to AnalyticsSettings before building.");
             if (!settings.TracksScene(name)) continue;
             AnalyticsMapEntry map = catalog.Find(name);
             string hash;

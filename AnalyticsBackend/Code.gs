@@ -1,8 +1,9 @@
 const ANALYTICS_SCHEMA_VERSION = 2;
+const ANALYTICS_BACKEND_REVISION = 'gold-level3-20261130';
 const MAX_REQUEST_CHARACTERS = 20000;
 const DASHBOARD_CACHE_SECONDS = 30;
 const ANALYTICS_SHEET_NAMES = Object.freeze({test:'RawEvents_Test', production:'RawEvents_Production'});
-const ANALYTICS_LEVELS = ['IntroBox', 'IntroBubble', 'IntroBouncyBall', 'Level01', 'IntroSpider', 'IntroFan', 'FanTutorial', 'Level02'];
+const ANALYTICS_LEVELS = ['IntroBox', 'IntroBubble', 'IntroBouncyBall', 'Level01', 'IntroSpider', 'IntroFan', 'FanTutorial', 'Level02', 'Level03-water', 'Level03-carrier', 'Level03-fire-rope', 'Level03-UCLA'];
 
 // New columns are appended, never inserted into the existing v1 column order.
 const ANALYTICS_COLUMNS = [
@@ -22,7 +23,7 @@ const ALLOWED_EVENT_TYPES = new Set([
 function doGet(e) {
   const parameters = e && e.parameter ? e.parameter : {};
   if (parameters.health === '1' || parameters.format === 'json') {
-    return jsonResponse_({ok:true, service:'starformer-analytics', schema_version:2,
+    return jsonResponse_({ok:true, service:'starformer-analytics', schema_version:2, backend_revision:ANALYTICS_BACKEND_REVISION,
       accepted_schema_versions:[1,2], environments:ANALYTICS_SHEET_NAMES,
       levels:ANALYTICS_LEVELS, dashboard:true});
   }

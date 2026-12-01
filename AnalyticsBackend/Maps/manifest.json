@@ -2,8 +2,8 @@
     "maps": [
         {
             "level_name": "IntroBox",
-            "map_version": "map-c17ba9d249b3-97c492b5bafb",
-            "image_file": "Maps/IntroBox/map-c17ba9d249b3-97c492b5bafb.png",
+            "map_version": "map-c17ba9d249b3-3650a493120b",
+            "image_file": "Maps/IntroBox/map-c17ba9d249b3-3650a493120b.png",
             "source_scene_hash": "c17ba9d249b3191697f6fe1aad75361924e83400fe2b819245e0edd8bfd3fd96",
             "image_data_url": "",
             "min_x": -22.0,
@@ -80,8 +80,8 @@
         },
         {
             "level_name": "Level02",
-            "map_version": "map-523c2c216464-929501df3c86",
-            "image_file": "Maps/Level02/map-523c2c216464-929501df3c86.png",
+            "map_version": "map-523c2c216464-4654a4851fa8",
+            "image_file": "Maps/Level02/map-523c2c216464-4654a4851fa8.png",
             "source_scene_hash": "523c2c2164647db515d191dddea606065c91c565ec6666933f8145c3dcca0d55",
             "image_data_url": "",
             "min_x": -82.35786437988281,
@@ -90,6 +90,58 @@
             "max_y": 36.45171356201172,
             "width": 4096,
             "height": 1906
+        },
+        {
+            "level_name": "Level03-water",
+            "map_version": "map-1b51109287d4-949051f4b171",
+            "image_file": "Maps/Level03-water/map-1b51109287d4-949051f4b171.png",
+            "source_scene_hash": "1b51109287d43dbc9eaa8e45fefd2331dd8bb3d804311e79511edc5453f9f259",
+            "image_data_url": "",
+            "min_x": -19.0,
+            "max_x": 18.0,
+            "min_y": -6.554166793823242,
+            "max_y": 15.154167175292969,
+            "width": 1776,
+            "height": 1042
+        },
+        {
+            "level_name": "Level03-carrier",
+            "map_version": "map-7a87d1120494-e999c98aeed0",
+            "image_file": "Maps/Level03-carrier/map-7a87d1120494-e999c98aeed0.png",
+            "source_scene_hash": "7a87d112049483c5eb6d80e58974aa808b4ce4b73a6d0e9454ce0fc6f1e163b9",
+            "image_data_url": "",
+            "min_x": -15.499999046325684,
+            "max_x": 17.5,
+            "min_y": -5.7291669845581059,
+            "max_y": 13.729166984558106,
+            "width": 1584,
+            "height": 934
+        },
+        {
+            "level_name": "Level03-fire-rope",
+            "map_version": "map-b02a823f6530-40eacb3d4b13",
+            "image_file": "Maps/Level03-fire-rope/map-b02a823f6530-40eacb3d4b13.png",
+            "source_scene_hash": "b02a823f653002f20d2846386ae9deb2e5d09ee773e348e4d3746a0a9e5f262e",
+            "image_data_url": "",
+            "min_x": -26.0,
+            "max_x": 20.0,
+            "min_y": -11.004166603088379,
+            "max_y": 16.579166412353517,
+            "width": 2208,
+            "height": 1324
+        },
+        {
+            "level_name": "Level03-UCLA",
+            "map_version": "map-eb7ee8990c03-b549f3747bc7",
+            "image_file": "Maps/Level03-UCLA/map-eb7ee8990c03-b549f3747bc7.png",
+            "source_scene_hash": "eb7ee8990c03568dd10af7b5cc4ee632deb0845613cd9a95bfd8badb755bb9e0",
+            "image_data_url": "",
+            "min_x": -15.199999809265137,
+            "max_x": 25.0,
+            "min_y": -3.800363063812256,
+            "max_y": 12.800361633300782,
+            "width": 1930,
+            "height": 797
         }
     ]
 }
