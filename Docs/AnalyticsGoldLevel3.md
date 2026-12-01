@@ -43,3 +43,9 @@ The existing compiled `/gold/` game cannot start Level Three collection merely b
 ## Section start timing
 
 The verified repaired build starts Water, Carrier and UCLA at their authored `Level03-*-entry` checkpoints. A normal `level_start` / `scene_start` at active time zero there is a full section start. The backend recognizes only the three exact scene/checkpoint pairs for `gold-0.1.1-analytics.1`. `UCLA-stage` resumes, missing starts, other builds, returns and nonzero entry clocks remain excluded from full-run timing. Raw checkpoint IDs and source rows are never rewritten.
+
+## Published result
+
+On November 30, 2026, the user approved publishing both the original dashboard and `/gold/`. Apps Script deployment 17 serves the original dashboard/receiver URL with revision `gold-level3-20261130-entry`. The separate historical report remains unpublished. GitHub Pages publication `d922685` changes only `/gold/` and retains the previous hashed files for cached clients; all seven new hosted files match the tested build exactly.
+
+A real browser smoke test of that hosted build completed Fire & Rope and entered Water. The read-only Sheet verification found 14 Fire & Rope events, one recorded/timed completion, and 12 Water events with a verified full section entry. Both recorded form time and loaded their matching maps. Carrier and UCLA had no live events in this smoke test; their actual-room death/retry/exit paths passed the prior focused Editor tests. No synthetic events were posted and no historical rows were rewritten. These are acceptance-test observations, not a full chapter playthrough.
